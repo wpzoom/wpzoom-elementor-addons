@@ -67,3 +67,55 @@
 	border: 1px dashed var(--ask-field-border, #6f777b);
 	font-size: 15px;
 }
+
+/* Buttons are links: no underline from the theme's content links. */
+.wp-theme-academica .elementor-widget-button .elementor-button {
+	text-decoration: none;
+}
+
+/* A linked heading in the theme's link colour, as linked headings are in Academica. */
+.wp-theme-academica .elementor-widget-heading .elementor-heading-title[class] a {
+	color: var(--ask-accent, #1b4f8f);
+}
+
+.wp-theme-academica .elementor-widget-heading .elementor-heading-title[class] a:hover {
+	color: var(--ask-accent-dark, #133a6b);
+}
+
+/*
+ * Academica's pattern classes (Advanced > CSS Classes) on Elementor elements, as the
+ * Elementor demo and the library pages use them. Elementor puts a widget's class on its
+ * wrapper, so the heading inside takes the wrapper's size and colour; a column's class goes
+ * on the column, so its border and padding move to the part inside the column's gap.
+ */
+.wp-theme-academica .elementor-widget-heading[class*="ask-"] .elementor-heading-title {
+	margin: 0;
+	color: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+}
+
+.wp-theme-academica .elementor-column.ask-quicklink,
+.wp-theme-academica .elementor-column.ask-stat {
+	padding: 0;
+	border: 0;
+}
+
+.wp-theme-academica .elementor-column.ask-quicklink > .elementor-widget-wrap {
+	padding-top: 15px;
+	border-top: 5px solid var(--ask-accent, #1b4f8f);
+}
+
+.wp-theme-academica .elementor-column.ask-stat > .elementor-widget-wrap {
+	padding-top: 15px;
+	border-top: 1px solid var(--ask-line, #b1b4b6);
+}
+
+/* Posts Grid with Academica: pictures cropped to one shape, as in the theme's news. */
+.wp-theme-academica .elementor-widget-wpzoom-elementor-addons-posts-grid .elementor-post__thumbnail img,
+.wp-theme-academica .elementor-widget-wpzoom-elementor-addons-posts-grid .post-grid-inner img {
+	width: 100%;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+}
