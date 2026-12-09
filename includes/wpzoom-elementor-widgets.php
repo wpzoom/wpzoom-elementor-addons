@@ -65,6 +65,9 @@ class WPZOOM_Elementor_Widgets {
 	 */
 	public function init() {
 
+		// The base class of the Academica widgets (includes/widgets/academica-*), also read by the category title.
+		require_once __DIR__ . '/academica-widget-base.php';
+
 		// Add Plugin actions
 		add_action( 'elementor/elements/categories_registered', [ $this, 'add_widget_categories' ] );
 		add_action( 'elementor/widgets/register', [ $this, 'init_widgets' ] );
@@ -180,6 +183,21 @@ class WPZOOM_Elementor_Widgets {
 				]
 			);
 		}
+        if ( self::is_supported_theme( 'academica' ) ) {
+            // Academica widgets print the Academica PRO and Academica Companion shortcodes.
+            // Without PRO the group title links to it, as the WPZOOM PRO group does.
+            $academica_title = __( 'Academica', 'wpzoom-elementor-addons' );
+            if ( ! function_exists( 'academica_pro_shortcodes' ) ) {
+                $academica_title .= ' <a href="' . esc_url( Academica_Widget::PRO_URL ) . '" target="_blank" class="wpzoom-upgrade-link" title="' . esc_attr__( 'Get Academica PRO', 'wpzoom-elementor-addons' ) . '">' . esc_html__( 'Get PRO', 'wpzoom-elementor-addons' ) . '</a>';
+            }
+            $elements_manager->add_category(
+                'wpzoom-elementor-addons-academica',
+                [
+                    'title' => $academica_title,
+                    'icon'  => 'fa fa-plug',
+                ]
+            );
+        }
         if( self::is_supported_theme( 'reel' ) ) {
             $elements_manager->add_category(
                 'wpzoom-elementor-addons-reel',
@@ -233,6 +251,12 @@ class WPZOOM_Elementor_Widgets {
 					return true;
 				}
 			break;	
+            case 'academica':
+                // The free theme from WordPress.org; its PRO features come from the Academica PRO plugin.
+                if ( 'academica' === $current_theme ) {
+                    return true;
+                }
+            break;
             case 'reel':
                 if( 'wpzoom-reel' === $current_theme || 'wpzoom/wpzoom-reel' === $current_theme && class_exists( 'WPZOOM' ) ) {
                     return true;
