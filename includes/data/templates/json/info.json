@@ -33,6 +33,55 @@
     "contributor": ["WPZOOM"]
 },{
     "name": "Homepage",
+    "id": "academica-home",
+    "theme": "Academica",
+    "category": "Academica",
+    "thumbnail": "academica-kit/home",
+    "requires": ["free"],
+    "contributor": ["WPZOOM"],
+    "separator" : "Academica (with Academica PRO)"
+},{
+    "name": "Courses",
+    "id": "academica-courses",
+    "theme": "Academica",
+    "category": "Academica",
+    "thumbnail": "academica-kit/courses",
+    "requires": ["free"],
+    "contributor": ["WPZOOM"]
+},{
+    "name": "Events",
+    "id": "academica-events",
+    "theme": "Academica",
+    "category": "Academica",
+    "thumbnail": "academica-kit/events",
+    "requires": ["free"],
+    "contributor": ["WPZOOM"]
+},{
+    "name": "People Directory",
+    "id": "academica-people",
+    "theme": "Academica",
+    "category": "Academica",
+    "thumbnail": "academica-kit/people",
+    "requires": ["free"],
+    "contributor": ["WPZOOM"]
+},{
+    "name": "Policies and Documents",
+    "id": "academica-policies",
+    "theme": "Academica",
+    "category": "Academica",
+    "thumbnail": "academica-kit/policies",
+    "requires": ["free"],
+    "contributor": ["WPZOOM"]
+},{
+    "name": "Noticeboard",
+    "id": "academica-noticeboard",
+    "theme": "Academica",
+    "category": "Academica",
+    "thumbnail": "academica-kit/noticeboard",
+    "requires": ["free"],
+    "contributor": ["WPZOOM"]
+},{
+    "name": "Homepage",
     "id": "foodica-home",
     "theme": "Foodica",
     "category": "Foodica",

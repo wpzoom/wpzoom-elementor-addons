@@ -128,7 +128,7 @@ if ( !class_exists( 'WPZOOM_Elementor_Library_Manager' ) ) {
 			$has_pro_plugin = class_exists( 'WPZOOM_Elementor_Addons_Pro' );
 
 			// Define which themes are free for everyone
-			$free_themes = array( 'Foodica', 'Inspiro Lite' );
+			$free_themes = array( 'Foodica', 'Inspiro Lite', 'Academica' );
 
 			//Get libray json from source
 			$response = wp_remote_get(self::$library_source, array('timeout' => 60));
@@ -358,7 +358,7 @@ if ( !class_exists( 'WPZOOM_Elementor_Library_Manager' ) ) {
 			$is_restricted = false;
 
 			if ('sections' !== $type) {
-				$free_themes = array('Foodica', 'Inspiro Lite');
+				$free_themes = array('Foodica', 'Inspiro Lite', 'Academica');
 				$theme = isset($data['theme']) ? $data['theme'] : '';
 				$is_theme_free = in_array($theme, $free_themes, true);
 				$is_restricted = !$has_premium_access && !$is_theme_free;
@@ -400,7 +400,7 @@ if ( !class_exists( 'WPZOOM_Elementor_Library_Manager' ) ) {
 			$has_premium_access = class_exists('WPZOOM_Elementor_Addons_Pro') || class_exists('WPZOOM');
 
 			// Define which themes are free for everyone
-			$free_themes = array('Foodica', 'Inspiro Lite');
+			$free_themes = array('Foodica', 'Inspiro Lite', 'Academica');
 
 			$local_file = WPZOOM_EL_ADDONS_PATH . '/includes/data/sections/json/info.json';
 			if (self::init()->get_filesystem()->exists($local_file)) {
@@ -537,7 +537,7 @@ if ( !class_exists( 'WPZOOM_Elementor_Library_Manager' ) ) {
 
 			// Check Pro plugin and premium theme status
 			$has_premium_access = class_exists( 'WPZOOM_Elementor_Addons_Pro' ) || class_exists( 'WPZOOM' );
-			$free_themes = array( 'Foodica', 'Inspiro Lite' );
+			$free_themes = array( 'Foodica', 'Inspiro Lite', 'Academica' );
 
 			$local_file = WPZOOM_EL_ADDONS_PATH . '/includes/data/wireframes/json/info.json';
 			if ( self::init()->get_filesystem()->exists( $local_file ) ) {

@@ -216,7 +216,7 @@ if ( did_action( 'elementor/loaded' ) ) {
 		}
 		
 		// Define which themes are free for everyone
-		$free_themes = array( 'Foodica', 'Inspiro Lite' );
+		$free_themes = array( 'Foodica', 'Inspiro Lite', 'Academica' );
 		
 		// Extract template ID from filename (remove .json extension)
 		$template_id = str_replace( '.json', '', $filename );

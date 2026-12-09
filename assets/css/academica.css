@@ -1,0 +1,69 @@
+/**
+ * Elementor with the Academica theme (loaded only while Academica is active).
+ *
+ * Elementor's default headings, text and buttons take the theme's font, text colour and
+ * button style instead of Elementor's global defaults, so pages built in Elementor match
+ * the rest of an Academica site. Anything set on a widget itself still wins: these rules
+ * are more specific than Elementor's defaults and less specific than per-widget styles.
+ * Colours come from the theme's colour scheme (--ask-* custom properties).
+ */
+
+.wp-theme-academica .elementor-widget-heading .elementor-heading-title {
+	font-family: inherit;
+	font-weight: 700;
+	line-height: 1.25;
+	color: var(--ask-text, #0b0c0c);
+}
+
+.wp-theme-academica .elementor-widget-text-editor {
+	font-family: inherit;
+	font-weight: inherit;
+	color: var(--ask-text, #0b0c0c);
+}
+
+.wp-theme-academica .elementor-widget-text-editor a {
+	color: var(--ask-accent, #1b4f8f);
+	text-decoration: underline;
+}
+
+.wp-theme-academica .elementor-widget-button .elementor-button {
+	min-height: 44px;
+	padding: 10px 18px;
+	border: 2px solid var(--ask-accent, #1b4f8f);
+	border-radius: 0;
+	background-color: var(--ask-accent, #1b4f8f);
+	color: #fff;
+	font-family: inherit;
+	font-size: var(--ask-button-size, 17px);
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.wp-theme-academica .elementor-widget-button .elementor-button:hover,
+.wp-theme-academica .elementor-widget-button .elementor-button:focus {
+	border-color: var(--ask-accent-dark, #133a6b);
+	background-color: var(--ask-accent-dark, #133a6b);
+	color: #fff;
+}
+
+.wp-theme-academica .elementor-widget-button .elementor-button:focus-visible {
+	outline: 3px solid var(--ask-focus-ring, #0b0c0c);
+	outline-offset: 3px;
+}
+
+.wp-theme-academica .elementor-widget-icon-list .elementor-icon-list-text {
+	color: var(--ask-text, #0b0c0c);
+}
+
+.wp-theme-academica .elementor-widget-icon-list .elementor-icon-list-icon i,
+.wp-theme-academica .elementor-widget-icon-list .elementor-icon-list-icon svg {
+	color: var(--ask-accent, #1b4f8f);
+	fill: var(--ask-accent, #1b4f8f);
+}
+
+/* An Academica widget whose plugin is missing: a note for editors only. */
+.wpzoom-academica-missing {
+	padding: 12px 16px;
+	border: 1px dashed var(--ask-field-border, #6f777b);
+	font-size: 15px;
+}

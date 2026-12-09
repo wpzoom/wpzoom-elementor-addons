@@ -74,6 +74,10 @@ class WPZOOM_Elementor_Widgets {
 
 		// Add editor assets for pro upsell
 		add_action( 'elementor/editor/before_enqueue_scripts', [ $this, 'enqueue_editor_assets' ] );
+
+		// Academica: Elementor's default headings, text and buttons in the theme's style.
+		add_action( 'elementor/frontend/after_enqueue_styles', [ $this, 'enqueue_academica_styles' ] );
+		add_action( 'admin_init', [ $this, 'academica_inherit_theme_styles' ] );
 	}
 
 	/**
@@ -361,6 +365,38 @@ class WPZOOM_Elementor_Widgets {
 	 * @since 1.0.0
 	 * @access public
 	 */
+	/**
+	 * Academica: switch on Elementor's "Disable Default Colors" and "Disable Default Fonts"
+	 * (Elementor > Settings), which in Elementor's words make it inherit the theme's colours
+	 * and fonts. Without them the editor paints every new heading in Elementor's default blue
+	 * while the published page shows the theme's colours. Done once, and only on a site where
+	 * neither setting was ever saved, so a choice made in Elementor's settings is kept, also
+	 * if it is changed back later.
+	 *
+	 * @return void
+	 */
+	public function academica_inherit_theme_styles() {
+		if ( ! self::is_supported_theme( 'academica' ) || get_option( 'wpzoom_elementor_academica_defaults' ) || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		update_option( 'wpzoom_elementor_academica_defaults', 1 );
+		if ( false === get_option( 'elementor_disable_color_schemes' ) && false === get_option( 'elementor_disable_typography_schemes' ) ) {
+			update_option( 'elementor_disable_color_schemes', 'yes' );
+			update_option( 'elementor_disable_typography_schemes', 'yes' );
+		}
+	}
+
+	/**
+	 * Academica: assets/css/academica.css, on Elementor pages while the theme is active.
+	 *
+	 * @return void
+	 */
+	public function enqueue_academica_styles() {
+		if ( self::is_supported_theme( 'academica' ) ) {
+			wp_enqueue_style( 'wpzoom-elementor-addons-academica', WPZOOM_EL_ADDONS_URL . 'assets/css/academica.css', array(), WPZOOM_EL_ADDONS_VER );
+		}
+	}
+
 	public function enqueue_editor_assets() {
 		// Enqueue editor CSS for upgrade links
 		wp_enqueue_style(
