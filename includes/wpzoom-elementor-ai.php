@@ -43,7 +43,6 @@ final class AI_Screen {
 	 */
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'register_page' ), 99 );
-		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
 		add_filter( 'plugin_action_links_' . WPZOOM_EL_ADDONS_PLUGIN_BASE, array( __CLASS__, 'action_links' ) );
 	}
 
@@ -71,23 +70,6 @@ final class AI_Screen {
 			self::CAPABILITY,
 			self::PAGE,
 			array( __CLASS__, 'render' )
-		);
-	}
-
-	/**
-	 * Loads the screen's stylesheet on the screen only.
-	 *
-	 * @param string $hook_suffix Current admin page.
-	 */
-	public static function enqueue( $hook_suffix ) {
-		if ( '' === self::$hook || $hook_suffix !== self::$hook ) {
-			return;
-		}
-		wp_enqueue_style(
-			'wpzoom-elementor-addons-admin-ai',
-			WPZOOM_EL_ADDONS_URL . 'assets/css/admin-ai.css',
-			array(),
-			WPZOOM_EL_ADDONS_VER
 		);
 	}
 
@@ -128,6 +110,9 @@ final class AI_Screen {
 			'error_install'     => __( 'You are not allowed to install plugins on this site.', 'wpzoom-elementor-addons' ),
 			'error_activate'    => __( 'You are not allowed to activate plugins on this site.', 'wpzoom-elementor-addons' ),
 			'error_files'       => __( 'WordPress could not write the plugin files here.', 'wpzoom-elementor-addons' ),
+			'works_with'        => __( 'Works with', 'wpzoom-elementor-addons' ),
+			'learn_more'        => __( 'Learn more about AI Connect', 'wpzoom-elementor-addons' ),
+			'unsupported'       => __( 'AI features need WordPress 6.9 or newer.', 'wpzoom-elementor-addons' ),
 		);
 	}
 
@@ -151,46 +136,23 @@ final class AI_Screen {
 		if ( ! current_user_can( self::CAPABILITY ) ) {
 			return;
 		}
-		$has_installer = class_exists( '\WPZOOM_AI_Connect_Installer' );
-		$state         = $has_installer ? \WPZOOM_AI_Connect_Installer::state() : ( function_exists( 'wp_register_ability' ) ? 'missing' : 'unsupported' );
 		?>
 		<div class="wrap wpzoom-elementor-addons-screen">
 			<h1><?php esc_html_e( 'WPZOOM Addons', 'wpzoom-elementor-addons' ); ?></h1>
-
-			<div class="card wpzoom-elementor-addons-ai">
-				<h2><?php esc_html_e( 'Manage your Elementor pages with AI', 'wpzoom-elementor-addons' ); ?></h2>
-
-				<?php if ( 'unsupported' === $state ) : ?>
-					<p><?php esc_html_e( 'AI features need WordPress 6.9 or newer.', 'wpzoom-elementor-addons' ); ?></p>
-				<?php else : ?>
-					<p><?php esc_html_e( 'Connect Claude or ChatGPT to this site with the free WPZOOM AI Connect plugin and ask in plain words. It asks before it changes anything.', 'wpzoom-elementor-addons' ); ?></p>
-
-					<p><strong><?php esc_html_e( 'Try asking:', 'wpzoom-elementor-addons' ); ?></strong></p>
-					<ul class="wpzoom-elementor-addons-ai-prompts">
-						<?php foreach ( self::prompts() as $prompt ) : ?>
-							<li><?php echo esc_html( $prompt ); ?></li>
-						<?php endforeach; ?>
-					</ul>
-
-					<?php if ( $has_installer ) : ?>
-						<p class="wpzoom-elementor-addons-ai-action">
-							<?php
-							\WPZOOM_AI_Connect_Installer::button(
-								array(
-									'source' => self::SOURCE,
-									'class'  => 'button button-primary',
-									'labels' => self::labels(),
-								)
-							);
-							?>
-						</p>
-					<?php endif; ?>
-				<?php endif; ?>
-
-				<p>
-					<a href="<?php echo esc_url( self::LEARN_MORE_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Learn more about WPZOOM AI Connect', 'wpzoom-elementor-addons' ); ?></a>
-				</p>
-			</div>
+			<?php
+			if ( class_exists( '\WPZOOM_AI_Connect_Installer' ) ) {
+				\WPZOOM_AI_Connect_Installer::card(
+					array(
+						'source'         => self::SOURCE,
+						'title'          => __( 'Manage your Elementor pages with AI', 'wpzoom-elementor-addons' ),
+						'text'           => __( 'Connect Claude or ChatGPT to this site with the free WPZOOM AI Connect plugin, then ask in plain words. It asks before it changes anything.', 'wpzoom-elementor-addons' ),
+						'prompts'        => self::prompts(),
+						'labels'         => self::labels(),
+						'learn_more_url' => self::LEARN_MORE_URL,
+					)
+				);
+			}
+			?>
 		</div>
 		<?php
 	}
