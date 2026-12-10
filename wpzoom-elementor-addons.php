@@ -34,6 +34,9 @@ define( 'WPZOOM_EL_ADDONS_PLUGIN_DIR', dirname( WPZOOM_EL_ADDONS_PLUGIN_BASE ) )
 define( 'WPZOOM_EL_ADDONS_PATH', plugin_dir_path( WPZOOM_EL_ADDONS__FILE__ ) );
 define( 'WPZOOM_EL_ADDONS_URL', plugin_dir_url( WPZOOM_EL_ADDONS__FILE__ ) );
 
+// One-click install of the free WPZOOM AI Connect plugin (shared by WPZOOM products, declares its class on init).
+require_once WPZOOM_EL_ADDONS_PATH . 'includes/class-wpzoom-ai-connect-installer.php';
+
 // Instance the plugin
 WPZOOM_Elementor_Addons::instance();
 
@@ -258,6 +261,12 @@ final class WPZOOM_Elementor_Addons {
 			// Setup some extra stuff for specific widgets.
 			require_once WPZOOM_EL_ADDONS_PATH . 'includes/widgets/featured-category/category-image.php';
 			new \WPZOOMElementorWidgets\Featured_Category_Image();
+
+			// The plugin's own screen (Elementor > WPZOOM Addons) and its AI abilities.
+			if ( is_admin() ) {
+				require_once WPZOOM_EL_ADDONS_PATH . 'includes/wpzoom-elementor-ai.php';
+			}
+			require_once WPZOOM_EL_ADDONS_PATH . 'includes/wpzoom-elementor-abilities.php';
 		}
 	}
 

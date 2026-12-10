@@ -28,6 +28,10 @@ Elementor templates and widgets - Import professionally designed page templates,
 * Beautiful pre-designed templates for professionals
 * Unique layouts for **video & photo professionals**
 
+= Works with AI =
+
+Connect Claude, ChatGPT or another AI assistant to your site with the free [WPZOOM AI Connect](https://wordpress.org/plugins/wpzoom-ai-connect/) plugin, then ask it to change the team members on your About page or find which pages use the Posts Grid widget. WPZOOM Addons for Elementor registers its own abilities, so any MCP connector that supports the WordPress Abilities API can use them.
+
 = ⭐️ PRO FEATURES ⭐️ =
 * **Slideshow with Video Background**
 * **130+ Templates for Elementor**
@@ -136,6 +140,7 @@ No. The plugin only adds templates and widgets to the Elementor editor. It does 
 * New: Academica widgets: courses, documents, noticeboard, events, people directory and more
 * New: Academica pages in the template library (homepage, courses, events, people, policies, noticeboard)
 * Improved: with the Academica theme, Elementor's headings, text and buttons use the theme's colours and fonts
+* New: "WPZOOM Addons" page under Elementor with example AI prompts and one-click setup of WPZOOM AI Connect
 
 = 1.4.23 =
 * New: Portfolio Showcase — "Display Client" option: shows the project's client under its title, before the director and year
