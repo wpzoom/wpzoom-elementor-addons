@@ -28,6 +28,9 @@ final class Abilities {
 	const PREFIX = 'wpzoom-elementor-addons/';
 
 	/** Elementor widget names of this plugin start with this. */
+	/** Most posts find-widget-usage looks at; a site with more Elementor pages than this gets the most recently edited ones. */
+	const SCAN_LIMIT = 500;
+
 	const WIDGET_PREFIX = 'wpzoom-elementor-addons-';
 
 	/** Who may run the abilities: anyone who can open the Elementor editor, where the widgets and the library live. */
@@ -104,6 +107,7 @@ final class Abilities {
 				'category'            => 'wpzoom',
 				'input_schema'        => array(
 					'type'                 => 'object',
+					'default'              => array(), // So a call with no input runs with the defaults.
 					'properties'           => array(
 						'search' => array(
 							'type'        => 'string',
@@ -154,6 +158,7 @@ final class Abilities {
 				'category'            => 'wpzoom',
 				'input_schema'        => array(
 					'type'                 => 'object',
+					'default'              => array(), // So a call with no input runs with the defaults.
 					'properties'           => array(
 						'widget' => array(
 							'type'        => 'string',
@@ -210,6 +215,7 @@ final class Abilities {
 				'category'            => 'wpzoom',
 				'input_schema'        => array(
 					'type'                 => 'object',
+					'default'              => array(), // So a call with no input runs with the defaults.
 					'properties'           => array(
 						'type'      => array(
 							'type'        => 'string',
@@ -467,38 +473,44 @@ final class Abilities {
 
 		$needle = '"widgetType":"' . ( '' !== $widget ? $widget . '"' : self::WIDGET_PREFIX );
 
-		// Elementor keeps a page's layout as JSON in _elementor_data; look for the widget type in it.
+		// Elementor keeps a page's layout as JSON in _elementor_data; look for the widget type in it. Only the post IDs
+		// come back from the search (at most SCAN_LIMIT of them); a layout is read only for the posts returned.
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- a search across post meta that WP_Query cannot do; read-only.
-		$rows = $wpdb->get_results(
+		$ids = $wpdb->get_col(
 			$wpdb->prepare(
-				"SELECT pm.post_id, pm.meta_value FROM {$wpdb->postmeta} pm
+				"SELECT pm.post_id FROM {$wpdb->postmeta} pm
 				INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
 				WHERE pm.meta_key = '_elementor_data' AND pm.meta_value LIKE %s
 				AND p.post_type <> 'revision' AND p.post_status NOT IN ( 'trash', 'auto-draft', 'inherit' )
-				ORDER BY p.post_modified_gmt DESC",
-				'%' . $wpdb->esc_like( $needle ) . '%'
+				ORDER BY p.post_modified_gmt DESC
+				LIMIT %d",
+				'%' . $wpdb->esc_like( $needle ) . '%',
+				self::SCAN_LIMIT
 			)
 		);
 
 		$posts = array();
 		$total = 0;
-		foreach ( (array) $rows as $row ) {
-			$post_id = (int) $row->post_id;
+		foreach ( (array) $ids as $post_id ) {
+			$post_id = (int) $post_id;
 			if ( ! current_user_can( 'edit_post', $post_id ) ) {
 				continue;
 			}
+			++$total;
+			if ( count( $posts ) >= $limit ) {
+				continue;
+			}
+			$data   = get_post_meta( $post_id, '_elementor_data', true );
+			$data   = is_string( $data ) ? $data : wp_json_encode( $data );
 			$counts = array();
-			if ( preg_match_all( '/"widgetType":"(' . preg_quote( self::WIDGET_PREFIX, '/' ) . '[a-z0-9_-]+)"/', (string) $row->meta_value, $matches ) ) {
+			if ( preg_match_all( '/"widgetType":"(' . preg_quote( self::WIDGET_PREFIX, '/' ) . '[a-z0-9_-]+)"/', (string) $data, $matches ) ) {
 				$counts = array_count_values( $matches[1] );
 			}
 			if ( '' !== $widget ) {
 				$counts = array_intersect_key( $counts, array( $widget => true ) );
 			}
 			if ( empty( $counts ) ) {
-				continue;
-			}
-			++$total;
-			if ( count( $posts ) >= $limit ) {
+				--$total;
 				continue;
 			}
 			$post    = get_post( $post_id );
