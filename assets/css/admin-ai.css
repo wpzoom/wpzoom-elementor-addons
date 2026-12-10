@@ -1,0 +1,29 @@
+/* Elementor > WPZOOM Addons screen */
+
+.wpzoom-elementor-addons-screen .card {
+	max-width: 640px;
+	padding: 8px 24px 16px;
+}
+
+.wpzoom-elementor-addons-ai-prompts {
+	list-style: disc;
+	margin-left: 20px;
+}
+
+.wpzoom-elementor-addons-ai-prompts li {
+	margin-bottom: 6px;
+}
+
+.wpzoom-elementor-addons-ai-action .wpzoom-aic-status {
+	display: block;
+	margin-top: 8px;
+}
+
+.wpzoom-elementor-addons-ai-action .wpzoom-aic-status.is-error {
+	color: #b32d2e;
+}
+
+.wpzoom-elementor-addons-ai-action .button.is-busy {
+	opacity: 0.7;
+	pointer-events: none;
+}
