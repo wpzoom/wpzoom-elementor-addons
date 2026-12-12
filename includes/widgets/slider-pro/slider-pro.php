@@ -1008,6 +1008,8 @@ class Slider_Pro extends Widget_Base {
 						$slide_url                       = trim( get_post_meta( get_the_ID(), 'wpzoom_slide_url', true ) );
 						$btn_title                       = trim( get_post_meta( get_the_ID(), 'wpzoom_slide_button_title', true ) );
 						$btn_url                         = trim( get_post_meta( get_the_ID(), 'wpzoom_slide_button_url', true ) );
+						// "Open links in a new tab" of the slide, in themes that have it.
+						$link_target_attr                = get_post_meta( get_the_ID(), 'wpzoom_slide_open_new_tab', true ) ? ' target="_blank" rel="noopener noreferrer"' : '';
 						$large_image_url                 = wp_get_attachment_image_src( get_post_thumbnail_id(), 'featured@2x' );
                         $medium_image_url = wp_get_attachment_image_src(get_post_thumbnail_id(), 'featured');
 						$small_image_url                 = wp_get_attachment_image_src( get_post_thumbnail_id(), 'featured-small' );
@@ -1159,7 +1161,7 @@ class Slider_Pro extends Widget_Base {
 										?>
 										<?php the_title( '<h1 ' . $this->get_render_attribute_string( '_slide_title' ) . '>', '</h1>'); ?>
 									<?php } else { ?>
-										<?php the_title( sprintf( '<h1 ' . $this->get_render_attribute_string( '_slide_title' ) . '><a href="%s">', esc_url( $slide_url ) ), '</a></h1>'); ?>
+										<?php the_title( sprintf( '<h1 ' . $this->get_render_attribute_string( '_slide_title' ) . '><a href="%s"%s>', esc_url( $slide_url ), $link_target_attr ), '</a></h1>'); ?>
 									<?php } ?>
 
                                 <?php } else { ?>
@@ -1169,7 +1171,7 @@ class Slider_Pro extends Widget_Base {
                                         ?>
                                         <?php the_title( '<h3 ' . $this->get_render_attribute_string( '_slide_title' ) . '>', '</h3>'); ?>
                                     <?php } else { ?>
-                                        <?php the_title( sprintf( '<h3 ' . $this->get_render_attribute_string( '_slide_title' ) . '><a href="%s">', esc_url( $slide_url ) ), '</a></h3>'); ?>
+                                        <?php the_title( sprintf( '<h3 ' . $this->get_render_attribute_string( '_slide_title' ) . '><a href="%s"%s>', esc_url( $slide_url ), $link_target_attr ), '</a></h3>'); ?>
                                     <?php } ?>
 
                                 <?php } ?>
@@ -1179,7 +1181,7 @@ class Slider_Pro extends Widget_Base {
 								<?php if ( ! empty( $btn_title ) && ! empty( $btn_url ) ) {
 									?>
 									<div class="slide_button">
-										<a href="<?php echo esc_url( $btn_url ); ?>"><?php echo esc_html( $btn_title ); ?></a>
+										<a href="<?php echo esc_url( $btn_url ); ?>"<?php echo $link_target_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed text. ?>><?php echo esc_html( $btn_title ); ?></a>
 									</div><?php
 								} 
 								?>
