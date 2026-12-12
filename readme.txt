@@ -4,7 +4,7 @@ Author URI:        https://www.wpzoom.com/
 Requires at least: 6.5
 Requires PHP:      7.4
 Tested up to:      7.2
-Stable tag:        1.4.24
+Stable tag:        1.4.25
 License:           GNU General Public License v2
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html
 Tags:              elementor, elementor templates, starter templates, elementor widgets, elementor addons
@@ -135,6 +135,9 @@ No. The plugin only adds templates and widgets to the Elementor editor. It does 
 
 
 == Changelog ==
+
+= 1.4.25 =
+* New: Slideshow: links open in a new tab when the slide has that option on
 
 = 1.4.24 =
 * New: Academica widgets: courses, documents, noticeboard, events, people directory and more
