@@ -118,6 +118,16 @@
 	background: linear-gradient(to top, var(--wpz-overlay-bg, rgba(0, 0, 0, 0.6)), rgba(0, 0, 0, 0) 50%);
 }
 
+.portfolio-grid.wpz-hover-spotlight[class*="wpz-overlay-pos--top-"] .portfolio_item .entry-thumbnail-popover,
+.portfolio-grid.wpz-hover-spotlight[class*="wpz-overlay-pos--top-"] .portfolio_item:hover .entry-thumbnail-popover {
+	background: linear-gradient(to bottom, var(--wpz-overlay-bg, rgba(0, 0, 0, 0.6)), rgba(0, 0, 0, 0) 50%);
+}
+
+.portfolio-grid.wpz-hover-spotlight[class*="wpz-overlay-pos--center-"] .portfolio_item .entry-thumbnail-popover,
+.portfolio-grid.wpz-hover-spotlight[class*="wpz-overlay-pos--center-"] .portfolio_item:hover .entry-thumbnail-popover {
+	background: var(--wpz-overlay-bg, rgba(0, 0, 0, 0.25));
+}
+
 .portfolio-grid.wpz-hover-spotlight .portfolio_item .entry-thumbnail-popover-content .entry-meta {
 	padding: 20px 24px;
 }
@@ -129,6 +139,12 @@
 	bottom: 9px;
 	left: auto;
 	transform: none;
+}
+
+/* With the title at the bottom right, the icon is at the left */
+.portfolio-grid.wpz-hover-spotlight.wpz-overlay-pos--bottom-right .portfolio_item .entry-thumbnail-popover-content .entry-meta .portfolio-popup-video {
+	right: auto;
+	left: 6px;
 }
 
 /* Without the lightbox, the title is outside .entry-meta */
