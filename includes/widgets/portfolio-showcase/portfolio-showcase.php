@@ -503,6 +503,28 @@ class Portfolio_Showcase extends Widget_Base
             'portfolio_showcase_styles!' => 'eccentric',
         );
         $this->add_control(
+            'hover_style',
+            array(
+                'label'       => esc_html__('Hover Style', 'wpzoom-elementor-addons'),
+                'label_block' => true,
+                'type'        => 'wpzoom_image_picker',
+                // Widgets that are already on pages don't store it, so the default has to stay the old look.
+                'default'     => 'overlay',
+                'options'     => array(
+                    'overlay'   => array(
+                        'label' => esc_html__('Dark Overlay', 'wpzoom-elementor-addons'),
+                        'image' => plugins_url('/assets/images/hover-overlay.jpg', __FILE__),
+                    ),
+                    'spotlight' => array(
+                        'label' => esc_html__('Spotlight', 'wpzoom-elementor-addons'),
+                        'image' => plugins_url('/assets/images/hover-spotlight.jpg', __FILE__),
+                    ),
+                ),
+                'description' => esc_html__('Spotlight keeps the item under the mouse bright and dims the others.', 'wpzoom-elementor-addons'),
+                'condition'   => $overlay_condition,
+            )
+        );
+        $this->add_control(
             'overlay_title_visibility',
             array(
                 'label'       => esc_html__('Title Visibility', 'wpzoom-elementor-addons'),
@@ -523,7 +545,7 @@ class Portfolio_Showcase extends Widget_Base
                 'label'     => esc_html__('Title Position', 'wpzoom-elementor-addons'),
                 'type'      => Controls_Manager::SELECT,
                 'options'   => array(
-                    'default'       => esc_html__('Default (Centered)', 'wpzoom-elementor-addons'),
+                    'default'       => esc_html__('Default', 'wpzoom-elementor-addons'),
                     'top-left'      => esc_html__('Top Left', 'wpzoom-elementor-addons'),
                     'top-center'    => esc_html__('Top Center', 'wpzoom-elementor-addons'),
                     'top-right'     => esc_html__('Top Right', 'wpzoom-elementor-addons'),
@@ -1200,7 +1222,7 @@ class Portfolio_Showcase extends Widget_Base
             'selectors'            => [
                     '{{WRAPPER}} .portfolio-grid' => '{{VALUE}}'
             ],
-            'condition'            => $overlay_visible_condition,
+            'condition'            => array_merge($overlay_visible_condition, [ 'hover_style!' => 'spotlight' ]),
             ]
         );
 
@@ -1244,6 +1266,15 @@ class Portfolio_Showcase extends Widget_Base
             'selectors' => array(
             '{{WRAPPER}} .portfolio-grid .portfolio_item:hover .entry-thumbnail-popover, .portfolio-showcase .portfolio_item:hover .entry-thumbnail-popover' => 'background-color: {{VALUE}};'
             ),
+            // Not with the Spotlight hover style, which has no layer over the item.
+            'conditions' => [
+                'relation' => 'or',
+                'terms'    => [
+                    [ 'name' => 'hover_style', 'operator' => '!==', 'value' => 'spotlight' ],
+                    [ 'name' => 'layout_type', 'operator' => '!==', 'value' => 'full-width' ],
+                    [ 'name' => 'portfolio_showcase_styles', 'operator' => '===', 'value' => 'eccentric' ],
+                ],
+            ],
             ]
         );
 
@@ -2671,6 +2702,10 @@ class Portfolio_Showcase extends Widget_Base
         if ( 'full-width' === $layout_type ) {
             $overlay_visibility = ! empty( $settings['overlay_title_visibility'] ) ? $settings['overlay_title_visibility'] : 'hover';
             $overlay_position   = ! empty( $settings['overlay_title_position'] ) ? $settings['overlay_title_position'] : 'default';
+            if ( isset( $settings['hover_style'] ) && 'spotlight' === $settings['hover_style'] ) {
+                $overlay_classes .= ' wpz-hover-spotlight';
+                $overlay_position = 'default' === $overlay_position ? 'bottom-left' : $overlay_position;
+            }
             $overlay_classes   .= ' wpz-overlay-title--' . sanitize_html_class( $overlay_visibility );
             if ( 'default' !== $overlay_position ) {
                 $overlay_classes .= ' wpz-overlay-pos--' . sanitize_html_class( $overlay_position );
@@ -2835,13 +2870,15 @@ class Portfolio_Showcase extends Widget_Base
                 $video_atts = array(
                     'loop',
                     'muted',
-                    // 'preload="none"',
                     'playsinline',
                     'poster=' . esc_attr(get_the_post_thumbnail_url(get_the_ID(), $size)) . ''
                 );
 
                 if ($always_play_background_video) {
                     $video_atts[] = 'autoplay';
+                } else {
+                    // The poster shows until the first hover loads the video. No quotes: the list is escaped below.
+                    $video_atts[] = 'preload=none';
                 }
 
                 $video_atts           = implode(' ', $video_atts);

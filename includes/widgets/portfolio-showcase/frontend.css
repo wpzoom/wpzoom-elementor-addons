@@ -103,3 +103,65 @@
 .portfolio-grid.wpz-overlay-no-icon .portfolio_item .entry-thumbnail-popover .portfolio-popup-video {
 	display: none;
 }
+
+/* Hover Style: Spotlight. The item under the pointer stays bright and the others step back, so a hover video can be
+   seen. The title is at the bottom left unless the widget has another Title Position. */
+.portfolio-grid.wpz-hover-spotlight .portfolio_item img,
+.portfolio-grid.wpz-hover-spotlight .portfolio_item.is-portfolio-gallery-video-background img,
+.portfolio-grid.wpz-hover-spotlight .portfolio_item video {
+	transform: none;
+	transition: filter 0.35s ease;
+}
+
+.portfolio-grid.wpz-hover-spotlight .portfolio_item .entry-thumbnail-popover,
+.portfolio-grid.wpz-hover-spotlight .portfolio_item:hover .entry-thumbnail-popover {
+	background: linear-gradient(to top, var(--wpz-overlay-bg, rgba(0, 0, 0, 0.6)), rgba(0, 0, 0, 0) 50%);
+}
+
+.portfolio-grid.wpz-hover-spotlight .portfolio_item .entry-thumbnail-popover-content .entry-meta {
+	padding: 20px 24px;
+}
+
+/* The play / zoom icon is at the bottom right, in line with the title (its box is 60px, the icon is smaller) */
+.portfolio-grid.wpz-hover-spotlight .portfolio_item .entry-thumbnail-popover-content .entry-meta .portfolio-popup-video {
+	top: auto;
+	right: 6px;
+	bottom: 9px;
+	left: auto;
+	transform: none;
+}
+
+/* Without the lightbox, the title is outside .entry-meta */
+.portfolio-grid.wpz-hover-spotlight .portfolio_item .entry-thumbnail-popover-content:not(.lightbox_popup_insp) {
+	top: 0;
+	bottom: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: flex-end;
+	padding: 20px 24px;
+	text-align: left;
+}
+
+.portfolio-grid.wpz-hover-spotlight .portfolio_item .entry-thumbnail-popover-content:not(.lightbox_popup_insp) .entry-meta {
+	padding: 0;
+}
+
+@media (hover: hover) {
+	.portfolio-grid.wpz-hover-spotlight:has(.portfolio_item:hover) .portfolio_item:not(:hover) img,
+	.portfolio-grid.wpz-hover-spotlight:has(.portfolio_item:hover) .portfolio_item:not(:hover) video {
+		filter: brightness(0.45);
+	}
+}
+
+/* No hover, so the title and the icon are always there */
+@media (hover: none) {
+	.portfolio-grid.wpz-hover-spotlight .portfolio_item .entry-thumbnail-popover,
+	.portfolio-grid.wpz-hover-spotlight .portfolio_item .entry-thumbnail-popover-content {
+		opacity: 1;
+	}
+
+	.portfolio-grid.wpz-hover-spotlight .portfolio_item .entry-thumbnail-popover-content .entry-meta {
+		display: flex;
+	}
+}

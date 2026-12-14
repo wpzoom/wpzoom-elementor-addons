@@ -1714,13 +1714,15 @@ class Portfolio_Reel extends Widget_Base {
                 $video_atts = array(
                     'loop',
                     'muted',
-                    // 'preload="none"',
                     'playsinline',
                     'poster=' . esc_attr( get_the_post_thumbnail_url( get_the_ID(), $size ) ) . ''
                 );
 
                 if ($always_play_background_video) {
                     $video_atts[] = 'autoplay';
+                } else {
+                    // The poster shows until the first hover loads the video.
+                    $video_atts[] = 'preload="none"';
                 }
 
                 $video_atts           = implode( ' ', $video_atts );

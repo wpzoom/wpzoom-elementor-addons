@@ -134,6 +134,10 @@ No. The plugin only adds templates and widgets to the Elementor editor. It does 
 7. Custom Elementor Widgets
 
 
+== Credits ==
+
+Photos of the Hover Style option in the Portfolio widget, CC0, from the WordPress Photo Directory (https://wordpress.org/photos/), and the sunrise, public domain, from the US Bureau of Land Management (https://commons.wikimedia.org/wiki/File:King_Range_National_Conservation_Area_(18372912993).webm).
+
 == Changelog ==
 
 = 1.4.25 =
