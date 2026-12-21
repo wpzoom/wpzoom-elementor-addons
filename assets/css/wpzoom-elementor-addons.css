@@ -684,3 +684,15 @@
     cursor: not-allowed;
     pointer-events: none;
 }
+
+/* Header & Footer builder: a line of help above the Header or Footer templates */
+#wpzoom-elementor-templates-header.wpzoom-library-hint {
+	margin: 4px 30px 0;
+	padding: 12px 16px;
+	border-radius: 6px;
+	background: rgba(128, 128, 128, 0.14);
+	color: inherit;
+	font-size: 14px;
+	line-height: 1.5;
+	text-align: left;
+}

@@ -73,10 +73,12 @@ final class Header_Footer {
 		add_action( 'init', array( $this, 'register_assets' ) );
 		add_action( 'admin_menu', array( $this, 'admin_menu' ), 100 );
 		add_action( 'add_meta_boxes_' . self::POST_TYPE, array( $this, 'add_meta_box' ) );
+		add_action( 'load-post-new.php', array( $this, 'new_footer_title' ) );
 		add_action( 'save_post_' . self::POST_TYPE, array( $this, 'save_meta' ), 10, 2 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_assets' ) );
 		add_action( 'wp_ajax_wpzoom_hf_search_content', array( $this, 'ajax_search_content' ) );
 		add_action( 'wp_ajax_wpzoom_hf_template_settings', array( $this, 'ajax_template_settings' ) );
+		add_action( 'wp_ajax_wpzoom_hf_save_draft_settings', array( $this, 'ajax_save_draft_settings' ) );
 		add_filter( 'manage_' . self::POST_TYPE . '_posts_columns', array( $this, 'list_columns' ) );
 		add_action( 'manage_' . self::POST_TYPE . '_posts_custom_column', array( $this, 'list_column_content' ), 10, 2 );
 
@@ -110,8 +112,8 @@ final class Header_Footer {
 			'name'               => esc_html__( 'Headers & Footers', 'wpzoom-elementor-addons' ),
 			'singular_name'      => esc_html__( 'Header or Footer', 'wpzoom-elementor-addons' ),
 			'menu_name'          => esc_html__( 'Header & Footer', 'wpzoom-elementor-addons' ),
-			'add_new'            => esc_html__( 'Add New', 'wpzoom-elementor-addons' ),
-			'add_new_item'       => esc_html__( 'Add New Header or Footer', 'wpzoom-elementor-addons' ),
+			'add_new'            => esc_html__( 'Add New Header', 'wpzoom-elementor-addons' ),
+			'add_new_item'       => esc_html__( 'Add New Header', 'wpzoom-elementor-addons' ),
 			'edit_item'          => esc_html__( 'Edit Header or Footer', 'wpzoom-elementor-addons' ),
 			'new_item'           => esc_html__( 'New Header or Footer', 'wpzoom-elementor-addons' ),
 			'view_item'          => esc_html__( 'View', 'wpzoom-elementor-addons' ),
@@ -204,6 +206,21 @@ final class Header_Footer {
 	}
 
 	/**
+	 * "Add New Footer" opens the new post screen titled for a footer.
+	 *
+	 * @return void
+	 */
+	public function new_footer_title() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( isset( $_GET['post_type'], $_GET['wpzoom_hf_type'] ) && self::POST_TYPE === $_GET['post_type'] && 'footer' === $_GET['wpzoom_hf_type'] ) {
+			$object = get_post_type_object( self::POST_TYPE );
+			if ( $object ) {
+				$object->labels->add_new_item = esc_html__( 'Add New Footer', 'wpzoom-elementor-addons' );
+			}
+		}
+	}
+
+	/**
 	 * Settings meta box.
 	 *
 	 * @return void
@@ -234,8 +251,18 @@ final class Header_Footer {
 		$include = self::get_ids( $post->ID, self::META_INCLUDE );
 		$exclude = self::get_ids( $post->ID, self::META_EXCLUDE );
 
+		// "Add New Footer" opens a new post with Footer picked.
+		if ( 'auto-draft' === $post->post_status && isset( $_GET['wpzoom_hf_type'] ) && 'footer' === $_GET['wpzoom_hf_type'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$type = 'footer';
+		}
+
 		wp_nonce_field( self::NONCE, self::NONCE );
 		?>
+		<ol class="wpzoom-hf-steps">
+			<li><?php esc_html_e( 'Pick Header or Footer and where it is shown.', 'wpzoom-elementor-addons' ); ?></li>
+			<li><?php esc_html_e( 'Click Edit with Elementor. The WPZOOM Library opens with ready-made headers or footers: pick one, or close it and build your own.', 'wpzoom-elementor-addons' ); ?></li>
+			<li><?php esc_html_e( 'Edit the logo, menu and colors, then click Publish in Elementor. It replaces the theme\'s header or footer right away.', 'wpzoom-elementor-addons' ); ?></li>
+		</ol>
 		<table class="form-table wpzoom-hf-settings" role="presentation">
 			<tr>
 				<th scope="row"><?php esc_html_e( 'Type', 'wpzoom-elementor-addons' ); ?></th>
@@ -374,8 +401,19 @@ final class Header_Footer {
 			return;
 		}
 
-		$type    = isset( $_POST['wpzoom_hf_type'] ) && 'footer' === $_POST['wpzoom_hf_type'] ? 'footer' : 'header';
-		$display = isset( $_POST['wpzoom_hf_display'] ) ? sanitize_key( $_POST['wpzoom_hf_display'] ) : 'entire';
+		self::save_settings( $post_id, $_POST ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified above.
+	}
+
+	/**
+	 * Save Type, Display on, the selected pages and the pages to hide on, from submitted fields.
+	 *
+	 * @param int   $post_id Post ID.
+	 * @param array $fields  Submitted fields ($_POST).
+	 * @return void
+	 */
+	private static function save_settings( $post_id, $fields ) {
+		$type    = isset( $fields['wpzoom_hf_type'] ) && 'footer' === $fields['wpzoom_hf_type'] ? 'footer' : 'header';
+		$display = isset( $fields['wpzoom_hf_display'] ) ? sanitize_key( $fields['wpzoom_hf_display'] ) : 'entire';
 		if ( ! array_key_exists( $display, self::display_options() ) ) {
 			$display = 'entire';
 		}
@@ -384,9 +422,35 @@ final class Header_Footer {
 		update_post_meta( $post_id, self::META_DISPLAY, $display );
 
 		foreach ( array( 'wpzoom_hf_include' => self::META_INCLUDE, 'wpzoom_hf_exclude' => self::META_EXCLUDE ) as $field => $meta ) {
-			$ids = isset( $_POST[ $field ] ) ? array_values( array_unique( array_filter( array_map( 'absint', (array) wp_unslash( $_POST[ $field ] ) ) ) ) ) : array();
+			$ids = isset( $fields[ $field ] ) ? array_values( array_unique( array_filter( array_map( 'absint', (array) wp_unslash( $fields[ $field ] ) ) ) ) ) : array();
 			update_post_meta( $post_id, $meta, $ids );
 		}
+	}
+
+	/**
+	 * Save the settings of a header or footer that is not published yet, as they change.
+	 *
+	 * Elementor's "Edit with Elementor" button saves a new post with an autosave, which
+	 * leaves out the settings box, so they are saved here before it is clicked. Published
+	 * ones wait for Update, so a change is not live before it is saved.
+	 *
+	 * @return void
+	 */
+	public function ajax_save_draft_settings() {
+		check_ajax_referer( self::NONCE, 'nonce' );
+
+		$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
+		$post    = $post_id ? get_post( $post_id ) : null;
+
+		if ( ! $post || self::POST_TYPE !== $post->post_type || ! current_user_can( 'edit_theme_options' ) ) {
+			wp_send_json_error( null, 403 );
+		}
+		if ( ! in_array( $post->post_status, array( 'auto-draft', 'draft' ), true ) ) {
+			wp_send_json_error();
+		}
+
+		self::save_settings( $post_id, $_POST );
+		wp_send_json_success();
 	}
 
 	/**
@@ -412,11 +476,25 @@ final class Header_Footer {
 					'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
 					'nonce'       => wp_create_nonce( self::NONCE ),
 					'placeholder' => esc_html__( 'Search pages and posts', 'wpzoom-elementor-addons' ),
+					'postId'      => (int) get_the_ID(),
+					'saveDraft'   => in_array( get_post_status(), array( 'auto-draft', 'draft' ), true ),
 				)
 			);
 		}
 
 		wp_enqueue_style( 'wpzoom-hf-admin', WPZOOM_EL_ADDONS_URL . 'includes/header-footer/assets/admin.css', array(), WPZOOM_EL_ADDONS_VER );
+
+		// The list screen: "Add New Footer" next to "Add New Header".
+		if ( 'edit.php' === $hook ) {
+			wp_add_inline_script(
+				'jquery-core',
+				sprintf(
+					'jQuery(function($){var $a=$(".wrap .page-title-action").first();if($a.length){$a.after(" ", $("<a/>",{"class":"page-title-action",href:%1$s,text:%2$s}));}});',
+					wp_json_encode( admin_url( 'post-new.php?post_type=' . self::POST_TYPE . '&wpzoom_hf_type=footer' ) ),
+					wp_json_encode( __( 'Add New Footer', 'wpzoom-elementor-addons' ) )
+				)
+			);
+		}
 	}
 
 	/**
@@ -962,7 +1040,45 @@ final class Header_Footer {
 		}
 
 		$post_id = $document->get_main_id();
-		if ( ! $post_id || self::POST_TYPE !== get_post_type( $post_id ) || 'header' !== self::get_type( $post_id ) ) {
+		if ( ! $post_id || self::POST_TYPE !== get_post_type( $post_id ) ) {
+			return;
+		}
+
+		// Where it is shown: set on the WordPress edit screen, repeated here so it is not a surprise.
+		$options = self::display_options();
+		$display = self::get_display( $post_id );
+		$shown   = $options[ $display ];
+		if ( 'selected' === $display ) {
+			$count = count( self::get_ids( $post_id, self::META_INCLUDE ) );
+			/* translators: %d: number of pages and posts. */
+			$shown = sprintf( _n( '%d selected page or post', '%d selected pages and posts', $count, 'wpzoom-elementor-addons' ), $count );
+		}
+
+		$document->start_controls_section(
+			'wpz_hf_section_display',
+			array(
+				'label' => esc_html__( 'Where It Is Shown', 'wpzoom-elementor-addons' ),
+				'tab'   => Controls_Manager::TAB_SETTINGS,
+			)
+		);
+
+		$document->add_control(
+			'wpz_hf_display_note',
+			array(
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => sprintf(
+					/* translators: 1: where it is shown, e.g. "Entire site". 2: link to the edit screen. */
+					esc_html__( 'Shown on: %1$s. Change it, or pick pages to hide it on, in %2$s.', 'wpzoom-elementor-addons' ),
+					'<strong>' . esc_html( $shown ) . '</strong>',
+					'<a href="' . esc_url( (string) get_edit_post_link( $post_id, 'raw' ) ) . '" target="_blank">' . esc_html__( 'its settings', 'wpzoom-elementor-addons' ) . '</a>'
+				),
+				'content_classes' => 'elementor-descriptor',
+			)
+		);
+
+		$document->end_controls_section();
+
+		if ( 'header' !== self::get_type( $post_id ) ) {
 			return;
 		}
 
@@ -1081,6 +1197,14 @@ final class Header_Footer {
 				'type'    => self::get_type( $post_id ),
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( self::NONCE ),
+				'i18n'    => array(
+					'libraryHintHeader' => __( 'Pick a header to start from: the logo, menu and colors can all be changed after you insert it. To build your own instead, close this window. The W button in the editor opens the library again.', 'wpzoom-elementor-addons' ),
+					'libraryHintFooter' => __( 'Pick a footer to start from: the text, menus and colors can all be changed after you insert it. To build your own instead, close this window. The W button in the editor opens the library again.', 'wpzoom-elementor-addons' ),
+					'tipHeader'         => __( 'Header added. Click any part of it to edit it. Sticky and transparent options are in Settings, under Header Behavior. Publish puts it on your site.', 'wpzoom-elementor-addons' ),
+					'tipFooter'         => __( 'Footer added. Click any part of it to edit it. Publish puts it on your site.', 'wpzoom-elementor-addons' ),
+					'tipButtonOptions'  => __( 'Header options', 'wpzoom-elementor-addons' ),
+					'tipButtonClose'    => __( 'Got it', 'wpzoom-elementor-addons' ),
+				),
 			)
 		);
 	}

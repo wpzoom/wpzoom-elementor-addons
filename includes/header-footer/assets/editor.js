@@ -1,11 +1,19 @@
 /**
- * Header & Footer builder, Elementor editor: an empty header or footer opens the
- * WPZOOM library on the Header or Footer sections, so there is a starting point.
+ * Header & Footer builder, Elementor editor.
+ *
+ * - An empty header or footer opens the WPZOOM library on the Header or Footer
+ *   sections, with a line of help, so there is a starting point.
+ * - A header template from the library also sets the header options.
+ * - After a template is inserted, a tip says where the next steps are.
  */
 (function ($) {
 	'use strict';
 
+	var data = window.wpzoomHFEditor || {};
+	var strings = data.i18n || {};
+	var isFooter = 'footer' === data.type;
 	var opened = false;
+	var tipShown = false;
 
 	function isEmpty() {
 		if (typeof elementor.getPreviewContainer === 'function') {
@@ -25,24 +33,68 @@
 		}
 		window.wpzoom.openLibrary({
 			tab: 'sections',
-			category: window.wpzoomHFEditor && 'footer' === window.wpzoomHFEditor.type ? 'footer' : 'header'
+			category: isFooter ? 'footer' : 'header',
+			hint: isFooter ? strings.libraryHintFooter : strings.libraryHintHeader,
+			gridCols: 3
 		});
 	}
 
-	/* A header template from the library also sets the header options (transparent, sticky). */
+	/* Open the document settings on the Header Behavior section. */
+	function openHeaderOptions() {
+		$e.route('panel/page-settings/settings');
+		setTimeout(function () {
+			var $heading = $('#elementor-panel .elementor-control-wpz_hf_section_header');
+			if ($heading.length && !$heading.hasClass('e-open') && !$heading.hasClass('elementor-open')) {
+				$heading.trigger('click');
+			}
+		}, 300);
+	}
+
+	/* A tip after the first template goes in: where the options are, and that Publish puts it live. */
+	function showTip() {
+		if (tipShown || !elementor.notifications || 'function' !== typeof elementor.notifications.showToast) {
+			return;
+		}
+		tipShown = true;
+
+		var buttons = [];
+		if (!isFooter) {
+			buttons.push({
+				name: 'wpz_hf_header_options',
+				text: strings.tipButtonOptions,
+				callback: openHeaderOptions
+			});
+		}
+		buttons.push({
+			name: 'wpz_hf_got_it',
+			text: strings.tipButtonClose
+		});
+
+		elementor.notifications.showToast({
+			message: isFooter ? strings.tipFooter : strings.tipHeader,
+			buttons: buttons,
+			sticky: true
+		});
+	}
+
 	window.wpzoom = window.wpzoom || {};
 	window.wpzoom.afterInsert = function (info) {
-		var data = window.wpzoomHFEditor || {};
-		if (!info || 'section' !== info.type || 'header' !== data.type) {
+		if (!info) {
+			return;
+		}
+		// Let the inserted template draw before the tip shows.
+		setTimeout(showTip, 600);
+
+		// A header template also sets the header options (transparent, sticky).
+		if ('section' !== info.type || isFooter) {
 			return;
 		}
 		$.get(data.ajaxUrl, { action: 'wpzoom_hf_template_settings', nonce: data.nonce, filename: info.filename }, function (response) {
 			if (!response || !response.success || !response.data || $.isEmptyObject(response.data)) {
 				return;
 			}
-			var documentContainer = elementor.documents.getCurrent().container;
 			$e.run('document/elements/settings', {
-				container: documentContainer,
+				container: elementor.documents.getCurrent().container,
 				settings: response.data,
 				options: { external: true }
 			});

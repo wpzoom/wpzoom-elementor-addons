@@ -158,9 +158,22 @@ function wpzoomI18n( key, fallback ) {
 			var request = windowWPZ.openWith;
 			windowWPZ.openWith = null;
 
+			// A line of help above the grid, and wider cards, for this opening only.
+			var $hint = $('#wpzoom-elementor-templates-header');
+			$hint.empty().removeClass('wpzoom-library-hint wpzoom-dark-mode');
+			windowWPZ.gridColsOverride = null;
+
 			if (!request || 'sections' !== request.tab) {
 				wpzoom_get_library_view('templates');
 				return;
+			}
+
+			if (request.hint) {
+				$hint.addClass('wpzoom-library-hint').text(request.hint)
+					.toggleClass('wpzoom-dark-mode', 'dark' === elementor.settings.editorPreferences.model.get('ui_theme'));
+			}
+			if (request.gridCols) {
+				windowWPZ.gridColsOverride = parseInt(request.gridCols, 10) || null;
 			}
 
 			windowWPZ.currentTab = 'sections';
@@ -305,6 +318,10 @@ function wpzoomI18n( key, fallback ) {
 								// Update no-media toggle state for the new tab
 								wpzoom_update_media_toggle_for_tab(windowWPZ.currentTab);
 
+								// The Header & Footer hint and wider cards are for the tab it opened on.
+								windowWPZ.gridColsOverride = null;
+								$('#wpzoom-elementor-templates-header').empty().removeClass('wpzoom-library-hint');
+
 								// Load content for new tab
 								wpzoom_get_library_view(windowWPZ.currentTab);
 							});
@@ -385,6 +402,7 @@ function wpzoomI18n( key, fallback ) {
 						$(document).on('click', '.wpzoom-grid-btn', function () {
 							var cols = parseInt($(this).data('cols')) || 5;
 							windowWPZ.gridCols = cols;
+							windowWPZ.gridColsOverride = null;
 							wpzoom_apply_grid_cols(cols);
 						});
 						windowWPZ.gridInitialized = true;
@@ -624,14 +642,16 @@ function wpzoomI18n( key, fallback ) {
 	}
 
 	/* Apply grid column class and persist preference */
-	function wpzoom_apply_grid_cols(cols) {
+	function wpzoom_apply_grid_cols(cols, persist) {
 		cols = parseInt(cols) || 5;
 		$('.wpzoom-main-tiled-view')
 			.removeClass('wpzoom-grid-cols-3 wpzoom-grid-cols-4 wpzoom-grid-cols-5')
 			.addClass('wpzoom-grid-cols-' + cols);
 		$('.wpzoom-grid-btn').removeClass('wpzoom-grid-btn-active');
 		$('.wpzoom-grid-btn[data-cols="' + cols + '"]').addClass('wpzoom-grid-btn-active');
-		try { localStorage.setItem('wpzoom_library_grid_cols', cols); } catch(e) {}
+		if (false !== persist) {
+			try { localStorage.setItem('wpzoom_library_grid_cols', cols); } catch(e) {}
+		}
 	}
 
 	/* Apply all filters: dropdowns + search text */
@@ -734,14 +754,14 @@ function wpzoomI18n( key, fallback ) {
 					WPZCached = data; // keep legacy cache in sync
 				}
 				WPZupdateActions(insertIndex);
-			wpzoom_apply_grid_cols(windowWPZ.gridCols || 5);
+			wpzoom_apply_grid_cols(windowWPZ.gridColsOverride || windowWPZ.gridCols || 5, !windowWPZ.gridColsOverride);
 				wpzoom_apply_all_filters();
 			});
 		} else {
 			hideLoadingView();
 			$('.wpzoom__main-view').html(cached);
 			WPZupdateActions(insertIndex);
-			wpzoom_apply_grid_cols(windowWPZ.gridCols || 5);
+			wpzoom_apply_grid_cols(windowWPZ.gridColsOverride || windowWPZ.gridCols || 5, !windowWPZ.gridColsOverride);
 			wpzoom_apply_all_filters();
 		}
 

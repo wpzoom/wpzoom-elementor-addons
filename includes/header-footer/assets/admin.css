@@ -1,4 +1,13 @@
 /* Header & Footer builder: edit screen and list. */
+.wpzoom-hf-steps {
+	margin: 12px 0 4px 20px;
+	color: #50575e;
+}
+
+.wpzoom-hf-steps li {
+	margin-bottom: 4px;
+}
+
 .wpzoom-hf-settings th {
 	width: 160px;
 }
