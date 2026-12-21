@@ -32,6 +32,9 @@ class Header_Document extends Post {
 		$properties['cpt']                       = array();
 		$properties['support_page_layout']       = false;
 		$properties['support_wp_page_templates'] = false;
+		// Elementor's Finder would create these as library templates (no post type of their
+		// own); it already offers new headers and footers through the post type.
+		$properties['show_in_finder']            = false;
 
 		return $properties;
 	}
