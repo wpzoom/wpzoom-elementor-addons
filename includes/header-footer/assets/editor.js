@@ -70,10 +70,11 @@
 			text: strings.tipButtonClose
 		});
 
+		// Not sticky: Elementor has one shared toast, and a sticky one stays sticky for every
+		// later notice of the session. The default (10 seconds, or a click) is long enough.
 		elementor.notifications.showToast({
 			message: isFooter ? strings.tipFooter : strings.tipHeader,
-			buttons: buttons,
-			sticky: true
+			buttons: buttons
 		});
 	}
 
