@@ -1,0 +1,906 @@
+/**
+ * WPZOOM Elementor Addons: Header & Footer builder and its widgets
+ * (Site Logo, Nav Menu, Search, Cart, Copyright).
+ */
+
+/* ------------------------------------------------------------------
+ * Header behavior
+ * ------------------------------------------------------------------ */
+
+.wpz-hf-header {
+	position: relative;
+	z-index: 990;
+	width: 100%;
+	transition: background-color .25s ease, box-shadow .25s ease;
+}
+
+.wpz-hf-header .elementor > .e-con,
+.wpz-hf-header .elementor > .elementor-section {
+	transition: background-color .25s ease;
+}
+
+/* Sticky */
+.wpz-hf-header.wpz-hf-sticky {
+	position: sticky;
+	top: 0;
+}
+
+.admin-bar .wpz-hf-header.wpz-hf-sticky {
+	top: 32px;
+}
+
+/* Transparent: over the top of the page */
+.wpz-hf-header.wpz-hf-transparent {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+}
+
+.wpz-hf-header.wpz-hf-transparent.wpz-hf-sticky {
+	position: fixed;
+}
+
+.admin-bar .wpz-hf-header.wpz-hf-transparent {
+	top: 0;
+}
+
+.admin-bar .wpz-hf-header.wpz-hf-transparent.wpz-hf-sticky {
+	top: 32px;
+}
+
+body.wpz-hf-transparent-header {
+	position: relative;
+}
+
+.wpz-hf-transparent:not(.wpz-hf-scrolled) .elementor > .e-con,
+.wpz-hf-transparent:not(.wpz-hf-scrolled) .elementor > .elementor-section,
+.wpz-hf-transparent:not(.wpz-hf-scrolled) .elementor > .e-con > .e-con {
+	background-color: transparent !important;
+	background-image: none !important;
+	border-color: transparent !important;
+}
+
+/* Colors over the cover */
+.wpz-hf-transparent--color:not(.wpz-hf-scrolled) {
+	--wpz-hf-color: var(--wpz-hf-transparent-color);
+}
+
+/* Colors once scrolled */
+.wpz-hf-scrolled-color.wpz-hf-scrolled {
+	--wpz-hf-color: var(--wpz-hf-scrolled-color);
+}
+
+.wpz-hf-transparent--color:not(.wpz-hf-scrolled) :is(.wpz-nav-menu__list > li > a, .wpz-nav-menu__list > li > .wpz-nav-menu__sub-toggle, .wpz-nav-menu__toggle, .wpz-site-logo__title, .wpz-search__toggle, .wpz-cart__link, .elementor-heading-title, .elementor-icon, .elementor-icon-list-text, .elementor-icon-list-icon, .elementor-widget-text-editor),
+.wpz-hf-scrolled-color.wpz-hf-scrolled :is(.wpz-nav-menu__list > li > a, .wpz-nav-menu__list > li > .wpz-nav-menu__sub-toggle, .wpz-nav-menu__toggle, .wpz-site-logo__title, .wpz-search__toggle, .wpz-cart__link, .elementor-heading-title, .elementor-icon, .elementor-icon-list-text, .elementor-icon-list-icon, .elementor-widget-text-editor) {
+	color: var(--wpz-hf-color) !important;
+}
+
+.wpz-hf-transparent--color:not(.wpz-hf-scrolled) :is(.elementor-icon svg, .elementor-icon-list-icon svg),
+.wpz-hf-scrolled-color.wpz-hf-scrolled :is(.elementor-icon svg, .elementor-icon-list-icon svg) {
+	fill: var(--wpz-hf-color) !important;
+}
+
+.wpz-hf-transparent--color:not(.wpz-hf-scrolled) .wpz-nav-menu__list > li > a::after,
+.wpz-hf-scrolled-color.wpz-hf-scrolled .wpz-nav-menu__list > li > a::after {
+	background-color: var(--wpz-hf-color) !important;
+}
+
+/* Scrolled background and shadow */
+.wpz-hf-scrolled-bg.wpz-hf-scrolled {
+	background-color: var(--wpz-hf-scrolled-bg);
+}
+
+.wpz-hf-scrolled-bg.wpz-hf-scrolled .elementor > .e-con,
+.wpz-hf-scrolled-bg.wpz-hf-scrolled .elementor > .elementor-section {
+	background-color: transparent !important;
+	background-image: none !important;
+}
+
+.wpz-hf-scrolled-shadow.wpz-hf-scrolled {
+	box-shadow: 0 2px 18px rgba(0, 0, 0, .1);
+}
+
+/* Logo shown over the cover, when the Site Logo widget has one */
+.wpz-site-logo__img--transparent {
+	display: none;
+}
+
+.wpz-hf-transparent:not(.wpz-hf-scrolled) .wpz-site-logo--has-transparent .wpz-site-logo__img--default {
+	display: none;
+}
+
+.wpz-hf-transparent:not(.wpz-hf-scrolled) .wpz-site-logo--has-transparent .wpz-site-logo__img--transparent {
+	display: inline-block;
+}
+
+@media (max-width: 782px) {
+	.admin-bar .wpz-hf-header.wpz-hf-sticky,
+	.admin-bar .wpz-hf-header.wpz-hf-transparent.wpz-hf-sticky {
+		top: 46px;
+	}
+}
+
+@media (max-width: 767px) {
+	.wpz-hf-header.wpz-hf-sticky--no-mobile {
+		position: relative;
+	}
+
+	.wpz-hf-header.wpz-hf-sticky--no-mobile.wpz-hf-transparent {
+		position: absolute;
+	}
+
+	.admin-bar .wpz-hf-header.wpz-hf-sticky--no-mobile {
+		top: 0;
+	}
+}
+
+/* The WordPress toolbar scrolls away on small phones. */
+@media (max-width: 600px) {
+	.admin-bar .wpz-hf-header.wpz-hf-sticky,
+	.admin-bar .wpz-hf-header.wpz-hf-transparent.wpz-hf-sticky {
+		top: 0;
+	}
+}
+
+/* Footer */
+.wpz-hf-footer {
+	position: relative;
+	width: 100%;
+	clear: both;
+}
+
+/* Skip link of the replaced header.php (themes without support) */
+.wpz-hf-skip-link:focus {
+	position: fixed;
+	top: 6px;
+	left: 6px;
+	z-index: 100000;
+	width: auto;
+	height: auto;
+	padding: 12px 18px;
+	clip: auto;
+	clip-path: none;
+	background: #fff;
+	color: #1d2327;
+	font-size: 14px;
+	text-decoration: underline;
+}
+
+/* Editing a header or footer: Elementor canvas */
+body.wpz-hf-template {
+	background: #f0f0f1;
+}
+
+body.wpz-hf-template .elementor {
+	background: #fff;
+}
+
+/* ------------------------------------------------------------------
+ * Shared
+ * ------------------------------------------------------------------ */
+
+.wpz-hf-sr-only {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+.wpz-hf-icon {
+	display: inline-block;
+	width: 1em;
+	height: 1em;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	vertical-align: middle;
+	flex-shrink: 0;
+}
+
+.wpz-hf-button-reset {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	line-height: 1;
+	text-transform: none;
+	letter-spacing: normal;
+	cursor: pointer;
+	min-height: 0;
+	width: auto;
+}
+
+.wpz-hf-button-reset:hover,
+.wpz-hf-button-reset:focus {
+	background: none;
+	color: inherit;
+	box-shadow: none;
+}
+
+.wpz-hf-button-reset:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------
+ * Site Logo
+ * ------------------------------------------------------------------ */
+
+.wpz-site-logo {
+	display: flex;
+	line-height: 1;
+}
+
+.wpz-site-logo__link {
+	display: inline-flex;
+	align-items: center;
+	max-width: 100%;
+	text-decoration: none;
+	box-shadow: none;
+}
+
+.wpz-site-logo__link img {
+	display: inline-block;
+	width: 180px;
+	max-width: 100%;
+	height: auto;
+	vertical-align: middle;
+}
+
+.wpz-site-logo__title {
+	display: inline-block;
+	margin: 0;
+	color: #111;
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none;
+}
+
+/* ------------------------------------------------------------------
+ * Nav Menu
+ * ------------------------------------------------------------------ */
+
+.wpz-nav-menu {
+	--wpz-nav-gap: 28px;
+	--wpz-nav-sub-width: 220px;
+	--wpz-nav-panel-width: 360px;
+	position: relative;
+	display: flex;
+	justify-content: var(--wpz-nav-justify, flex-start);
+	width: 100%;
+}
+
+.wpz-nav-menu__list,
+.wpz-nav-menu__list ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wpz-nav-menu__list li {
+	position: relative;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wpz-nav-menu__list li::before,
+.wpz-nav-menu__list li::marker {
+	content: none;
+}
+
+.wpz-nav-menu__list a {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	color: #111;
+	font-size: 15px;
+	line-height: 1.4;
+	text-decoration: none;
+	box-shadow: none;
+	transition: color .2s ease, background-color .2s ease;
+}
+
+/* Horizontal menu, desktop */
+.wpz-nav-menu__panel {
+	display: flex;
+	width: 100%;
+	justify-content: var(--wpz-nav-justify, flex-start);
+}
+
+.wpz-nav-menu--horizontal .wpz-nav-menu__list {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: var(--wpz-nav-justify, flex-start);
+	gap: 0 var(--wpz-nav-gap);
+	width: 100%;
+}
+
+.wpz-nav-menu--horizontal .wpz-nav-menu__list > li {
+	display: flex;
+	align-items: center;
+}
+
+.wpz-nav-menu--horizontal .wpz-nav-menu__list > li > a {
+	padding: 10px 0;
+}
+
+/* Vertical menu (footer columns) */
+.wpz-nav-menu--vertical .wpz-nav-menu__list {
+	display: flex;
+	flex-direction: column;
+	align-items: var(--wpz-nav-align-items, flex-start);
+	gap: var(--wpz-nav-gap) 0;
+	width: 100%;
+}
+
+.wpz-nav-menu--vertical .wpz-nav-menu__list > li > a {
+	padding: 0;
+}
+
+.wpz-nav-menu--vertical .sub-menu {
+	padding-top: calc(var(--wpz-nav-gap) / 1.5);
+	padding-left: 14px;
+}
+
+.wpz-nav-menu--vertical .sub-menu li + li {
+	margin-top: calc(var(--wpz-nav-gap) / 1.5);
+}
+
+.wpz-nav-menu--vertical .wpz-nav-menu__sub-toggle {
+	display: none;
+}
+
+/* Hover underline */
+.wpz-nav-menu--underline .wpz-nav-menu__list > li > a {
+	position: relative;
+}
+
+.wpz-nav-menu--underline .wpz-nav-menu__list > li > a::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 4px;
+	height: 2px;
+	background-color: currentColor;
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform .25s ease;
+}
+
+.wpz-nav-menu--vertical.wpz-nav-menu--underline .wpz-nav-menu__list > li > a::after {
+	bottom: -4px;
+}
+
+.wpz-nav-menu--underline .wpz-nav-menu__list > li > a:hover::after,
+.wpz-nav-menu--underline .wpz-nav-menu__list > li > a:focus-visible::after,
+.wpz-nav-menu--underline .wpz-nav-menu__list > li.current-menu-item > a::after,
+.wpz-nav-menu--underline .wpz-nav-menu__list > li.current-menu-ancestor > a::after {
+	transform: scaleX(1);
+}
+
+/* Submenu toggle (arrow) */
+.wpz-nav-menu__sub-toggle {
+	width: 20px;
+	height: 20px;
+	margin-left: 2px;
+	color: inherit;
+}
+
+.wpz-nav-menu__list > li > .wpz-nav-menu__sub-toggle {
+	color: #111;
+}
+
+.wpz-nav-menu__sub-toggle .wpz-hf-icon {
+	width: 12px;
+	height: 12px;
+	transition: transform .2s ease;
+}
+
+.wpz-nav-menu--no-indicator .wpz-nav-menu__sub-toggle {
+	display: none;
+}
+
+/* Dropdowns, desktop */
+.wpz-nav-menu--horizontal .sub-menu {
+	position: absolute;
+	top: 100%;
+	left: -18px;
+	z-index: 99;
+	min-width: var(--wpz-nav-sub-width);
+	padding: 10px 0;
+	background-color: #fff;
+	border-radius: 4px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(8px);
+	transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+}
+
+.wpz-nav-menu--horizontal .sub-menu .sub-menu {
+	top: -10px;
+	left: 100%;
+}
+
+.wpz-nav-menu--horizontal .sub-menu li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.wpz-nav-menu--horizontal .sub-menu a {
+	flex: 1;
+	padding: 9px 18px;
+	color: #333;
+	font-size: 14px;
+	white-space: normal;
+}
+
+.wpz-nav-menu--horizontal .sub-menu .wpz-nav-menu__sub-toggle {
+	margin-right: 10px;
+}
+
+.wpz-nav-menu--horizontal .sub-menu .wpz-nav-menu__sub-toggle .wpz-hf-icon {
+	transform: rotate(-90deg);
+}
+
+.wpz-nav-menu--horizontal li:hover > .sub-menu,
+.wpz-nav-menu--horizontal li:focus-within > .sub-menu,
+.wpz-nav-menu--horizontal li.wpz-is-open > .sub-menu {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+	transition-delay: 0s;
+}
+
+/* Last items open their dropdowns to the left */
+.wpz-nav-menu--horizontal .wpz-nav-menu__list > li:nth-last-child(-n+2) > .sub-menu {
+	left: auto;
+	right: -18px;
+}
+
+.wpz-nav-menu--horizontal .wpz-nav-menu__list > li:nth-last-child(-n+2) .sub-menu .sub-menu {
+	left: auto;
+	right: 100%;
+}
+
+/* Menu toggle (hamburger) and close button */
+.wpz-nav-menu__toggle {
+	display: none;
+	gap: 8px;
+	padding: 6px;
+	color: #111;
+	font-size: 26px;
+}
+
+.wpz-nav-menu__toggle-label {
+	font-size: 15px;
+}
+
+.wpz-nav-menu__close {
+	display: none;
+}
+
+.wpz-nav-menu__overlay {
+	display: none;
+}
+
+/* ------------------------------------------------------------------
+ * Nav Menu: mobile (tablet or phone, per widget)
+ *
+ * The script sets --collapsed below the widget's breakpoint. Until it runs,
+ * these rules keep the full menu from flashing on phones.
+ * ------------------------------------------------------------------ */
+
+.wpz-nav-menu--bp-always:not(.wpz-nav-menu--ready) .wpz-nav-menu__panel {
+	display: none;
+}
+
+.wpz-nav-menu--bp-always:not(.wpz-nav-menu--ready) .wpz-nav-menu__toggle {
+	display: inline-flex;
+}
+
+@media (max-width: 1024px) {
+	.wpz-nav-menu--bp-tablet:not(.wpz-nav-menu--ready) .wpz-nav-menu__panel {
+		display: none;
+	}
+
+	.wpz-nav-menu--bp-tablet:not(.wpz-nav-menu--ready) .wpz-nav-menu__toggle {
+		display: inline-flex;
+	}
+}
+
+@media (max-width: 767px) {
+	.wpz-nav-menu--bp-mobile:not(.wpz-nav-menu--ready) .wpz-nav-menu__panel {
+		display: none;
+	}
+
+	.wpz-nav-menu--bp-mobile:not(.wpz-nav-menu--ready) .wpz-nav-menu__toggle {
+		display: inline-flex;
+	}
+}
+
+.wpz-nav-menu--collapsed .wpz-nav-menu__toggle {
+	display: inline-flex;
+}
+
+.wpz-nav-menu--collapsed {
+	justify-content: var(--wpz-nav-toggle-justify, flex-end);
+}
+
+.wpz-nav-menu--collapsed .wpz-nav-menu__panel {
+	display: none;
+}
+
+.wpz-nav-menu--collapsed .wpz-nav-menu__list {
+	display: block;
+}
+
+.wpz-nav-menu--collapsed .wpz-nav-menu__list li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.wpz-nav-menu--collapsed .wpz-nav-menu__list a {
+	flex: 1;
+	padding: 12px 0;
+	font-size: 16px;
+}
+
+.wpz-nav-menu--collapsed .wpz-nav-menu__list a::after {
+	display: none;
+}
+
+.wpz-nav-menu--collapsed .wpz-nav-menu__list > li {
+	border-bottom: 1px solid var(--wpz-nav-divider, rgba(0, 0, 0, .08));
+}
+
+.wpz-nav-menu--collapsed .wpz-nav-menu__sub-toggle {
+	display: inline-flex;
+	width: 40px;
+	height: 40px;
+	margin: 0 -10px 0 0;
+}
+
+.wpz-nav-menu--collapsed .wpz-nav-menu__sub-toggle .wpz-hf-icon {
+	transform: none;
+}
+
+.wpz-nav-menu--collapsed li.wpz-is-open > .wpz-nav-menu__sub-toggle .wpz-hf-icon {
+	transform: rotate(180deg);
+}
+
+.wpz-nav-menu--collapsed .sub-menu {
+	position: static;
+	display: none;
+	flex-basis: 100%;
+	min-width: 0;
+	padding: 0 0 8px 14px;
+	background: none;
+	box-shadow: none;
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	transition: none;
+}
+
+.wpz-nav-menu--collapsed li.wpz-is-open > .sub-menu {
+	display: block;
+}
+
+.wpz-nav-menu--collapsed .sub-menu a {
+	padding: 9px 0;
+	font-size: 15px;
+}
+
+/* Dropdown panel under the header */
+.wpz-nav-menu--collapsed.wpz-nav-menu--dropdown .wpz-nav-menu__panel {
+	position: absolute;
+	top: calc(100% + var(--wpz-nav-dropdown-offset, 12px));
+	left: auto;
+	right: 0;
+	z-index: 999;
+	width: min(var(--wpz-nav-panel-width), calc(100vw - 40px));
+	padding: 10px 24px;
+	background-color: #fff;
+	border-radius: 4px;
+	box-shadow: 0 16px 40px rgba(0, 0, 0, .15);
+}
+
+.wpz-nav-menu--collapsed.wpz-nav-menu--dropdown.wpz-nav-menu--toggle-start .wpz-nav-menu__panel {
+	left: 0;
+	right: auto;
+}
+
+.wpz-nav-menu--collapsed.wpz-nav-menu--dropdown.wpz-nav-menu--toggle-center .wpz-nav-menu__panel {
+	left: 50%;
+	right: auto;
+	transform: translateX(-50%);
+}
+
+.wpz-nav-menu--collapsed.wpz-nav-menu--dropdown.wpz-is-active .wpz-nav-menu__panel {
+	display: block;
+}
+
+.wpz-nav-menu--collapsed.wpz-nav-menu--dropdown .wpz-nav-menu__list > li:last-child {
+	border-bottom: 0;
+}
+
+/* Off-canvas panel */
+.wpz-nav-menu--collapsed.wpz-nav-menu--offcanvas .wpz-nav-menu__panel {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 100000;
+	display: block;
+	width: min(var(--wpz-nav-panel-width), 88vw);
+	padding: 72px 32px 32px;
+	overflow-y: auto;
+	background-color: #fff;
+	box-shadow: -10px 0 40px rgba(0, 0, 0, .15);
+	transform: translateX(105%);
+	visibility: hidden;
+	transition: transform .3s ease, visibility 0s linear .3s;
+}
+
+.wpz-nav-menu--collapsed.wpz-nav-menu--offcanvas.wpz-nav-menu--panel-left .wpz-nav-menu__panel {
+	right: auto;
+	left: 0;
+	transform: translateX(-105%);
+	box-shadow: 10px 0 40px rgba(0, 0, 0, .15);
+}
+
+.wpz-nav-menu--collapsed.wpz-nav-menu--offcanvas.wpz-is-active .wpz-nav-menu__panel {
+	transform: translateX(0);
+	visibility: visible;
+	transition-delay: 0s;
+}
+
+.wpz-nav-menu--collapsed.wpz-nav-menu--offcanvas .wpz-nav-menu__close {
+	position: absolute;
+	top: 18px;
+	right: 18px;
+	display: inline-flex;
+	width: 40px;
+	height: 40px;
+	color: #111;
+	font-size: 24px;
+}
+
+.wpz-nav-menu--collapsed.wpz-nav-menu--offcanvas .wpz-nav-menu__overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 99999;
+	display: block;
+	background: rgba(0, 0, 0, .45);
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity .3s ease, visibility 0s linear .3s;
+}
+
+.wpz-nav-menu--collapsed.wpz-nav-menu--offcanvas.wpz-is-active .wpz-nav-menu__overlay {
+	opacity: 1;
+	visibility: visible;
+	transition-delay: 0s;
+}
+
+html.wpz-nav-menu-locked,
+html.wpz-nav-menu-locked body {
+	overflow: hidden;
+}
+
+/* The panel and its links keep their own colors over a transparent header. */
+.wpz-hf-header .wpz-nav-menu--collapsed .wpz-nav-menu__panel .wpz-nav-menu__list > li > a,
+.wpz-hf-header .wpz-nav-menu--collapsed .wpz-nav-menu__panel .wpz-nav-menu__list > li > .wpz-nav-menu__sub-toggle {
+	color: var(--wpz-nav-panel-color, #111) !important;
+}
+
+.wpz-nav-menu--collapsed .wpz-nav-menu__panel .wpz-nav-menu__list a,
+.wpz-nav-menu--collapsed .wpz-nav-menu__panel .wpz-nav-menu__sub-toggle {
+	color: var(--wpz-nav-panel-color, #111);
+}
+
+/* ------------------------------------------------------------------
+ * Search
+ * ------------------------------------------------------------------ */
+
+.wpz-search {
+	display: flex;
+	justify-content: var(--wpz-search-justify, flex-start);
+}
+
+.wpz-search__form {
+	display: flex;
+	align-items: stretch;
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+}
+
+.wpz-search__input {
+	flex: 1;
+	min-width: 0;
+	height: 44px;
+	margin: 0;
+	padding: 0 16px;
+	border: 1px solid #ddd;
+	border-right: 0;
+	border-radius: 4px 0 0 4px;
+	background: #fff;
+	color: #111;
+	font-size: 15px;
+	box-shadow: none;
+}
+
+.wpz-search__input:focus {
+	outline: 2px solid #111;
+	outline-offset: -2px;
+}
+
+.wpz-search__submit {
+	width: 48px;
+	height: 44px;
+	border-radius: 0 4px 4px 0;
+	background-color: #111;
+	color: #fff;
+	font-size: 18px;
+}
+
+.wpz-search__submit:hover,
+.wpz-search__submit:focus {
+	background-color: #333;
+	color: #fff;
+}
+
+.wpz-search__toggle {
+	padding: 6px;
+	color: #111;
+	font-size: 20px;
+}
+
+.wpz-search__overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 100001;
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 18vh 24px 24px;
+	background: rgba(255, 255, 255, .97);
+}
+
+.wpz-search__overlay[hidden] {
+	display: none;
+}
+
+.wpz-search__overlay .wpz-search__form {
+	width: min(760px, 100%);
+}
+
+.wpz-search__overlay .wpz-search__input {
+	height: 64px;
+	padding: 0 4px;
+	border: 0;
+	border-bottom: 2px solid #111;
+	border-radius: 0;
+	background: transparent;
+	font-size: 28px;
+}
+
+.wpz-search__overlay .wpz-search__input:focus {
+	outline: none;
+	border-bottom-color: #111;
+}
+
+.wpz-search__overlay .wpz-search__submit {
+	width: 64px;
+	height: 64px;
+	border-radius: 0;
+	background: transparent;
+	color: #111;
+	font-size: 24px;
+	border-bottom: 2px solid #111;
+}
+
+.wpz-search__close {
+	position: absolute;
+	top: 24px;
+	right: 24px;
+	width: 44px;
+	height: 44px;
+	color: #111;
+	font-size: 26px;
+}
+
+/* ------------------------------------------------------------------
+ * Cart
+ * ------------------------------------------------------------------ */
+
+.wpz-cart {
+	display: flex;
+	justify-content: var(--wpz-cart-justify, flex-start);
+}
+
+.wpz-cart__link {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	color: #111;
+	font-size: 22px;
+	text-decoration: none;
+	box-shadow: none;
+}
+
+.wpz-cart__icon {
+	position: relative;
+	display: inline-flex;
+}
+
+.wpz-cart__count {
+	position: absolute;
+	top: -7px;
+	right: -9px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 5px;
+	border-radius: 9px;
+	background-color: #111;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1;
+}
+
+.wpz-cart--hide-empty .wpz-cart__count[data-count="0"] {
+	display: none;
+}
+
+.wpz-cart__subtotal {
+	font-size: 15px;
+}
+
+.wpz-cart__notice {
+	font-size: 13px;
+	opacity: .7;
+}
+
+/* ------------------------------------------------------------------
+ * Copyright
+ * ------------------------------------------------------------------ */
+
+.wpz-copyright {
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.wpz-copyright a {
+	color: inherit;
+}

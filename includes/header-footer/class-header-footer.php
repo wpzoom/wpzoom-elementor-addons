@@ -1,0 +1,1132 @@
+<?php
+/**
+ * Header & Footer builder.
+ *
+ * Headers and footers are built with Elementor (free) as posts of their own type, shown
+ * where their display rules match. A theme that declares support for
+ * `wpzoom-elementor-header-footer` prints them in its own header.php and footer.php with
+ * wpzoom_elementor_hf_render(). Other themes get the theme's header.php and footer.php
+ * replaced while a header or footer applies.
+ *
+ * @package WPZOOM_Elementor_Addons
+ */
+
+namespace WPZOOM_Elementor_Addons;
+
+use Elementor\Controls_Manager;
+use Elementor\Core\Base\Document;
+use Elementor\Plugin;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Header & Footer builder.
+ */
+final class Header_Footer {
+
+	const POST_TYPE     = 'wpzoom_hf';
+	const META_TYPE     = '_wpzoom_hf_type';
+	const META_DISPLAY  = '_wpzoom_hf_display';
+	const META_INCLUDE  = '_wpzoom_hf_include';
+	const META_EXCLUDE  = '_wpzoom_hf_exclude';
+	const THEME_SUPPORT = 'wpzoom-elementor-header-footer';
+	const NONCE         = 'wpzoom_hf_settings';
+
+	/**
+	 * The single instance.
+	 *
+	 * @var Header_Footer|null
+	 */
+	private static $instance = null;
+
+	/**
+	 * Template ID per location for the current request, once resolved.
+	 *
+	 * @var array
+	 */
+	private $resolved = array();
+
+	/**
+	 * Locations already printed on this request.
+	 *
+	 * @var array
+	 */
+	private $printed = array();
+
+	/**
+	 * Instance.
+	 *
+	 * @return Header_Footer
+	 */
+	public static function instance() {
+		if ( null === self::$instance ) {
+			self::$instance = new self();
+		}
+		return self::$instance;
+	}
+
+	/**
+	 * Constructor.
+	 */
+	private function __construct() {
+		add_action( 'init', array( $this, 'register_post_type' ) );
+		add_action( 'init', array( $this, 'register_assets' ) );
+		add_action( 'admin_menu', array( $this, 'admin_menu' ), 100 );
+		add_action( 'add_meta_boxes_' . self::POST_TYPE, array( $this, 'add_meta_box' ) );
+		add_action( 'save_post_' . self::POST_TYPE, array( $this, 'save_meta' ), 10, 2 );
+		add_action( 'admin_enqueue_scripts', array( $this, 'admin_assets' ) );
+		add_action( 'wp_ajax_wpzoom_hf_search_content', array( $this, 'ajax_search_content' ) );
+		add_action( 'wp_ajax_wpzoom_hf_template_settings', array( $this, 'ajax_template_settings' ) );
+		add_filter( 'manage_' . self::POST_TYPE . '_posts_columns', array( $this, 'list_columns' ) );
+		add_action( 'manage_' . self::POST_TYPE . '_posts_custom_column', array( $this, 'list_column_content' ), 10, 2 );
+
+		add_filter( 'single_template', array( $this, 'canvas_template' ) );
+		add_action( 'template_redirect', array( $this, 'block_public_view' ) );
+
+		add_action( 'wp', array( $this, 'setup_theme_fallback' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend' ), 20 );
+		add_filter( 'body_class', array( $this, 'body_class' ) );
+
+		add_action( 'elementor/documents/register_controls', array( $this, 'register_document_controls' ) );
+		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'editor_assets' ) );
+
+		// The cart count in the Cart widget follows the cart after an AJAX add to cart.
+		add_filter( 'woocommerce_add_to_cart_fragments', array( $this, 'cart_fragments' ) );
+	}
+
+	/*
+	 * ------------------------------------------------------------------
+	 * Post type and admin
+	 * ------------------------------------------------------------------
+	 */
+
+	/**
+	 * Register the post type.
+	 *
+	 * @return void
+	 */
+	public function register_post_type() {
+		$labels = array(
+			'name'               => esc_html__( 'Headers & Footers', 'wpzoom-elementor-addons' ),
+			'singular_name'      => esc_html__( 'Header or Footer', 'wpzoom-elementor-addons' ),
+			'menu_name'          => esc_html__( 'Header & Footer', 'wpzoom-elementor-addons' ),
+			'add_new'            => esc_html__( 'Add New', 'wpzoom-elementor-addons' ),
+			'add_new_item'       => esc_html__( 'Add New Header or Footer', 'wpzoom-elementor-addons' ),
+			'edit_item'          => esc_html__( 'Edit Header or Footer', 'wpzoom-elementor-addons' ),
+			'new_item'           => esc_html__( 'New Header or Footer', 'wpzoom-elementor-addons' ),
+			'view_item'          => esc_html__( 'View', 'wpzoom-elementor-addons' ),
+			'all_items'          => esc_html__( 'Headers & Footers', 'wpzoom-elementor-addons' ),
+			'search_items'       => esc_html__( 'Search Headers & Footers', 'wpzoom-elementor-addons' ),
+			'not_found'          => esc_html__( 'No headers or footers yet.', 'wpzoom-elementor-addons' ),
+			'not_found_in_trash' => esc_html__( 'No headers or footers in the Trash.', 'wpzoom-elementor-addons' ),
+		);
+
+		$cap = 'edit_theme_options';
+
+		register_post_type(
+			self::POST_TYPE,
+			array(
+				'labels'              => $labels,
+				// Public so Elementor can load its preview; visitors get a 404 (block_public_view()).
+				'public'              => true,
+				'publicly_queryable'  => true,
+				'exclude_from_search' => true,
+				'show_ui'             => true,
+				'show_in_menu'        => false,
+				'show_in_nav_menus'   => false,
+				'show_in_admin_bar'   => false,
+				'show_in_rest'        => false,
+				'has_archive'         => false,
+				'rewrite'             => false,
+				'hierarchical'        => false,
+				'supports'            => array( 'title', 'elementor' ),
+				'capabilities'        => array(
+					'edit_post'              => $cap,
+					'read_post'              => 'read',
+					'delete_post'            => $cap,
+					'edit_posts'             => $cap,
+					'edit_others_posts'      => $cap,
+					'publish_posts'          => $cap,
+					'read_private_posts'     => $cap,
+					'delete_posts'           => $cap,
+					'delete_others_posts'    => $cap,
+					'delete_private_posts'   => $cap,
+					'delete_published_posts' => $cap,
+					'edit_private_posts'     => $cap,
+					'edit_published_posts'   => $cap,
+					'create_posts'           => $cap,
+				),
+				'map_meta_cap'        => false,
+			)
+		);
+	}
+
+	/**
+	 * Styles and scripts of the header behavior and the header and footer widgets.
+	 * The widgets list them as their dependencies.
+	 *
+	 * @return void
+	 */
+	public function register_assets() {
+		wp_register_style( 'wpzoom-elementor-hf', WPZOOM_EL_ADDONS_URL . 'includes/header-footer/assets/header-footer.css', array(), WPZOOM_EL_ADDONS_VER );
+		wp_register_script( 'wpzoom-elementor-hf', WPZOOM_EL_ADDONS_URL . 'includes/header-footer/assets/header-footer.js', array(), WPZOOM_EL_ADDONS_VER, true );
+	}
+
+	/**
+	 * Admin menu: Appearance > Header & Footer.
+	 *
+	 * @return void
+	 */
+	public function admin_menu() {
+		add_theme_page(
+			esc_html__( 'Headers & Footers', 'wpzoom-elementor-addons' ),
+			esc_html__( 'Header & Footer', 'wpzoom-elementor-addons' ),
+			'edit_theme_options',
+			'edit.php?post_type=' . self::POST_TYPE
+		);
+	}
+
+	/**
+	 * Display rule choices.
+	 *
+	 * @return array
+	 */
+	public static function display_options() {
+		return array(
+			'entire'   => esc_html__( 'Entire site', 'wpzoom-elementor-addons' ),
+			'front'    => esc_html__( 'Front page only', 'wpzoom-elementor-addons' ),
+			'pages'    => esc_html__( 'All pages', 'wpzoom-elementor-addons' ),
+			'posts'    => esc_html__( 'All posts', 'wpzoom-elementor-addons' ),
+			'archives' => esc_html__( 'Blog, archives and search', 'wpzoom-elementor-addons' ),
+			'selected' => esc_html__( 'Selected pages and posts', 'wpzoom-elementor-addons' ),
+		);
+	}
+
+	/**
+	 * Settings meta box.
+	 *
+	 * @return void
+	 */
+	public function add_meta_box() {
+		// Page templates do not apply: headers and footers are edited on the blank canvas.
+		remove_meta_box( 'pageparentdiv', self::POST_TYPE, 'side' );
+
+		add_meta_box(
+			'wpzoom-hf-settings',
+			esc_html__( 'Header & Footer Settings', 'wpzoom-elementor-addons' ),
+			array( $this, 'render_meta_box' ),
+			self::POST_TYPE,
+			'normal',
+			'high'
+		);
+	}
+
+	/**
+	 * Settings meta box content.
+	 *
+	 * @param \WP_Post $post Post.
+	 * @return void
+	 */
+	public function render_meta_box( $post ) {
+		$type    = self::get_type( $post->ID );
+		$display = self::get_display( $post->ID );
+		$include = self::get_ids( $post->ID, self::META_INCLUDE );
+		$exclude = self::get_ids( $post->ID, self::META_EXCLUDE );
+
+		wp_nonce_field( self::NONCE, self::NONCE );
+		?>
+		<table class="form-table wpzoom-hf-settings" role="presentation">
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Type', 'wpzoom-elementor-addons' ); ?></th>
+				<td>
+					<fieldset>
+						<legend class="screen-reader-text"><?php esc_html_e( 'Type', 'wpzoom-elementor-addons' ); ?></legend>
+						<label><input type="radio" name="wpzoom_hf_type" value="header" <?php checked( 'header', $type ); ?>> <?php esc_html_e( 'Header', 'wpzoom-elementor-addons' ); ?></label>
+						&nbsp;&nbsp;
+						<label><input type="radio" name="wpzoom_hf_type" value="footer" <?php checked( 'footer', $type ); ?>> <?php esc_html_e( 'Footer', 'wpzoom-elementor-addons' ); ?></label>
+					</fieldset>
+				</td>
+			</tr>
+			<tr>
+				<th scope="row"><label for="wpzoom-hf-display"><?php esc_html_e( 'Display on', 'wpzoom-elementor-addons' ); ?></label></th>
+				<td>
+					<select name="wpzoom_hf_display" id="wpzoom-hf-display">
+						<?php foreach ( self::display_options() as $value => $label ) : ?>
+							<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $value, $display ); ?>><?php echo esc_html( $label ); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</td>
+			</tr>
+			<tr class="wpzoom-hf-include-row" <?php echo 'selected' === $display ? '' : 'hidden'; ?>>
+				<th scope="row"><label for="wpzoom-hf-include"><?php esc_html_e( 'Pages and posts', 'wpzoom-elementor-addons' ); ?></label></th>
+				<td>
+					<?php $this->render_content_select( 'wpzoom_hf_include', 'wpzoom-hf-include', $include ); ?>
+				</td>
+			</tr>
+			<tr>
+				<th scope="row"><label for="wpzoom-hf-exclude"><?php esc_html_e( 'Hide on', 'wpzoom-elementor-addons' ); ?></label></th>
+				<td>
+					<?php $this->render_content_select( 'wpzoom_hf_exclude', 'wpzoom-hf-exclude', $exclude ); ?>
+					<p class="description"><?php esc_html_e( 'Pages and posts where this one is not shown.', 'wpzoom-elementor-addons' ); ?></p>
+				</td>
+			</tr>
+		</table>
+		<p class="description">
+			<?php esc_html_e( 'When more than one applies to a page, the most specific one is shown: selected pages first, then the front page, then pages, posts or archives, then the entire site.', 'wpzoom-elementor-addons' ); ?>
+		</p>
+		<?php
+	}
+
+	/**
+	 * A multiple select of pages and posts, searched over AJAX.
+	 *
+	 * @param string $name     Field name.
+	 * @param string $id       Field ID.
+	 * @param int[]  $selected Selected post IDs.
+	 * @return void
+	 */
+	private function render_content_select( $name, $id, $selected ) {
+		?>
+		<select name="<?php echo esc_attr( $name ); ?>[]" id="<?php echo esc_attr( $id ); ?>" class="wpzoom-hf-content-select" multiple style="width: 100%; max-width: 480px;">
+			<?php foreach ( $selected as $post_id ) : ?>
+				<option value="<?php echo esc_attr( $post_id ); ?>" selected><?php echo esc_html( self::content_label( $post_id ) ); ?></option>
+			<?php endforeach; ?>
+		</select>
+		<?php
+	}
+
+	/**
+	 * Label of a post in the selects: title and post type.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return string
+	 */
+	private static function content_label( $post_id ) {
+		$post = get_post( $post_id );
+		if ( ! $post ) {
+			/* translators: %d: post ID. */
+			return sprintf( esc_html__( 'Deleted (#%d)', 'wpzoom-elementor-addons' ), $post_id );
+		}
+		$type_object = get_post_type_object( $post->post_type );
+		$title       = get_the_title( $post );
+		if ( '' === $title ) {
+			/* translators: %d: post ID. */
+			$title = sprintf( esc_html__( '(no title) #%d', 'wpzoom-elementor-addons' ), $post_id );
+		}
+		return $type_object ? $title . ' (' . $type_object->labels->singular_name . ')' : $title;
+	}
+
+	/**
+	 * AJAX search for the page and post selects.
+	 *
+	 * @return void
+	 */
+	public function ajax_search_content() {
+		check_ajax_referer( self::NONCE, 'nonce' );
+
+		if ( ! current_user_can( 'edit_theme_options' ) ) {
+			wp_send_json_error( null, 403 );
+		}
+
+		$term       = isset( $_GET['q'] ) ? sanitize_text_field( wp_unslash( $_GET['q'] ) ) : '';
+		$post_types = array_diff( get_post_types( array( 'public' => true ) ), array( 'attachment', self::POST_TYPE, 'elementor_library' ) );
+
+		$query = new \WP_Query(
+			array(
+				'post_type'           => array_values( $post_types ),
+				'post_status'         => array( 'publish', 'private', 'draft', 'future' ),
+				's'                   => $term,
+				'posts_per_page'      => 20,
+				'orderby'             => '' === $term ? 'date' : 'relevance',
+				'ignore_sticky_posts' => true,
+				'no_found_rows'       => true,
+				'fields'              => 'ids',
+			)
+		);
+
+		$results = array();
+		foreach ( $query->posts as $post_id ) {
+			$results[] = array(
+				'id'   => $post_id,
+				'text' => self::content_label( $post_id ),
+			);
+		}
+
+		wp_send_json( array( 'results' => $results ) );
+	}
+
+	/**
+	 * Save the settings meta box.
+	 *
+	 * @param int      $post_id Post ID.
+	 * @param \WP_Post $post    Post.
+	 * @return void
+	 */
+	public function save_meta( $post_id, $post ) {
+		if ( ! isset( $_POST[ self::NONCE ] ) || ! wp_verify_nonce( sanitize_key( $_POST[ self::NONCE ] ), self::NONCE ) ) {
+			return;
+		}
+		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+			return;
+		}
+		if ( ! current_user_can( 'edit_theme_options' ) || wp_is_post_revision( $post_id ) ) {
+			return;
+		}
+
+		$type    = isset( $_POST['wpzoom_hf_type'] ) && 'footer' === $_POST['wpzoom_hf_type'] ? 'footer' : 'header';
+		$display = isset( $_POST['wpzoom_hf_display'] ) ? sanitize_key( $_POST['wpzoom_hf_display'] ) : 'entire';
+		if ( ! array_key_exists( $display, self::display_options() ) ) {
+			$display = 'entire';
+		}
+
+		update_post_meta( $post_id, self::META_TYPE, $type );
+		update_post_meta( $post_id, self::META_DISPLAY, $display );
+
+		foreach ( array( 'wpzoom_hf_include' => self::META_INCLUDE, 'wpzoom_hf_exclude' => self::META_EXCLUDE ) as $field => $meta ) {
+			$ids = isset( $_POST[ $field ] ) ? array_values( array_unique( array_filter( array_map( 'absint', (array) wp_unslash( $_POST[ $field ] ) ) ) ) ) : array();
+			update_post_meta( $post_id, $meta, $ids );
+		}
+	}
+
+	/**
+	 * Admin assets for the edit screen.
+	 *
+	 * @param string $hook Admin page.
+	 * @return void
+	 */
+	public function admin_assets( $hook ) {
+		$screen = get_current_screen();
+		if ( ! $screen || self::POST_TYPE !== $screen->post_type ) {
+			return;
+		}
+
+		if ( in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+			wp_enqueue_style( 'select2', WPZOOM_EL_ADDONS_URL . 'assets/vendors/select2/select2.css', array(), WPZOOM_EL_ADDONS_VER );
+			wp_enqueue_script( 'select2', WPZOOM_EL_ADDONS_URL . 'assets/vendors/select2/select2.full.min.js', array( 'jquery' ), WPZOOM_EL_ADDONS_VER, true );
+			wp_enqueue_script( 'wpzoom-hf-admin', WPZOOM_EL_ADDONS_URL . 'includes/header-footer/assets/admin.js', array( 'jquery', 'select2' ), WPZOOM_EL_ADDONS_VER, true );
+			wp_localize_script(
+				'wpzoom-hf-admin',
+				'wpzoomHFAdmin',
+				array(
+					'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
+					'nonce'       => wp_create_nonce( self::NONCE ),
+					'placeholder' => esc_html__( 'Search pages and posts', 'wpzoom-elementor-addons' ),
+				)
+			);
+		}
+
+		wp_enqueue_style( 'wpzoom-hf-admin', WPZOOM_EL_ADDONS_URL . 'includes/header-footer/assets/admin.css', array(), WPZOOM_EL_ADDONS_VER );
+	}
+
+	/**
+	 * Columns of the list table.
+	 *
+	 * @param array $columns Columns.
+	 * @return array
+	 */
+	public function list_columns( $columns ) {
+		$date = isset( $columns['date'] ) ? $columns['date'] : null;
+		unset( $columns['date'] );
+		$columns['wpzoom_hf_type']    = esc_html__( 'Type', 'wpzoom-elementor-addons' );
+		$columns['wpzoom_hf_display'] = esc_html__( 'Display on', 'wpzoom-elementor-addons' );
+		if ( null !== $date ) {
+			$columns['date'] = $date;
+		}
+		return $columns;
+	}
+
+	/**
+	 * Content of the list table columns.
+	 *
+	 * @param string $column  Column.
+	 * @param int    $post_id Post ID.
+	 * @return void
+	 */
+	public function list_column_content( $column, $post_id ) {
+		if ( 'wpzoom_hf_type' === $column ) {
+			echo 'footer' === self::get_type( $post_id ) ? esc_html__( 'Footer', 'wpzoom-elementor-addons' ) : esc_html__( 'Header', 'wpzoom-elementor-addons' );
+		} elseif ( 'wpzoom_hf_display' === $column ) {
+			$options = self::display_options();
+			$display = self::get_display( $post_id );
+			echo esc_html( $options[ $display ] );
+			if ( 'selected' === $display ) {
+				echo ' (' . esc_html( count( self::get_ids( $post_id, self::META_INCLUDE ) ) ) . ')';
+			}
+		}
+	}
+
+	/**
+	 * Headers and footers are edited on Elementor's blank canvas.
+	 *
+	 * @param string $template Template file.
+	 * @return string
+	 */
+	public function canvas_template( $template ) {
+		if ( is_singular( self::POST_TYPE ) && defined( 'ELEMENTOR_PATH' ) ) {
+			$canvas = ELEMENTOR_PATH . 'modules/page-templates/templates/canvas.php';
+			if ( file_exists( $canvas ) ) {
+				return $canvas;
+			}
+		}
+		return $template;
+	}
+
+	/**
+	 * A header or footer has no page of its own for visitors.
+	 *
+	 * @return void
+	 */
+	public function block_public_view() {
+		if ( is_singular( self::POST_TYPE ) && ! current_user_can( 'edit_theme_options' ) ) {
+			global $wp_query;
+			$wp_query->set_404();
+			status_header( 404 );
+			nocache_headers();
+		}
+	}
+
+	/*
+	 * ------------------------------------------------------------------
+	 * Settings
+	 * ------------------------------------------------------------------
+	 */
+
+	/**
+	 * Type of a header or footer.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return string header|footer
+	 */
+	public static function get_type( $post_id ) {
+		return 'footer' === get_post_meta( $post_id, self::META_TYPE, true ) ? 'footer' : 'header';
+	}
+
+	/**
+	 * Display rule of a header or footer.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return string
+	 */
+	public static function get_display( $post_id ) {
+		$display = get_post_meta( $post_id, self::META_DISPLAY, true );
+		return array_key_exists( $display, self::display_options() ) ? $display : 'entire';
+	}
+
+	/**
+	 * Post IDs saved in a meta field.
+	 *
+	 * @param int    $post_id Post ID.
+	 * @param string $meta    Meta key.
+	 * @return int[]
+	 */
+	public static function get_ids( $post_id, $meta ) {
+		$ids = get_post_meta( $post_id, $meta, true );
+		return is_array( $ids ) ? array_values( array_filter( array_map( 'absint', $ids ) ) ) : array();
+	}
+
+	/**
+	 * A setting of the header or footer, from its Elementor document settings.
+	 *
+	 * @param int    $post_id Post ID.
+	 * @param string $name    Setting name.
+	 * @return mixed
+	 */
+	private static function get_document_setting( $post_id, $name ) {
+		$settings = get_post_meta( $post_id, '_elementor_page_settings', true );
+		return is_array( $settings ) && isset( $settings[ $name ] ) ? $settings[ $name ] : null;
+	}
+
+	/*
+	 * ------------------------------------------------------------------
+	 * Resolving and rendering
+	 * ------------------------------------------------------------------
+	 */
+
+	/**
+	 * Whether Elementor is ready to render templates.
+	 *
+	 * @return bool
+	 */
+	private static function elementor_ready() {
+		return did_action( 'elementor/loaded' ) && class_exists( '\Elementor\Plugin' );
+	}
+
+	/**
+	 * The ID of the queried page, post, blog page or shop page, if any.
+	 *
+	 * @return int
+	 */
+	private static function current_object_id() {
+		if ( is_singular() ) {
+			return (int) get_queried_object_id();
+		}
+		if ( is_home() && ! is_front_page() ) {
+			return (int) get_option( 'page_for_posts' );
+		}
+		if ( function_exists( 'is_shop' ) && function_exists( 'wc_get_page_id' ) && is_shop() ) {
+			return (int) wc_get_page_id( 'shop' );
+		}
+		return 0;
+	}
+
+	/**
+	 * Whether a header or footer has Elementor content.
+	 *
+	 * @param int $template_id Header or footer ID.
+	 * @return bool
+	 */
+	private static function has_content( $template_id ) {
+		$data = get_post_meta( $template_id, '_elementor_data', true );
+		if ( is_string( $data ) ) {
+			$data = json_decode( $data, true );
+		}
+		return is_array( $data ) && ! empty( $data );
+	}
+
+	/**
+	 * Whether a display rule matches the current request, and how specific it is.
+	 *
+	 * @param int $template_id Header or footer ID.
+	 * @return int 0 when it does not apply, higher for a more specific rule.
+	 */
+	private static function match_score( $template_id ) {
+		$object_id = self::current_object_id();
+
+		if ( $object_id && in_array( $object_id, self::get_ids( $template_id, self::META_EXCLUDE ), true ) ) {
+			return 0;
+		}
+
+		switch ( self::get_display( $template_id ) ) {
+			case 'selected':
+				return $object_id && in_array( $object_id, self::get_ids( $template_id, self::META_INCLUDE ), true ) ? 5 : 0;
+			case 'front':
+				return is_front_page() ? 4 : 0;
+			case 'pages':
+				return is_page() ? 3 : 0;
+			case 'posts':
+				return is_singular( 'post' ) ? 3 : 0;
+			case 'archives':
+				return ( is_home() || is_archive() || is_search() ) ? 3 : 0;
+			case 'entire':
+			default:
+				return 1;
+		}
+	}
+
+	/**
+	 * The header or footer that applies to the current request.
+	 *
+	 * @param string $location header|footer.
+	 * @return int Post ID, 0 when none applies.
+	 */
+	public function get_template_id( $location ) {
+		if ( isset( $this->resolved[ $location ] ) ) {
+			return $this->resolved[ $location ];
+		}
+
+		$id = 0;
+
+		if ( self::elementor_ready() && ! is_singular( self::POST_TYPE ) && ! is_admin() ) {
+			$ids = get_posts(
+				array(
+					'post_type'        => self::POST_TYPE,
+					'post_status'      => 'publish',
+					'numberposts'      => 50,
+					'orderby'          => 'date',
+					'order'            => 'DESC',
+					'fields'           => 'ids',
+					'meta_key'         => self::META_TYPE, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+					'meta_value'       => $location, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+					'suppress_filters' => false,
+				)
+			);
+
+			// One query for the meta of all of them.
+			update_meta_cache( 'post', $ids );
+
+			$best = 0;
+			foreach ( $ids as $template_id ) {
+				$score = self::match_score( $template_id );
+				// One never built in Elementor, or emptied, leaves the theme's own header or footer.
+				if ( $score > $best && self::has_content( $template_id ) ) {
+					$best = $score;
+					$id   = (int) $template_id;
+				}
+			}
+
+			// A translated copy (WPML), when there is one.
+			$id = (int) apply_filters( 'wpml_object_id', $id, self::POST_TYPE, true );
+		}
+
+		/**
+		 * Filters the header or footer shown on the current request.
+		 *
+		 * @param int    $id       Post ID, 0 for none.
+		 * @param string $location header|footer.
+		 */
+		$this->resolved[ $location ] = (int) apply_filters( 'wpzoom_elementor_hf_template_id', $id, $location );
+
+		return $this->resolved[ $location ];
+	}
+
+	/**
+	 * Whether the header is transparent over the top of the page on this request.
+	 *
+	 * @param int $template_id Header ID.
+	 * @return bool
+	 */
+	private function is_transparent( $template_id ) {
+		$mode = self::get_document_setting( $template_id, 'wpz_hf_transparent' );
+
+		switch ( $mode ) {
+			case 'all':
+				$transparent = true;
+				break;
+			case 'front':
+				$transparent = is_front_page();
+				break;
+			case 'cover':
+				/**
+				 * Filters whether the page starts with a cover image or slideshow, under which
+				 * a header set to "Over a cover image" is transparent. Themes that declare
+				 * support for the builder hook in here; elsewhere it is the front page.
+				 *
+				 * @param bool $has_cover Whether the page has a cover.
+				 */
+				$transparent = (bool) apply_filters( 'wpzoom_elementor_hf_has_cover', is_front_page() );
+				break;
+			default:
+				$transparent = false;
+		}
+
+		return $transparent;
+	}
+
+	/**
+	 * Print the header or footer that applies to the current request.
+	 *
+	 * @param string $location header|footer.
+	 * @return bool Whether one was printed.
+	 */
+	public function render( $location ) {
+		$location = 'footer' === $location ? 'footer' : 'header';
+
+		if ( isset( $this->printed[ $location ] ) ) {
+			return true;
+		}
+
+		$id = $this->get_template_id( $location );
+		if ( ! $id ) {
+			return false;
+		}
+
+		$content = Plugin::instance()->frontend->get_builder_content_for_display( $id );
+		if ( '' === trim( (string) $content ) && ! self::is_editing( $id ) ) {
+			// An empty header or footer: leave the theme's own in place.
+			return false;
+		}
+
+		$this->printed[ $location ] = true;
+
+		if ( 'footer' === $location ) {
+			printf(
+				'<footer id="wpzoom-hf-footer" class="wpz-hf-footer" role="contentinfo">%s</footer>',
+				$content // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor builder output.
+			);
+			return true;
+		}
+
+		$classes = array( 'wpz-hf-header' );
+		$styles  = array();
+
+		$sticky = 'yes' === self::get_document_setting( $id, 'wpz_hf_sticky' );
+		if ( $sticky ) {
+			$classes[] = 'wpz-hf-sticky';
+			if ( 'yes' === self::get_document_setting( $id, 'wpz_hf_sticky_mobile_off' ) ) {
+				$classes[] = 'wpz-hf-sticky--no-mobile';
+			}
+			if ( 'yes' === self::get_document_setting( $id, 'wpz_hf_scrolled_shadow' ) ) {
+				$classes[] = 'wpz-hf-scrolled-shadow';
+			}
+		}
+
+		if ( $this->is_transparent( $id ) ) {
+			$classes[] = 'wpz-hf-transparent';
+			$text      = self::get_document_setting( $id, 'wpz_hf_transparent_color' );
+			if ( is_string( $text ) && '' !== $text ) {
+				$classes[] = 'wpz-hf-transparent--color';
+				$styles[]  = '--wpz-hf-transparent-color:' . $text;
+			}
+		}
+
+		$scrolled_bg = self::get_document_setting( $id, 'wpz_hf_scrolled_bg' );
+		if ( $sticky && is_string( $scrolled_bg ) && '' !== $scrolled_bg ) {
+			$classes[] = 'wpz-hf-scrolled-bg';
+			$styles[]  = '--wpz-hf-scrolled-bg:' . $scrolled_bg;
+		}
+		$scrolled_text = self::get_document_setting( $id, 'wpz_hf_scrolled_color' );
+		if ( $sticky && is_string( $scrolled_text ) && '' !== $scrolled_text ) {
+			$classes[] = 'wpz-hf-scrolled-color';
+			$styles[]  = '--wpz-hf-scrolled-color:' . $scrolled_text;
+		}
+
+		printf(
+			'<header id="wpzoom-hf-header" class="%1$s"%2$s>%3$s</header>',
+			esc_attr( implode( ' ', $classes ) ),
+			$styles ? ' style="' . esc_attr( implode( ';', $styles ) ) . '"' : '',
+			$content // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor builder output.
+		);
+
+		return true;
+	}
+
+	/**
+	 * Whether a header or footer is the document open in the Elementor editor.
+	 *
+	 * @param int $id Post ID.
+	 * @return bool
+	 */
+	private static function is_editing( $id ) {
+		$preview = Plugin::instance()->preview;
+		return $preview && $preview->is_preview_mode() && (int) $preview->get_post_id() === (int) $id;
+	}
+
+	/**
+	 * Styles and scripts on the front end.
+	 *
+	 * @return void
+	 */
+	public function enqueue_frontend() {
+		$ids = array_filter( array( $this->get_template_id( 'header' ), $this->get_template_id( 'footer' ) ) );
+
+		// The canvas page of a header or footer, in the editor.
+		if ( is_singular( self::POST_TYPE ) ) {
+			wp_enqueue_style( 'wpzoom-elementor-hf' );
+			wp_enqueue_script( 'wpzoom-elementor-hf' );
+			return;
+		}
+
+		if ( ! $ids ) {
+			return;
+		}
+
+		wp_enqueue_style( 'wpzoom-elementor-hf' );
+		wp_enqueue_script( 'wpzoom-elementor-hf' );
+
+		$elementor = Plugin::instance();
+		$elementor->frontend->enqueue_styles();
+
+		// Print the template's CSS in the head, so the header does not flash unstyled.
+		foreach ( $ids as $id ) {
+			if ( self::is_editing( $id ) ) {
+				continue;
+			}
+			$css_file = \Elementor\Core\Files\CSS\Post::create( $id );
+			$css_file->enqueue();
+		}
+	}
+
+	/**
+	 * Body classes.
+	 *
+	 * @param array $classes Classes.
+	 * @return array
+	 */
+	public function body_class( $classes ) {
+		$header = $this->get_template_id( 'header' );
+		if ( $header ) {
+			$classes[] = 'wpz-hf-has-header';
+			if ( $this->is_transparent( $header ) ) {
+				$classes[] = 'wpz-hf-transparent-header';
+			}
+		}
+		if ( $this->get_template_id( 'footer' ) ) {
+			$classes[] = 'wpz-hf-has-footer';
+		}
+		if ( is_singular( self::POST_TYPE ) ) {
+			$classes[] = 'wpz-hf-template';
+			$classes[] = 'wpz-hf-template--' . self::get_type( get_queried_object_id() );
+		}
+		return $classes;
+	}
+
+	/*
+	 * ------------------------------------------------------------------
+	 * Themes without support
+	 * ------------------------------------------------------------------
+	 */
+
+	/**
+	 * Replace the theme's header.php and footer.php when the theme does not print ours.
+	 *
+	 * @return void
+	 */
+	public function setup_theme_fallback() {
+		if ( current_theme_supports( self::THEME_SUPPORT ) || is_admin() || is_singular( self::POST_TYPE ) ) {
+			return;
+		}
+
+		/**
+		 * Filters whether the header.php and footer.php of a theme without support are
+		 * replaced by the builder's header and footer.
+		 *
+		 * @param bool $replace Whether to replace them.
+		 */
+		if ( ! apply_filters( 'wpzoom_elementor_hf_replace_theme_templates', true ) ) {
+			return;
+		}
+
+		if ( $this->get_template_id( 'header' ) ) {
+			add_action( 'get_header', array( $this, 'replace_header' ), 99 );
+		}
+		if ( $this->get_template_id( 'footer' ) ) {
+			add_action( 'get_footer', array( $this, 'replace_footer' ), 99 );
+		}
+	}
+
+	/**
+	 * Print our header in place of the theme's header.php.
+	 *
+	 * @param string|null $name Header name.
+	 * @return void
+	 */
+	public function replace_header( $name = null ) {
+		require __DIR__ . '/templates/header.php';
+
+		// The theme's header.php still runs (WordPress loads it after this action), with
+		// the head hooks removed and its output thrown away.
+		remove_all_actions( 'wp_head' );
+		remove_all_actions( 'wp_body_open' );
+		$this->discard_template( $name ? array( "header-{$name}.php", 'header.php' ) : array( 'header.php' ) );
+	}
+
+	/**
+	 * Print our footer in place of the theme's footer.php.
+	 *
+	 * @param string|null $name Footer name.
+	 * @return void
+	 */
+	public function replace_footer( $name = null ) {
+		require __DIR__ . '/templates/footer.php';
+
+		remove_all_actions( 'wp_footer' );
+		$this->discard_template( $name ? array( "footer-{$name}.php", 'footer.php' ) : array( 'footer.php' ) );
+	}
+
+	/**
+	 * Load a theme template once with its output thrown away, so WordPress does not load it again.
+	 *
+	 * @param string[] $templates Template names.
+	 * @return void
+	 */
+	private function discard_template( array $templates ) {
+		$level = ob_get_level();
+		ob_start();
+		locate_template( $templates, true );
+		while ( ob_get_level() > $level ) {
+			$status = ob_get_status();
+			if ( empty( $status['flags'] ) || ! ( $status['flags'] & PHP_OUTPUT_HANDLER_REMOVABLE ) || ! ob_end_clean() ) {
+				break;
+			}
+		}
+	}
+
+	/*
+	 * ------------------------------------------------------------------
+	 * Elementor editor
+	 * ------------------------------------------------------------------
+	 */
+
+	/**
+	 * Header options in the document settings of a header.
+	 *
+	 * @param Document $document Document.
+	 * @return void
+	 */
+	public function register_document_controls( $document ) {
+		if ( ! $document instanceof Document ) {
+			return;
+		}
+
+		$post_id = $document->get_main_id();
+		if ( ! $post_id || self::POST_TYPE !== get_post_type( $post_id ) || 'header' !== self::get_type( $post_id ) ) {
+			return;
+		}
+
+		$document->start_controls_section(
+			'wpz_hf_section_header',
+			array(
+				'label' => esc_html__( 'Header Behavior', 'wpzoom-elementor-addons' ),
+				'tab'   => Controls_Manager::TAB_SETTINGS,
+			)
+		);
+
+		$document->add_control(
+			'wpz_hf_transparent',
+			array(
+				'label'       => esc_html__( 'Transparent Header', 'wpzoom-elementor-addons' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => '',
+				'options'     => array(
+					''      => esc_html__( 'Off', 'wpzoom-elementor-addons' ),
+					'cover' => esc_html__( 'Over a cover image', 'wpzoom-elementor-addons' ),
+					'front' => esc_html__( 'On the front page', 'wpzoom-elementor-addons' ),
+					'all'   => esc_html__( 'On every page', 'wpzoom-elementor-addons' ),
+				),
+				'description' => esc_html__( 'A transparent header sits over the top of the page. "Over a cover image" follows the theme: in Inspiro, pages with a cover image or the homepage slideshow.', 'wpzoom-elementor-addons' ),
+			)
+		);
+
+		$document->add_control(
+			'wpz_hf_transparent_color',
+			array(
+				'label'     => esc_html__( 'Text Color When Transparent', 'wpzoom-elementor-addons' ),
+				'type'      => Controls_Manager::COLOR,
+				'condition' => array( 'wpz_hf_transparent!' => '' ),
+			)
+		);
+
+		$document->add_control(
+			'wpz_hf_sticky',
+			array(
+				'label'     => esc_html__( 'Sticky Header', 'wpzoom-elementor-addons' ),
+				'type'      => Controls_Manager::SWITCHER,
+				'separator' => 'before',
+			)
+		);
+
+		$document->add_control(
+			'wpz_hf_sticky_mobile_off',
+			array(
+				'label'     => esc_html__( 'Not Sticky on Phones', 'wpzoom-elementor-addons' ),
+				'type'      => Controls_Manager::SWITCHER,
+				'condition' => array( 'wpz_hf_sticky' => 'yes' ),
+			)
+		);
+
+		$document->add_control(
+			'wpz_hf_scrolled_bg',
+			array(
+				'label'     => esc_html__( 'Background When Scrolled', 'wpzoom-elementor-addons' ),
+				'type'      => Controls_Manager::COLOR,
+				'condition' => array( 'wpz_hf_sticky' => 'yes' ),
+			)
+		);
+
+		$document->add_control(
+			'wpz_hf_scrolled_color',
+			array(
+				'label'     => esc_html__( 'Text Color When Scrolled', 'wpzoom-elementor-addons' ),
+				'type'      => Controls_Manager::COLOR,
+				'condition' => array( 'wpz_hf_sticky' => 'yes' ),
+			)
+		);
+
+		$document->add_control(
+			'wpz_hf_scrolled_shadow',
+			array(
+				'label'     => esc_html__( 'Shadow When Scrolled', 'wpzoom-elementor-addons' ),
+				'type'      => Controls_Manager::SWITCHER,
+				'condition' => array( 'wpz_hf_sticky' => 'yes' ),
+			)
+		);
+
+		$document->add_control(
+			'wpz_hf_behavior_note',
+			array(
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => esc_html__( 'Save, then view the site to see these options at work. The editor shows the header as it looks at the top of the page.', 'wpzoom-elementor-addons' ),
+				'content_classes' => 'elementor-descriptor',
+			)
+		);
+
+		$document->end_controls_section();
+	}
+
+	/**
+	 * Editor script: an empty header or footer opens the WPZOOM library on its templates.
+	 *
+	 * @return void
+	 */
+	public function editor_assets() {
+		$post_id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( ! $post_id || self::POST_TYPE !== get_post_type( $post_id ) ) {
+			return;
+		}
+
+		wp_enqueue_script( 'wpzoom-hf-editor', WPZOOM_EL_ADDONS_URL . 'includes/header-footer/assets/editor.js', array( 'jquery' ), WPZOOM_EL_ADDONS_VER, true );
+
+		// A header or footer has no title to hide and always uses the blank canvas.
+		// Elementor adds these two controls after every hook, so they are hidden here.
+		wp_register_style( 'wpzoom-hf-editor', false, array(), WPZOOM_EL_ADDONS_VER );
+		wp_enqueue_style( 'wpzoom-hf-editor' );
+		wp_add_inline_style( 'wpzoom-hf-editor', '#elementor-panel .elementor-control-hide_title, #elementor-panel .elementor-control-template, #elementor-panel [class*="elementor-control-template_"] { display: none !important; }' );
+		wp_localize_script(
+			'wpzoom-hf-editor',
+			'wpzoomHFEditor',
+			array(
+				'type'    => self::get_type( $post_id ),
+				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+				'nonce'   => wp_create_nonce( self::NONCE ),
+			)
+		);
+	}
+
+	/**
+	 * The header options a library template comes with (its wpz_hf_* page settings).
+	 *
+	 * @return void
+	 */
+	public function ajax_template_settings() {
+		check_ajax_referer( self::NONCE, 'nonce' );
+
+		if ( ! current_user_can( 'edit_theme_options' ) ) {
+			wp_send_json_error( null, 403 );
+		}
+
+		$filename = isset( $_GET['filename'] ) ? sanitize_file_name( wp_unslash( $_GET['filename'] ) ) : '';
+		if ( ! preg_match( '/^[a-zA-Z0-9\-_]+\.json$/', $filename ) ) {
+			wp_send_json_error();
+		}
+
+		$file     = WPZOOM_EL_ADDONS_PATH . 'includes/data/sections/json/' . $filename;
+		$settings = array();
+		if ( is_readable( $file ) ) {
+			$data = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+			if ( is_array( $data ) && ! empty( $data['page_settings'] ) && is_array( $data['page_settings'] ) ) {
+				foreach ( $data['page_settings'] as $key => $value ) {
+					if ( 0 === strpos( (string) $key, 'wpz_hf_' ) ) {
+						$settings[ $key ] = $value;
+					}
+				}
+			}
+		}
+
+		wp_send_json_success( (object) $settings );
+	}
+
+	/*
+	 * ------------------------------------------------------------------
+	 * WooCommerce
+	 * ------------------------------------------------------------------
+	 */
+
+	/**
+	 * Cart count of the Cart widget, refreshed after an AJAX add to cart.
+	 *
+	 * @param array $fragments Fragments.
+	 * @return array
+	 */
+	public function cart_fragments( $fragments ) {
+		if ( function_exists( 'WC' ) && WC()->cart ) {
+			$count = WC()->cart->get_cart_contents_count();
+			$fragments['span.wpz-cart__count'] = sprintf(
+				'<span class="wpz-cart__count" data-count="%1$d">%2$s</span>',
+				absint( $count ),
+				esc_html( number_format_i18n( $count ) )
+			);
+			$fragments['span.wpz-cart__subtotal'] = '<span class="wpz-cart__subtotal">' . wp_kses_post( WC()->cart->get_cart_subtotal() ) . '</span>';
+		}
+		return $fragments;
+	}
+}

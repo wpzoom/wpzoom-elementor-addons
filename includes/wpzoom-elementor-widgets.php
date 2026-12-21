@@ -136,6 +136,14 @@ class WPZOOM_Elementor_Widgets {
 				'icon' => 'fa fa-plug'
 			]
 		);
+		// Site Logo, Nav Menu, Search, Cart and Copyright, for the Header & Footer builder.
+		$elements_manager->add_category(
+			'wpzoom-elementor-addons-header-footer',
+			[
+				'title' => __( 'WPZOOM Header & Footer', 'wpzoom-elementor-addons' ),
+				'icon' => 'fa fa-plug'
+			]
+		);
         // Check Pro plugin status and premium theme for dynamic category title
         $has_pro_plugin = class_exists( 'WPZOOM_Elementor_Addons_Pro' );
         $has_premium_theme = self::has_premium_wpzoom_theme();

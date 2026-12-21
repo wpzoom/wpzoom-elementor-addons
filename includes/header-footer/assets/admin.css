@@ -1,0 +1,22 @@
+/* Header & Footer builder: edit screen and list. */
+.wpzoom-hf-settings th {
+	width: 160px;
+}
+
+.wpzoom-hf-settings .select2-container .select2-selection--multiple {
+	min-height: 34px;
+	border-color: #8c8f94;
+}
+
+.wpzoom-hf-settings .select2-container--default.select2-container--focus .select2-selection--multiple {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.column-wpzoom_hf_type {
+	width: 90px;
+}
+
+.column-wpzoom_hf_display {
+	width: 22%;
+}

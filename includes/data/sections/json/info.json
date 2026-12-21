@@ -1067,5 +1067,148 @@
         "badges": [
             "new"
         ]
+    },
+    {
+        "id": "header-classic",
+        "name": "Classic",
+        "theme": "Inspiro Lite",
+        "category": "header",
+        "thumbnail": "header-classic",
+        "filename": "header-classic.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "header-centered",
+        "name": "Centered Logo",
+        "theme": "Inspiro Lite",
+        "category": "header",
+        "thumbnail": "header-centered",
+        "filename": "header-centered.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "header-over-cover",
+        "name": "Over Cover Image",
+        "theme": "Inspiro Lite",
+        "category": "header",
+        "thumbnail": "header-over-cover",
+        "filename": "header-over-cover.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "header-top-bar",
+        "name": "Top Bar",
+        "theme": "Inspiro Premium",
+        "category": "header",
+        "thumbnail": "header-top-bar",
+        "filename": "header-top-bar.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "header-split",
+        "name": "Split Menu",
+        "theme": "Inspiro Premium",
+        "category": "header",
+        "thumbnail": "header-split",
+        "filename": "header-split.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "header-minimal",
+        "name": "Minimal Menu Button",
+        "theme": "Inspiro Premium",
+        "category": "header",
+        "thumbnail": "header-minimal",
+        "filename": "header-minimal.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "header-dark",
+        "name": "Dark",
+        "theme": "Inspiro Premium",
+        "category": "header",
+        "thumbnail": "header-dark",
+        "filename": "header-dark.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "header-shop",
+        "name": "Shop",
+        "theme": "Inspiro Premium",
+        "category": "header",
+        "thumbnail": "header-shop",
+        "filename": "header-shop.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "footer-simple",
+        "name": "Simple",
+        "theme": "Inspiro Lite",
+        "category": "footer",
+        "thumbnail": "footer-simple",
+        "filename": "footer-simple.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "footer-centered",
+        "name": "Centered",
+        "theme": "Inspiro Lite",
+        "category": "footer",
+        "thumbnail": "footer-centered",
+        "filename": "footer-centered.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "footer-columns",
+        "name": "Four Columns",
+        "theme": "Inspiro Premium",
+        "category": "footer",
+        "thumbnail": "footer-columns",
+        "filename": "footer-columns.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "footer-call-to-action",
+        "name": "Call to Action",
+        "theme": "Inspiro Premium",
+        "category": "footer",
+        "thumbnail": "footer-call-to-action",
+        "filename": "footer-call-to-action.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "footer-studio",
+        "name": "Studio",
+        "theme": "Inspiro Premium",
+        "category": "footer",
+        "thumbnail": "footer-studio",
+        "filename": "footer-studio.json",
+        "badges": [
+            "new"
+        ]
     }
 ]
