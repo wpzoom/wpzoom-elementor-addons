@@ -89,6 +89,8 @@ final class Header_Footer {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend' ), 20 );
 		add_filter( 'body_class', array( $this, 'body_class' ) );
 
+		add_action( 'elementor/documents/register', array( $this, 'register_document_types' ) );
+		add_filter( 'get_post_metadata', array( $this, 'document_type' ), 10, 4 );
 		add_action( 'elementor/documents/register_controls', array( $this, 'register_document_controls' ) );
 		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'editor_assets' ) );
 
@@ -1029,6 +1031,38 @@ final class Header_Footer {
 	 */
 
 	/**
+	 * Register the Header and Footer document types with Elementor.
+	 *
+	 * @param \Elementor\Core\Documents_Manager $documents_manager Documents manager.
+	 * @return void
+	 */
+	public function register_document_types( $documents_manager ) {
+		require_once __DIR__ . '/class-documents.php';
+		$documents_manager->register_document_type( Header_Document::get_type(), Header_Document::get_class_full_name() );
+		$documents_manager->register_document_type( Footer_Document::get_type(), Footer_Document::get_class_full_name() );
+	}
+
+	/**
+	 * Elementor's document type of a header or footer follows its Type, whatever type
+	 * Elementor saved for it (posts saved before these types existed have "wp-post").
+	 *
+	 * @param mixed  $value     Meta value, null to read it from the database.
+	 * @param int    $object_id Post ID.
+	 * @param string $meta_key  Meta key.
+	 * @param bool   $single    Whether one value is asked for.
+	 * @return mixed
+	 */
+	public function document_type( $value, $object_id, $meta_key, $single ) {
+		if ( '_elementor_template_type' !== $meta_key || ! did_action( 'elementor/documents/register' ) || self::POST_TYPE !== get_post_type( $object_id ) ) {
+			return $value;
+		}
+
+		$type = 'footer' === self::get_type( $object_id ) ? 'wpzoom-footer' : 'wpzoom-header';
+
+		return $single ? $type : array( $type );
+	}
+
+	/**
 	 * Header options in the document settings of a header.
 	 *
 	 * @param Document $document Document.
@@ -1185,11 +1219,6 @@ final class Header_Footer {
 
 		wp_enqueue_script( 'wpzoom-hf-editor', WPZOOM_EL_ADDONS_URL . 'includes/header-footer/assets/editor.js', array( 'jquery' ), WPZOOM_EL_ADDONS_VER, true );
 
-		// A header or footer has no title to hide and always uses the blank canvas.
-		// Elementor adds these two controls after every hook, so they are hidden here.
-		wp_register_style( 'wpzoom-hf-editor', false, array(), WPZOOM_EL_ADDONS_VER );
-		wp_enqueue_style( 'wpzoom-hf-editor' );
-		wp_add_inline_style( 'wpzoom-hf-editor', '#elementor-panel .elementor-control-hide_title, #elementor-panel .elementor-control-template, #elementor-panel [class*="elementor-control-template_"] { display: none !important; }' );
 		wp_localize_script(
 			'wpzoom-hf-editor',
 			'wpzoomHFEditor',
