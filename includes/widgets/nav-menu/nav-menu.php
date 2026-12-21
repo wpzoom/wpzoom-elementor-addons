@@ -833,6 +833,10 @@ class Nav_Menu extends Widget_Base {
 		if ( isset( $settings['pointer'] ) && 'underline' === $settings['pointer'] ) {
 			$classes[] = 'wpz-nav-menu--underline';
 		}
+		// With an Active color, the current item keeps it over a transparent header.
+		if ( ! empty( $settings['item_color_active'] ) ) {
+			$classes[] = 'wpz-nav-menu--active-color';
+		}
 		if ( 'horizontal' === $layout && isset( $settings['indicator'] ) && 'yes' !== $settings['indicator'] ) {
 			$classes[] = 'wpz-nav-menu--no-indicator';
 		}

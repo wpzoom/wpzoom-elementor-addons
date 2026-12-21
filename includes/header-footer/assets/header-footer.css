@@ -80,7 +80,7 @@ body.wpz-hf-transparent-header {
 	border-color: transparent !important;
 }
 
-/* Colors over the cover (the current menu item keeps its own color) */
+/* Colors over the cover (the current menu item keeps its Active color, when it has one) */
 .wpz-hf-transparent--color:not(.wpz-hf-scrolled) {
 	--wpz-hf-color: var(--wpz-hf-transparent-color);
 }
@@ -90,8 +90,8 @@ body.wpz-hf-transparent-header {
 	--wpz-hf-color: var(--wpz-hf-scrolled-color);
 }
 
-.wpz-hf-transparent--color:not(.wpz-hf-scrolled) :is(.wpz-nav-menu__list > li:not(.current-menu-item, .current-menu-ancestor) > a, .wpz-nav-menu__list > li > .wpz-nav-menu__sub-toggle, .wpz-nav-menu__toggle, .wpz-site-logo__title, .wpz-search__toggle, .wpz-cart__link, .elementor-heading-title, .elementor-icon, .elementor-icon-list-text, .elementor-icon-list-icon, .elementor-widget-text-editor),
-.wpz-hf-scrolled-color.wpz-hf-scrolled :is(.wpz-nav-menu__list > li:not(.current-menu-item, .current-menu-ancestor) > a, .wpz-nav-menu__list > li > .wpz-nav-menu__sub-toggle, .wpz-nav-menu__toggle, .wpz-site-logo__title, .wpz-search__toggle, .wpz-cart__link, .elementor-heading-title, .elementor-icon, .elementor-icon-list-text, .elementor-icon-list-icon, .elementor-widget-text-editor) {
+.wpz-hf-transparent--color:not(.wpz-hf-scrolled) :is(.wpz-nav-menu:not(.wpz-nav-menu--active-color) .wpz-nav-menu__list > li > a, .wpz-nav-menu--active-color .wpz-nav-menu__list > li:not(.current-menu-item, .current-menu-ancestor) > a, .wpz-nav-menu__list > li > .wpz-nav-menu__sub-toggle, .wpz-nav-menu__toggle, .wpz-site-logo__title, .wpz-search__toggle, .wpz-cart__link, .elementor-heading-title, .elementor-icon, .elementor-icon-list-text, .elementor-icon-list-icon, .elementor-widget-text-editor),
+.wpz-hf-scrolled-color.wpz-hf-scrolled :is(.wpz-nav-menu:not(.wpz-nav-menu--active-color) .wpz-nav-menu__list > li > a, .wpz-nav-menu--active-color .wpz-nav-menu__list > li:not(.current-menu-item, .current-menu-ancestor) > a, .wpz-nav-menu__list > li > .wpz-nav-menu__sub-toggle, .wpz-nav-menu__toggle, .wpz-site-logo__title, .wpz-search__toggle, .wpz-cart__link, .elementor-heading-title, .elementor-icon, .elementor-icon-list-text, .elementor-icon-list-icon, .elementor-widget-text-editor) {
 	color: var(--wpz-hf-color) !important;
 }
 
