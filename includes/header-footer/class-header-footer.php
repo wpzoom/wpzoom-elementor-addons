@@ -405,6 +405,10 @@ final class Header_Footer {
 		if ( ! current_user_can( 'edit_theme_options' ) || wp_is_post_revision( $post_id ) ) {
 			return;
 		}
+		// Only the post this form is for: replacing others saves them in the same request.
+		if ( ! isset( $_POST['post_ID'] ) || absint( $_POST['post_ID'] ) !== (int) $post_id ) {
+			return;
+		}
 
 		$type_before    = self::get_type( $post_id );
 		$display_before = self::get_display( $post_id );
