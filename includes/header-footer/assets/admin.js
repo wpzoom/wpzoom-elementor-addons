@@ -32,6 +32,51 @@
 			$('.wpzoom-hf-include-row').prop('hidden', 'selected' !== $(this).val());
 		});
 
+		/* Another published header (or footer) shown on the same places: warn, and ask before
+		 * Publish or Update, which moves that one to drafts. Selected pages are left out. */
+		var strings = data.i18n || {};
+		var $warning = $('<p class="wpzoom-hf-clash" hidden></p>').insertAfter('#wpzoom-hf-display');
+
+		function clashText() {
+			var type = $('input[name="wpzoom_hf_type"]:checked').val() || 'header';
+			var display = $('#wpzoom-hf-display').val();
+			if ('selected' === display) {
+				return '';
+			}
+			var other = (data.published || []).filter(function (item) {
+				return item.type === type && item.display === display;
+			})[0];
+			if (!other) {
+				return '';
+			}
+			var place = (data.places && data.places[display]) || display;
+			var text = 'footer' === type ? strings.clashFooter : strings.clashHeader;
+			return (text || '').replace(/%1\$s/g, other.title).replace(/%2\$s/g, place);
+		}
+
+		function updateWarning() {
+			var text = clashText();
+			$warning.text(text).prop('hidden', !text);
+		}
+
+		$('#wpzoom-hf-settings').on('change', 'input[name="wpzoom_hf_type"], #wpzoom-hf-display', updateWarning);
+		updateWarning();
+
+		// A published one only replaces others when it is moved to other places.
+		var startPlace = $('input[name="wpzoom_hf_type"]:checked').val() + '|' + $('#wpzoom-hf-display').val();
+
+		$('#publish').on('click', function (event) {
+			var place = $('input[name="wpzoom_hf_type"]:checked').val() + '|' + $('#wpzoom-hf-display').val();
+			if (data.isPublished && place === startPlace) {
+				return;
+			}
+			var text = clashText();
+			if (text && !window.confirm(text + '\n\n' + (strings.confirm || ''))) {
+				event.preventDefault();
+				event.stopImmediatePropagation();
+			}
+		});
+
 		/* Not published yet: save the settings as they change. "Edit with Elementor" saves a new
 		 * post with an autosave that leaves this box out, so they must be stored before that. */
 		if (!data.saveDraft || !data.postId) {

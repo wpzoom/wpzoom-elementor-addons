@@ -29,3 +29,9 @@
 .column-wpzoom_hf_display {
 	width: 22%;
 }
+
+.wpzoom-hf-clash {
+	max-width: 480px;
+	margin: 8px 0 0;
+	color: #8a2424;
+}

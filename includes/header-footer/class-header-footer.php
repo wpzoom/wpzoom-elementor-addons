@@ -75,6 +75,8 @@ final class Header_Footer {
 		add_action( 'add_meta_boxes_' . self::POST_TYPE, array( $this, 'add_meta_box' ) );
 		add_action( 'load-post-new.php', array( $this, 'new_footer_title' ) );
 		add_action( 'save_post_' . self::POST_TYPE, array( $this, 'save_meta' ), 10, 2 );
+		add_action( 'wp_after_insert_post', array( $this, 'replace_on_publish' ), 10, 4 );
+		add_action( 'admin_notices', array( $this, 'replaced_notice' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_assets' ) );
 		add_action( 'wp_ajax_wpzoom_hf_search_content', array( $this, 'ajax_search_content' ) );
 		add_action( 'wp_ajax_wpzoom_hf_template_settings', array( $this, 'ajax_template_settings' ) );
@@ -404,7 +406,16 @@ final class Header_Footer {
 			return;
 		}
 
+		$type_before    = self::get_type( $post_id );
+		$display_before = self::get_display( $post_id );
+
 		self::save_settings( $post_id, $_POST ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified above.
+
+		// A published one moved to other places (Update on the edit screen) takes them over.
+		// One that becomes published is handled by replace_on_publish(), which runs after this.
+		if ( 'publish' === $post->post_status && ( self::get_type( $post_id ) !== $type_before || self::get_display( $post_id ) !== $display_before ) ) {
+			self::replace_same_place( $post_id );
+		}
 	}
 
 	/**
@@ -457,6 +468,186 @@ final class Header_Footer {
 	}
 
 	/**
+	 * Published headers (or footers) shown on the same places as this one: the same
+	 * "Display on" rule. Selected pages are left out, since overlapping there can be meant.
+	 *
+	 * @param int         $post_id Post ID.
+	 * @param string|null $type    Type to check, when it is not the saved one.
+	 * @param string|null $display Display rule to check, when it is not the saved one.
+	 * @return \WP_Post[]
+	 */
+	public static function same_place( $post_id, $type = null, $display = null ) {
+		$type    = null === $type ? self::get_type( $post_id ) : $type;
+		$display = null === $display ? self::get_display( $post_id ) : $display;
+
+		if ( 'selected' === $display ) {
+			return array();
+		}
+
+		$others = get_posts(
+			array(
+				'post_type'        => self::POST_TYPE,
+				'post_status'      => 'publish',
+				'numberposts'      => 100,
+				'exclude'          => array( (int) $post_id ),
+				'orderby'          => 'date',
+				'order'            => 'DESC',
+				'suppress_filters' => false,
+			)
+		);
+
+		return array_values(
+			array_filter(
+				$others,
+				function ( $other ) use ( $type, $display ) {
+					return self::get_type( $other->ID ) === $type && self::get_display( $other->ID ) === $display;
+				}
+			)
+		);
+	}
+
+	/**
+	 * The warning when another published header (or footer) is shown on the same places.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return string Empty when there is none.
+	 */
+	public static function clash_text( $post_id ) {
+		$others = self::same_place( $post_id );
+		if ( ! $others ) {
+			return '';
+		}
+		$options = self::display_options();
+		$title   = html_entity_decode( get_the_title( $others[0] ), ENT_QUOTES, 'UTF-8' );
+		$place   = $options[ self::get_display( $post_id ) ];
+
+		return sprintf(
+			'footer' === self::get_type( $post_id )
+				/* translators: 1: title of the footer shown there now. 2: where, e.g. "Entire site". */
+				? __( '“%1$s” is the footer on %2$s now. Publishing this one replaces it, and “%1$s” is moved to drafts.', 'wpzoom-elementor-addons' )
+				/* translators: 1: title of the header shown there now. 2: where, e.g. "Entire site". */
+				: __( '“%1$s” is the header on %2$s now. Publishing this one replaces it, and “%1$s” is moved to drafts.', 'wpzoom-elementor-addons' ),
+			$title,
+			$place
+		);
+	}
+
+	/**
+	 * The other published headers and footers, for the clash warning on the edit screen.
+	 *
+	 * @param int $post_id The post being edited.
+	 * @return array[] id, title, type, display.
+	 */
+	private static function published_list( $post_id ) {
+		$list = array();
+		foreach ( get_posts( array( 'post_type' => self::POST_TYPE, 'post_status' => 'publish', 'numberposts' => 100, 'exclude' => array( $post_id ), 'orderby' => 'date', 'order' => 'DESC' ) ) as $other ) {
+			$list[] = array(
+				'id'      => $other->ID,
+				'title'   => html_entity_decode( get_the_title( $other ), ENT_QUOTES, 'UTF-8' ),
+				'type'    => self::get_type( $other->ID ),
+				'display' => self::get_display( $other->ID ),
+			);
+		}
+		return $list;
+	}
+
+	/**
+	 * Only one published header (and one footer) per place: publishing one moves the others
+	 * shown on the same places to drafts.
+	 *
+	 * @param int           $post_id     Post ID.
+	 * @param \WP_Post      $post        Post.
+	 * @param bool          $update      Whether it is an update.
+	 * @param \WP_Post|null $post_before The post before this save.
+	 * @return void
+	 */
+	public function replace_on_publish( $post_id, $post, $update, $post_before ) {
+		if ( ! $post || self::POST_TYPE !== $post->post_type || 'publish' !== $post->post_status ) {
+			return;
+		}
+		// Only when it becomes published: saving one that is already published replaces nothing.
+		if ( $post_before && 'publish' === $post_before->post_status ) {
+			return;
+		}
+		// Only with its Type and Display on saved: a post published from code before its
+		// settings are set must not count as an "Entire site" header.
+		if ( ! metadata_exists( 'post', $post_id, self::META_TYPE ) || ! metadata_exists( 'post', $post_id, self::META_DISPLAY ) ) {
+			return;
+		}
+
+		self::replace_same_place( $post_id );
+	}
+
+	/**
+	 * Move the others shown on the same places to drafts, and remember them for the notice.
+	 *
+	 * @param int $post_id The header or footer that takes their places.
+	 * @return void
+	 */
+	private static function replace_same_place( $post_id ) {
+		$post = get_post( $post_id );
+
+		$replaced = array();
+		foreach ( self::same_place( $post_id ) as $other ) {
+			$done = wp_update_post(
+				array(
+					'ID'          => $other->ID,
+					'post_status' => 'draft',
+				),
+				true
+			);
+			if ( ! is_wp_error( $done ) ) {
+				$replaced[] = get_the_title( $other );
+			}
+		}
+
+		if ( $replaced ) {
+			$options = self::display_options();
+			set_transient(
+				'wpzoom_hf_replaced_' . get_current_user_id(),
+				array(
+					'title'    => get_the_title( $post ),
+					'type'     => self::get_type( $post_id ),
+					'place'    => $options[ self::get_display( $post_id ) ],
+					'replaced' => $replaced,
+				),
+				10 * MINUTE_IN_SECONDS
+			);
+		}
+	}
+
+	/**
+	 * After a publish replaced others: which ones went to drafts.
+	 *
+	 * @return void
+	 */
+	public function replaced_notice() {
+		$key  = 'wpzoom_hf_replaced_' . get_current_user_id();
+		$info = get_transient( $key );
+		if ( ! is_array( $info ) || empty( $info['replaced'] ) ) {
+			return;
+		}
+		delete_transient( $key );
+
+		$names = implode( ', ', array_map( function ( $title ) {
+			return '“' . $title . '”';
+		}, $info['replaced'] ) );
+
+		printf(
+			'<div class="notice notice-info is-dismissible"><p>%s</p></div>',
+			esc_html(
+				sprintf(
+					/* translators: 1: titles of the replaced headers or footers. 2: title of the new one. 3: where it is shown, e.g. "Entire site". */
+					'footer' === $info['type'] ? __( '%1$s moved to drafts: “%2$s” is now the footer on %3$s.', 'wpzoom-elementor-addons' ) : __( '%1$s moved to drafts: “%2$s” is now the header on %3$s.', 'wpzoom-elementor-addons' ),
+					$names,
+					$info['title'],
+					$info['place']
+				)
+			)
+		);
+	}
+
+	/**
 	 * Admin assets for the edit screen.
 	 *
 	 * @param string $hook Admin page.
@@ -481,6 +672,16 @@ final class Header_Footer {
 					'placeholder' => esc_html__( 'Search pages and posts', 'wpzoom-elementor-addons' ),
 					'postId'      => (int) get_the_ID(),
 					'saveDraft'   => in_array( get_post_status(), array( 'auto-draft', 'draft' ), true ),
+					'isPublished' => 'publish' === get_post_status(),
+					'published'   => self::published_list( (int) get_the_ID() ),
+					'places'      => self::display_options(),
+					'i18n'        => array(
+						/* translators: 1: title of the header shown there now. 2: where, e.g. "Entire site". */
+						'clashHeader' => __( '“%1$s” is the header on %2$s now. Publishing this one replaces it, and “%1$s” is moved to drafts.', 'wpzoom-elementor-addons' ),
+						/* translators: 1: title of the footer shown there now. 2: where, e.g. "Entire site". */
+						'clashFooter' => __( '“%1$s” is the footer on %2$s now. Publishing this one replaces it, and “%1$s” is moved to drafts.', 'wpzoom-elementor-addons' ),
+						'confirm'     => __( 'Continue?', 'wpzoom-elementor-addons' ),
+					),
 				)
 			);
 		}
@@ -533,6 +734,21 @@ final class Header_Footer {
 			echo esc_html( $options[ $display ] );
 			if ( 'selected' === $display ) {
 				echo ' (' . esc_html( count( self::get_ids( $post_id, self::META_INCLUDE ) ) ) . ')';
+			} elseif ( 'publish' === get_post_status( $post_id ) ) {
+				// Saved before one-per-place was enforced: the newest one is the one shown.
+				$newer = array_filter(
+					self::same_place( $post_id ),
+					function ( $other ) use ( $post_id ) {
+						return strtotime( $other->post_date_gmt ) > strtotime( get_post_field( 'post_date_gmt', $post_id ) );
+					}
+				);
+				if ( $newer ) {
+					printf(
+						'<br><span class="wpzoom-hf-clash">%s</span>',
+						/* translators: %s: title of the header or footer shown instead. */
+						esc_html( sprintf( __( 'Not shown: “%s” takes its place.', 'wpzoom-elementor-addons' ), html_entity_decode( get_the_title( reset( $newer ) ), ENT_QUOTES, 'UTF-8' ) ) )
+					);
+				}
 			}
 		}
 	}
@@ -1111,6 +1327,18 @@ final class Header_Footer {
 			)
 		);
 
+		$clash = 'publish' !== get_post_status( $post_id ) ? self::clash_text( $post_id ) : '';
+		if ( $clash ) {
+			$document->add_control(
+				'wpz_hf_display_clash',
+				array(
+					'type'            => Controls_Manager::RAW_HTML,
+					'raw'             => esc_html( $clash ),
+					'content_classes' => 'elementor-panel-alert elementor-panel-alert-warning',
+				)
+			);
+		}
+
 		$document->end_controls_section();
 
 		if ( 'header' !== self::get_type( $post_id ) ) {
@@ -1227,7 +1455,10 @@ final class Header_Footer {
 				'type'    => self::get_type( $post_id ),
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( self::NONCE ),
+				// Not published yet, with another one on the same places: Publish asks first.
+				'clash'   => 'publish' !== get_post_status( $post_id ) ? self::clash_text( $post_id ) : '',
 				'i18n'    => array(
+					'confirm'           => __( 'Continue?', 'wpzoom-elementor-addons' ),
 					'libraryHintHeader' => __( 'Pick a header to start from: the logo, menu and colors can all be changed after you insert it. To build your own instead, close this window. The W button in the editor opens the library again.', 'wpzoom-elementor-addons' ),
 					'libraryHintFooter' => __( 'Pick a footer to start from: the text, menus and colors can all be changed after you insert it. To build your own instead, close this window. The W button in the editor opens the library again.', 'wpzoom-elementor-addons' ),
 					'tipHeader'         => __( 'Header added. Click any part of it to edit it. Sticky and transparent options are in Settings, under Header Behavior. Publish puts it on your site.', 'wpzoom-elementor-addons' ),

@@ -102,6 +102,32 @@
 		});
 	};
 
+	/* Another published header (or footer) is shown on the same places: Publish asks first,
+	 * since publishing moves that one to drafts. Asked once per editor session. */
+	var publishConfirmed = false;
+	function registerPublishConfirm() {
+		if (!data.clash || !window.$e || !$e.modules || !$e.modules.hookData || !$e.modules.hookData.Dependency) {
+			return;
+		}
+		var ConfirmReplace = class extends $e.modules.hookData.Dependency {
+			getCommand() {
+				return 'document/save/publish';
+			}
+
+			getId() {
+				return 'wpzoom-hf-confirm-replace';
+			}
+
+			apply() {
+				if (!publishConfirmed) {
+					publishConfirmed = window.confirm(data.clash + '\n\n' + (strings.confirm || ''));
+				}
+				return publishConfirmed;
+			}
+		};
+		$e.hooks.registerDataDependency(new ConfirmReplace());
+	}
+
 	/* Wait for the editor and its preview: this script can run before or after Elementor starts. */
 	var tries = 0;
 	function whenReady() {
@@ -113,6 +139,7 @@
 			ready = false;
 		}
 		if (ready) {
+			registerPublishConfirm();
 			// Let the editor finish drawing the empty document first.
 			setTimeout(maybeOpenLibrary, 400);
 		} else if (tries++ < 100) {
