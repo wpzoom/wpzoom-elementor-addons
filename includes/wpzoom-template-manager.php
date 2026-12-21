@@ -407,6 +407,7 @@ if ( !class_exists( 'WPZOOM_Elementor_Library_Manager' ) ) {
 				$data = self::init()->get_filesystem()->get_contents($local_file);
 				$section_list = json_decode($data, true);
 			}
+			$section_list = self::sections_for_active_theme( is_array( $section_list ) ? $section_list : array() );
 			// Use local plugin assets for section thumbnails
 			// $thumb_url = WPZOOM_EL_ADDONS_URL . 'assets/images/sections/';
             $thumb_url = 'https://wpzoom.s3.us-east-1.amazonaws.com/elementor/templates/assets/thumbs/inspiro/sections/';
@@ -516,6 +517,29 @@ if ( !class_exists( 'WPZOOM_Elementor_Library_Manager' ) ) {
 
 			echo '</div>';
 			wp_die();
+		}
+
+		/**
+		 * Sections made for one theme ("for_themes": the header and footer that recreate its
+		 * design) are listed only when that theme is active, and first in their category.
+		 *
+		 * @param array $sections Sections from info.json.
+		 * @return array
+		 */
+		private static function sections_for_active_theme( array $sections ) {
+			$theme   = get_template();
+			$matched = array();
+			$others  = array();
+
+			foreach ( $sections as $section ) {
+				if ( empty( $section['for_themes'] ) ) {
+					$others[] = $section;
+				} elseif ( in_array( $theme, (array) $section['for_themes'], true ) ) {
+					$matched[] = $section;
+				}
+			}
+
+			return array_merge( $matched, $others );
 		}
 
 		/**

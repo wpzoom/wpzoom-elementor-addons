@@ -202,6 +202,48 @@ class Header_Search extends Widget_Base {
 		);
 
 		$this->add_control(
+			'icon_bg',
+			array(
+				'label'     => esc_html__( 'Background', 'wpzoom-elementor-addons' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .wpz-search__toggle' => 'background-color: {{VALUE}}; border-radius: 50%; width: var(--wpz-search-box, 2.2em); height: var(--wpz-search-box, 2.2em); padding: 0;',
+				),
+			)
+		);
+
+		$this->add_control(
+			'icon_bg_hover',
+			array(
+				'label'     => esc_html__( 'Hover Background', 'wpzoom-elementor-addons' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .wpz-search__toggle:hover, {{WRAPPER}} .wpz-search__toggle:focus-visible' => 'background-color: {{VALUE}};',
+				),
+				'condition' => array( 'icon_bg!' => '' ),
+			)
+		);
+
+		$this->add_responsive_control(
+			'icon_box',
+			array(
+				'label'      => esc_html__( 'Background Size', 'wpzoom-elementor-addons' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array(
+					'px' => array(
+						'min' => 24,
+						'max' => 80,
+					),
+				),
+				'selectors'  => array(
+					'{{WRAPPER}} .wpz-search' => '--wpz-search-box: {{SIZE}}{{UNIT}};',
+				),
+				'condition'  => array( 'icon_bg!' => '' ),
+			)
+		);
+
+		$this->add_control(
 			'overlay_bg',
 			array(
 				'label'     => esc_html__( 'Full-Screen Background', 'wpzoom-elementor-addons' ),

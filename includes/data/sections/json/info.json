@@ -1210,5 +1210,231 @@
         "badges": [
             "new"
         ]
+    },
+    {
+        "id": "academica-pro-header",
+        "name": "Academica Pro",
+        "theme": "Academica",
+        "for_themes": [
+            "academica_pro_3"
+        ],
+        "category": "header",
+        "thumbnail": "academica-pro-header",
+        "filename": "academica-pro-header.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "academica-pro-footer",
+        "name": "Academica Pro",
+        "theme": "Academica",
+        "for_themes": [
+            "academica_pro_3"
+        ],
+        "category": "footer",
+        "thumbnail": "academica-pro-footer",
+        "filename": "academica-pro-footer.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "foodica-header",
+        "name": "Foodica",
+        "theme": "Foodica",
+        "for_themes": [
+            "foodica",
+            "foodica-pro"
+        ],
+        "category": "header",
+        "thumbnail": "foodica-header",
+        "filename": "foodica-header.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "foodica-footer",
+        "name": "Foodica",
+        "theme": "Foodica",
+        "for_themes": [
+            "foodica",
+            "foodica-pro"
+        ],
+        "category": "footer",
+        "thumbnail": "foodica-footer",
+        "filename": "foodica-footer.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "cookbook-header",
+        "name": "CookBook",
+        "theme": "CookBook",
+        "for_themes": [
+            "wpzoom-cookbook"
+        ],
+        "category": "header",
+        "thumbnail": "cookbook-header",
+        "filename": "cookbook-header.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "cookbook-footer",
+        "name": "CookBook",
+        "theme": "CookBook",
+        "for_themes": [
+            "wpzoom-cookbook"
+        ],
+        "category": "footer",
+        "thumbnail": "cookbook-footer",
+        "filename": "cookbook-footer.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "cookely-header",
+        "name": "Cookely",
+        "theme": "Cookely",
+        "for_themes": [
+            "wpzoom-cookely"
+        ],
+        "category": "header",
+        "thumbnail": "cookely-header",
+        "filename": "cookely-header.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "cookely-footer",
+        "name": "Cookely",
+        "theme": "Cookely",
+        "for_themes": [
+            "wpzoom-cookely"
+        ],
+        "category": "footer",
+        "thumbnail": "cookely-footer",
+        "filename": "cookely-footer.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "gourmand-header",
+        "name": "Gourmand",
+        "theme": "Gourmand",
+        "for_themes": [
+            "wpzoom-gourmand"
+        ],
+        "category": "header",
+        "thumbnail": "gourmand-header",
+        "filename": "gourmand-header.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "gourmand-footer",
+        "name": "Gourmand",
+        "theme": "Gourmand",
+        "for_themes": [
+            "wpzoom-gourmand"
+        ],
+        "category": "footer",
+        "thumbnail": "gourmand-footer",
+        "filename": "gourmand-footer.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "indigo-header",
+        "name": "Indigo",
+        "theme": "Indigo",
+        "for_themes": [
+            "wpzoom-indigo"
+        ],
+        "category": "header",
+        "thumbnail": "indigo-header",
+        "filename": "indigo-header.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "indigo-footer",
+        "name": "Indigo",
+        "theme": "Indigo",
+        "for_themes": [
+            "wpzoom-indigo"
+        ],
+        "category": "footer",
+        "thumbnail": "indigo-footer",
+        "filename": "indigo-footer.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "inspiro-pro-header",
+        "name": "Inspiro Pro",
+        "theme": "Inspiro Pro",
+        "for_themes": [
+            "wpzoom-inspiro-pro"
+        ],
+        "category": "header",
+        "thumbnail": "inspiro-pro-header",
+        "filename": "inspiro-pro-header.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "inspiro-pro-footer",
+        "name": "Inspiro Pro",
+        "theme": "Inspiro Pro",
+        "for_themes": [
+            "wpzoom-inspiro-pro"
+        ],
+        "category": "footer",
+        "thumbnail": "inspiro-pro-footer",
+        "filename": "inspiro-pro-footer.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "reel-header",
+        "name": "Reel",
+        "theme": "Reel",
+        "for_themes": [
+            "wpzoom-reel"
+        ],
+        "category": "header",
+        "thumbnail": "reel-header",
+        "filename": "reel-header.json",
+        "badges": [
+            "new"
+        ]
+    },
+    {
+        "id": "reel-footer",
+        "name": "Reel",
+        "theme": "Reel",
+        "for_themes": [
+            "wpzoom-reel"
+        ],
+        "category": "footer",
+        "thumbnail": "reel-footer",
+        "filename": "reel-footer.json",
+        "badges": [
+            "new"
+        ]
     }
 ]
