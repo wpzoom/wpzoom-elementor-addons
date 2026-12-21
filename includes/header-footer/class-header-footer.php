@@ -93,6 +93,7 @@ final class Header_Footer {
 		add_filter( 'get_post_metadata', array( $this, 'document_type' ), 10, 4 );
 		add_action( 'elementor/documents/register_controls', array( $this, 'register_document_controls' ) );
 		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'editor_assets' ) );
+		add_action( 'elementor/app/init', array( $this, 'theme_builder_note' ) );
 
 		// The cart count in the Cart widget follows the cart after an AJAX add to cart.
 		add_filter( 'woocommerce_add_to_cart_fragments', array( $this, 'cart_fragments' ) );
@@ -1269,6 +1270,38 @@ final class Header_Footer {
 		}
 
 		wp_send_json_success( (object) $settings );
+	}
+
+	/**
+	 * Elementor free sends its Theme Builder to a Pro promotion screen. With a theme that
+	 * prints the builder's header and footer (Inspiro), a note there points to them.
+	 *
+	 * @return void
+	 */
+	public function theme_builder_note() {
+		// elementor/app/init only fires inside Elementor, so its Utils class is loaded.
+		if ( \Elementor\Utils::has_pro() || ! current_theme_supports( self::THEME_SUPPORT ) || ! current_user_can( 'edit_theme_options' ) ) {
+			return;
+		}
+
+		wp_enqueue_style( 'wpzoom-hf-theme-builder-note', WPZOOM_EL_ADDONS_URL . 'includes/header-footer/assets/theme-builder-note.css', array(), WPZOOM_EL_ADDONS_VER );
+		wp_enqueue_script( 'wpzoom-hf-theme-builder-note', WPZOOM_EL_ADDONS_URL . 'includes/header-footer/assets/theme-builder-note.js', array(), WPZOOM_EL_ADDONS_VER, true );
+		wp_localize_script(
+			'wpzoom-hf-theme-builder-note',
+			'wpzoomHFNote',
+			array(
+				'label'           => __( 'Header & Footer builder', 'wpzoom-elementor-addons' ),
+				/* translators: %s: theme name. */
+				'text'            => sprintf( __( 'With %s you can build your header and footer in Elementor without Pro: WPZOOM Elementor Addons has a free Header & Footer builder with ready-made templates.', 'wpzoom-elementor-addons' ), wp_get_theme()->get( 'Name' ) ),
+				'createHeader'    => __( 'Create a header', 'wpzoom-elementor-addons' ),
+				'createFooter'    => __( 'Create a footer', 'wpzoom-elementor-addons' ),
+				'viewAll'         => __( 'View all', 'wpzoom-elementor-addons' ),
+				'close'           => __( 'Close', 'wpzoom-elementor-addons' ),
+				'createHeaderUrl' => admin_url( 'post-new.php?post_type=' . self::POST_TYPE ),
+				'createFooterUrl' => admin_url( 'post-new.php?post_type=' . self::POST_TYPE . '&wpzoom_hf_type=footer' ),
+				'listUrl'         => admin_url( 'edit.php?post_type=' . self::POST_TYPE ),
+			)
+		);
 	}
 
 	/*

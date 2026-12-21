@@ -1,0 +1,99 @@
+/* Header & Footer builder: note on Elementor's Theme Builder promotion screen */
+.wpzoom-hf-note {
+	position: fixed;
+	left: 50%;
+	bottom: 24px;
+	z-index: 10000;
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	width: min(880px, calc(100vw - 48px));
+	padding: 16px 52px 16px 22px;
+	border-radius: 10px;
+	background: #fff;
+	color: #1f2124;
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
+	font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-size: 14px;
+	line-height: 1.5;
+	transform: translateX(-50%);
+	box-sizing: border-box;
+}
+
+.wpzoom-hf-note[hidden] {
+	display: none;
+}
+
+.wpzoom-hf-note__text {
+	flex: 1;
+	margin: 0;
+}
+
+.wpzoom-hf-note__actions {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: 14px;
+}
+
+.wpzoom-hf-note__link {
+	color: inherit;
+	font-weight: 500;
+	text-decoration: underline;
+	white-space: nowrap;
+}
+
+.wpzoom-hf-note__link--primary {
+	padding: 8px 16px;
+	border-radius: 4px;
+	background: #1f2124;
+	color: #fff;
+	text-decoration: none;
+}
+
+.wpzoom-hf-note__link--primary:hover,
+.wpzoom-hf-note__link--primary:focus {
+	background: #3f444b;
+	color: #fff;
+}
+
+.wpzoom-hf-note__close {
+	position: absolute;
+	top: 50%;
+	right: 14px;
+	display: inline-flex;
+	padding: 6px;
+	border: 0;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+	opacity: 0.6;
+	transform: translateY(-50%);
+}
+
+.wpzoom-hf-note__close:hover,
+.wpzoom-hf-note__close:focus {
+	opacity: 1;
+}
+
+body.eps-theme-dark .wpzoom-hf-note {
+	background: #26292c;
+	color: #e0e1e3;
+}
+
+body.eps-theme-dark .wpzoom-hf-note__link--primary {
+	background: #e0e1e3;
+	color: #1f2124;
+}
+
+@media (max-width: 782px) {
+	.wpzoom-hf-note {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 12px;
+	}
+
+	.wpzoom-hf-note__actions {
+		flex-wrap: wrap;
+	}
+}
