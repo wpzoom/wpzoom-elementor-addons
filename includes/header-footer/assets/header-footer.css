@@ -342,6 +342,14 @@ body.wpz-hf-template .elementor {
 	transition: color .2s ease, background-color .2s ease;
 }
 
+/* Themes style menu links broadly (Inspiro: `.current-menu-item a { border-bottom }`):
+   the menu draws its own underline, so their borders and decoration are reset. */
+.wpz-nav-menu .wpz-nav-menu__list li a {
+	border: 0;
+	box-shadow: none;
+	text-decoration: none;
+}
+
 /* Horizontal menu, desktop */
 .wpz-nav-menu__panel {
 	display: flex;
