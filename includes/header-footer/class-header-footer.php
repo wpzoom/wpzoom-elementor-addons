@@ -127,8 +127,9 @@ final class Header_Footer {
 			self::POST_TYPE,
 			array(
 				'labels'              => $labels,
-				// Public so Elementor can load its preview; visitors get a 404 (block_public_view()).
-				'public'              => true,
+				// Not public (no sitemaps, no SEO plugin settings), but viewable so Elementor can
+				// load its preview. Visitors get a 404 (block_public_view()).
+				'public'              => false,
 				'publicly_queryable'  => true,
 				'exclude_from_search' => true,
 				'show_ui'             => true,
@@ -876,12 +877,24 @@ final class Header_Footer {
 			return;
 		}
 
-		if ( $this->get_template_id( 'header' ) ) {
+		// Elementor Pro's Theme Builder replaces header.php and footer.php the same way:
+		// where it has a header or footer for the page, it keeps that location.
+		if ( $this->get_template_id( 'header' ) && ! self::elementor_pro_location( 'header' ) ) {
 			add_action( 'get_header', array( $this, 'replace_header' ), 99 );
 		}
-		if ( $this->get_template_id( 'footer' ) ) {
+		if ( $this->get_template_id( 'footer' ) && ! self::elementor_pro_location( 'footer' ) ) {
 			add_action( 'get_footer', array( $this, 'replace_footer' ), 99 );
 		}
+	}
+
+	/**
+	 * Whether Elementor Pro's Theme Builder has a header or footer for the current page.
+	 *
+	 * @param string $location header|footer.
+	 * @return bool
+	 */
+	private static function elementor_pro_location( $location ) {
+		return function_exists( 'elementor_location_exits' ) && elementor_location_exits( $location, true );
 	}
 
 	/**

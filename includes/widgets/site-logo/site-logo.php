@@ -283,6 +283,11 @@ class Site_Logo extends Widget_Base {
 			);
 		}
 
+		// An SVG (or another file WordPress does not treat as an image) is printed from its URL.
+		if ( ! $url && $id ) {
+			$url = (string) wp_get_attachment_url( $id );
+		}
+
 		if ( $url ) {
 			return sprintf( '<img src="%1$s" class="%2$s" alt="%3$s" decoding="async">', esc_url( $url ), esc_attr( $class ), esc_attr( $alt ) );
 		}

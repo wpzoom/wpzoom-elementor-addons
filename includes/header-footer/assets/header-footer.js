@@ -23,6 +23,25 @@
 			return;
 		}
 
+		// Pin a header that is in the page flow, with a spacer of its height in its place.
+		// (A transparent header is already out of the flow and fixed by the CSS.)
+		if (!header.classList.contains('wpz-hf-transparent')) {
+			var spacer = document.createElement('div');
+			spacer.className = 'wpz-hf-spacer';
+			spacer.setAttribute('aria-hidden', 'true');
+			header.parentNode.insertBefore(spacer, header.nextSibling);
+			var measure = function () {
+				spacer.style.height = header.offsetHeight + 'px';
+			};
+			measure();
+			header.classList.add('wpz-hf-fixed');
+			if ('ResizeObserver' in window) {
+				new ResizeObserver(measure).observe(header);
+			} else {
+				window.addEventListener('resize', measure);
+			}
+		}
+
 		var ticking = false;
 		function update() {
 			ticking = false;
@@ -43,6 +62,14 @@
 
 	var openMenu = null;
 
+	/* Lift the header above the rest of the page while one of its menus or searches is open. */
+	function liftHeader(element, open) {
+		var header = element.closest ? element.closest('.wpz-hf-header') : null;
+		if (header) {
+			header.classList.toggle('wpz-hf-overlay-open', open);
+		}
+	}
+
 	function closeSubmenus(scope, except) {
 		var items = scope.querySelectorAll('li.wpz-is-open');
 		Array.prototype.forEach.call(items, function (li) {
@@ -62,6 +89,7 @@
 		var isOffcanvas = nav.classList.contains('wpz-nav-menu--offcanvas');
 
 		nav.classList.toggle('wpz-is-active', open);
+		liftHeader(nav, open);
 		if (toggle) {
 			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
 		}
@@ -233,6 +261,7 @@
 			return;
 		}
 		overlay.hidden = !open;
+		liftHeader(widget, open);
 		if (toggle) {
 			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
 		}

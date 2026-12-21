@@ -19,10 +19,29 @@
 	transition: background-color .25s ease;
 }
 
-/* Sticky */
+/* While its mobile menu or full-screen search is open, the header (and what it holds)
+   goes above everything else on the page, the WordPress toolbar included. */
+.wpz-hf-header.wpz-hf-overlay-open {
+	z-index: 100000;
+}
+
+/* Sticky. The script pins the header (--fixed) and keeps a spacer of its height in its
+   place; position: sticky is only the fallback before it runs, since themes that hide
+   overflow-x on html and body (Inspiro does) stop it from sticking. */
 .wpz-hf-header.wpz-hf-sticky {
 	position: sticky;
 	top: 0;
+}
+
+.wpz-hf-header.wpz-hf-sticky.wpz-hf-fixed {
+	position: fixed;
+	left: 0;
+	right: 0;
+}
+
+.wpz-hf-spacer {
+	display: block;
+	width: 100%;
 }
 
 .admin-bar .wpz-hf-header.wpz-hf-sticky {
@@ -122,8 +141,13 @@ body.wpz-hf-transparent-header {
 }
 
 @media (max-width: 767px) {
-	.wpz-hf-header.wpz-hf-sticky--no-mobile {
+	.wpz-hf-header.wpz-hf-sticky--no-mobile,
+	.wpz-hf-header.wpz-hf-sticky--no-mobile.wpz-hf-fixed {
 		position: relative;
+	}
+
+	.wpz-hf-sticky--no-mobile + .wpz-hf-spacer {
+		display: none;
 	}
 
 	.wpz-hf-header.wpz-hf-sticky--no-mobile.wpz-hf-transparent {
