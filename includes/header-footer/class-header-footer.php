@@ -40,6 +40,13 @@ final class Header_Footer {
 	private $menu_parent = '';
 
 	/**
+	 * Block themes: the template part areas (header, footer) our templates replace.
+	 *
+	 * @var string[]
+	 */
+	private $swap_parts = array();
+
+	/**
 	 * The single instance.
 	 *
 	 * @var Header_Footer|null
@@ -1240,13 +1247,24 @@ final class Header_Footer {
 			return;
 		}
 
-		// Elementor Pro's Theme Builder replaces header.php and footer.php the same way:
+		// Elementor Pro's Theme Builder replaces the theme's header and footer the same way:
 		// where it has a header or footer for the page, it keeps that location.
-		if ( $this->get_template_id( 'header' ) && ! self::elementor_pro_location( 'header' ) ) {
-			add_action( 'get_header', array( $this, 'replace_header' ), 99 );
+		$header = $this->get_template_id( 'header' ) && ! self::elementor_pro_location( 'header' );
+		$footer = $this->get_template_id( 'footer' ) && ! self::elementor_pro_location( 'footer' );
+
+		if ( wp_is_block_theme() ) {
+			if ( $header || $footer ) {
+				$this->swap_parts = array_keys( array_filter( array( 'header' => $header, 'footer' => $footer ) ) );
+				add_filter( 'render_block', array( $this, 'swap_template_part' ), 10, 2 );
+			}
+			return;
 		}
-		if ( $this->get_template_id( 'footer' ) && ! self::elementor_pro_location( 'footer' ) ) {
-			add_action( 'get_footer', array( $this, 'replace_footer' ), 99 );
+
+		if ( $header ) {
+			add_action( 'get_header', array( $this, 'replace_header' ), 99, 2 );
+		}
+		if ( $footer ) {
+			add_action( 'get_footer', array( $this, 'replace_footer' ), 99, 2 );
 		}
 	}
 
@@ -1261,50 +1279,201 @@ final class Header_Footer {
 	}
 
 	/**
-	 * Print our header in place of the theme's header.php.
+	 * Classic themes: print the theme's header.php with our header in place of the theme's
+	 * header element. The rest of header.php (the head, the page wrappers it opens) stays,
+	 * so the theme's layout still works.
 	 *
 	 * @param string|null $name Header name.
+	 * @param array       $args Arguments passed to get_header().
 	 * @return void
 	 */
-	public function replace_header( $name = null ) {
-		require __DIR__ . '/templates/header.php';
-
-		// The theme's header.php still runs (WordPress loads it after this action), with
-		// the head hooks removed and its output thrown away.
-		remove_all_actions( 'wp_head' );
-		remove_all_actions( 'wp_body_open' );
-		$this->discard_template( $name ? array( "header-{$name}.php", 'header.php' ) : array( 'header.php' ) );
+	public function replace_header( $name = null, $args = array() ) {
+		$this->print_theme_template( 'header', $name ? array( "header-{$name}.php", 'header.php' ) : array( 'header.php' ), $args );
 	}
 
 	/**
-	 * Print our footer in place of the theme's footer.php.
+	 * Classic themes: print the theme's footer.php with our footer in place of the theme's
+	 * footer element.
 	 *
 	 * @param string|null $name Footer name.
+	 * @param array       $args Arguments passed to get_footer().
 	 * @return void
 	 */
-	public function replace_footer( $name = null ) {
-		require __DIR__ . '/templates/footer.php';
-
-		remove_all_actions( 'wp_footer' );
-		$this->discard_template( $name ? array( "footer-{$name}.php", 'footer.php' ) : array( 'footer.php' ) );
+	public function replace_footer( $name = null, $args = array() ) {
+		$this->print_theme_template( 'footer', $name ? array( "footer-{$name}.php", 'footer.php' ) : array( 'footer.php' ), $args );
 	}
 
 	/**
-	 * Load a theme template once with its output thrown away, so WordPress does not load it again.
+	 * Load a theme template once, with our header or footer swapped in. WordPress loads it
+	 * with require_once right after the get_header/get_footer action, so it does not load
+	 * it again.
 	 *
+	 * @param string   $location  header|footer.
 	 * @param string[] $templates Template names.
+	 * @param array    $args      Template arguments.
 	 * @return void
 	 */
-	private function discard_template( array $templates ) {
+	private function print_theme_template( $location, array $templates, $args ) {
+		if ( ! locate_template( $templates ) ) {
+			// No such template in the theme: WordPress falls back to its own, left as it is.
+			return;
+		}
+
+		// Ours first: Elementor queues the styles of the widgets it renders, and the theme's
+		// template prints them (wp_head in header.php, wp_footer in footer.php).
+		ob_start();
+		$this->render( $location );
+		$ours = ob_get_clean();
+
 		$level = ob_get_level();
 		ob_start();
-		locate_template( $templates, true );
+		locate_template( $templates, true, true, is_array( $args ) ? $args : array() );
+		$html = '';
 		while ( ob_get_level() > $level ) {
-			$status = ob_get_status();
-			if ( empty( $status['flags'] ) || ! ( $status['flags'] & PHP_OUTPUT_HANDLER_REMOVABLE ) || ! ob_end_clean() ) {
-				break;
+			$html = ob_get_clean() . $html;
+		}
+
+		echo self::swap_element( $html, $location, $ours ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The theme's template and Elementor output.
+	}
+
+	/**
+	 * Replace the theme's header or footer element in a piece of HTML.
+	 *
+	 * The element is found by the usual markers, most specific first: id="masthead" /
+	 * "colophon", the site-header / site-footer class, id="header" / "footer", the
+	 * landmark role, then the first <header> / <footer> tag. When none is there, ours is
+	 * added right after <body> (header) or at the start of the template (footer).
+	 *
+	 * @param string $html     The theme template's output.
+	 * @param string $location header|footer.
+	 * @param string $ours     Our header or footer; empty to leave the HTML as it is.
+	 * @return string
+	 */
+	public static function swap_element( $html, $location, $ours ) {
+		if ( '' === $ours ) {
+			return $html;
+		}
+
+		// The header comes after <body>: skip the head, where scripts can hold tag-like text.
+		$from = 0;
+		if ( 'header' === $location && preg_match( '/<body\b[^>]*>/i', $html, $body, PREG_OFFSET_CAPTURE ) ) {
+			$from = $body[0][1] + strlen( $body[0][0] );
+		}
+
+		$markers = 'header' === $location
+			? array( array( 'id', 'masthead' ), array( 'class', 'site-header' ), array( 'id', 'site-header' ), array( 'id', 'header' ), array( 'class', 'ct-header' ), array( 'role', 'banner' ), array( 'tag', 'header' ) )
+			: array( array( 'id', 'colophon' ), array( 'class', 'site-footer' ), array( 'id', 'site-footer' ), array( 'id', 'footer' ), array( 'class', 'ct-footer' ), array( 'role', 'contentinfo' ), array( 'tag', 'footer' ) );
+
+		if ( preg_match_all( '/<(header|footer|div|section)\b([^>]*)>/i', $html, $tags, PREG_SET_ORDER | PREG_OFFSET_CAPTURE, $from ) ) {
+			foreach ( $markers as $marker ) {
+				foreach ( $tags as $tag ) {
+					if ( ! self::tag_matches( strtolower( $tag[1][0] ), $tag[2][0], $marker ) ) {
+						continue;
+					}
+					$end = self::closing_tag_end( $html, strtolower( $tag[1][0] ), $tag[0][1] + strlen( $tag[0][0] ) );
+					if ( false === $end ) {
+						continue;
+					}
+					return substr( $html, 0, $tag[0][1] ) . $ours . substr( $html, $end );
+				}
 			}
 		}
+
+		return substr( $html, 0, $from ) . $ours . substr( $html, $from );
+	}
+
+	/**
+	 * Whether an opening tag has a marker.
+	 *
+	 * @param string $name   Tag name.
+	 * @param string $attrs  Its attributes.
+	 * @param array  $marker [ kind, value ].
+	 * @return bool
+	 */
+	private static function tag_matches( $name, $attrs, $marker ) {
+		list( $kind, $value ) = $marker;
+
+		if ( 'tag' === $kind ) {
+			return $name === $value;
+		}
+		if ( ! preg_match( '/\s' . $kind . '\s*=\s*(["\'])(.*?)\1/is', $attrs, $attr ) ) {
+			return false;
+		}
+		if ( 'class' === $kind ) {
+			return in_array( $value, preg_split( '/\s+/', trim( $attr[2] ) ), true );
+		}
+		return trim( $attr[2] ) === $value;
+	}
+
+	/**
+	 * Where the element whose content starts at an offset ends: past its matching closing tag.
+	 *
+	 * @param string $html   HTML.
+	 * @param string $name   Tag name.
+	 * @param int    $offset Offset just after the opening tag.
+	 * @return int|false
+	 */
+	private static function closing_tag_end( $html, $name, $offset ) {
+		$depth = 1;
+		if ( preg_match_all( '#<(/?)' . $name . '\b[^>]*>#i', $html, $tags, PREG_SET_ORDER | PREG_OFFSET_CAPTURE, $offset ) ) {
+			foreach ( $tags as $tag ) {
+				$depth += '/' === $tag[1][0] ? -1 : 1;
+				if ( 0 === $depth ) {
+					return $tag[0][1] + strlen( $tag[0][0] );
+				}
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Block themes: our header and footer in place of the theme's Header and Footer
+	 * template parts.
+	 *
+	 * @param string $content Block output.
+	 * @param array  $block   Block.
+	 * @return string
+	 */
+	public function swap_template_part( $content, $block ) {
+		if ( empty( $block['blockName'] ) || 'core/template-part' !== $block['blockName'] ) {
+			return $content;
+		}
+
+		$area = self::template_part_area( isset( $block['attrs'] ) ? (array) $block['attrs'] : array() );
+		if ( ! in_array( $area, $this->swap_parts, true ) ) {
+			return $content;
+		}
+
+		ob_start();
+		$printed = $this->render( $area );
+		$ours    = ob_get_clean();
+
+		return $printed ? $ours : $content;
+	}
+
+	/**
+	 * The area of a template part block: header, footer or another.
+	 *
+	 * @param array $attrs Block attributes.
+	 * @return string
+	 */
+	private static function template_part_area( array $attrs ) {
+		$slug = isset( $attrs['slug'] ) ? (string) $attrs['slug'] : '';
+		if ( '' !== $slug ) {
+			$theme    = isset( $attrs['theme'] ) ? (string) $attrs['theme'] : get_stylesheet();
+			$template = get_block_template( $theme . '//' . $slug, 'wp_template_part' );
+			if ( $template && ! empty( $template->area ) && 'uncategorized' !== $template->area ) {
+				return $template->area;
+			}
+		}
+
+		$tag = isset( $attrs['tagName'] ) ? (string) $attrs['tagName'] : '';
+		foreach ( array( 'header', 'footer' ) as $area ) {
+			if ( $area === $tag || 0 === strpos( $slug, $area ) ) {
+				return $area;
+			}
+		}
+		return '';
 	}
 
 	/*

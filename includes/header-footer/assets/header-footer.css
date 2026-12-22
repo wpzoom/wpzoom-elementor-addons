@@ -174,23 +174,6 @@ body.wpz-hf-transparent-header {
 	clear: both;
 }
 
-/* Skip link of the replaced header.php (themes without support) */
-.wpz-hf-skip-link:focus {
-	position: fixed;
-	top: 6px;
-	left: 6px;
-	z-index: 100000;
-	width: auto;
-	height: auto;
-	padding: 12px 18px;
-	clip: auto;
-	clip-path: none;
-	background: #fff;
-	color: #1d2327;
-	font-size: 14px;
-	text-decoration: underline;
-}
-
 /* Editing a header or footer: Elementor canvas */
 body.wpz-hf-template {
 	background: #f0f0f1;
