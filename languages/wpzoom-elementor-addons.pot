@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v2.
 msgid ""
 msgstr ""
-"Project-Id-Version: Elementor Addons by WPZOOM 1.4.25\n"
+"Project-Id-Version: Elementor Addons by WPZOOM 1.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpzoom-elementor-addons\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T18:09:23+00:00\n"
+"POT-Creation-Date: 2026-12-22T08:32:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wpzoom-elementor-addons\n"
@@ -117,7 +117,7 @@ msgid "CSS Backdrop Filters"
 msgstr ""
 
 #: includes/editor-templates/templates.php:13
-#: wpzoom-elementor-addons.php:233
+#: wpzoom-elementor-addons.php:240
 msgid "WPZOOM Library"
 msgstr ""
 
@@ -140,12 +140,13 @@ msgstr ""
 
 #: includes/editor-templates/templates.php:29
 #: includes/editor-templates/templates.php:30
+#: includes/header-footer/class-header-footer.php:1765
 msgid "Close"
 msgstr ""
 
 #: includes/editor-templates/templates.php:36
 #: includes/wpzoom-template-manager.php:209
-#: wpzoom-elementor-addons.php:229
+#: wpzoom-elementor-addons.php:236
 msgid "Insert Page"
 msgstr ""
 
@@ -188,6 +189,324 @@ msgstr ""
 
 #: includes/editor-templates/templates.php:100
 msgid "5 columns"
+msgstr ""
+
+#: includes/header-footer/class-documents.php:57
+#: includes/header-footer/class-header-footer.php:346
+#: includes/header-footer/class-header-footer.php:803
+#: includes/widgets/pricing-table/pricing-table.php:132
+#: includes/widgets/pricing-table/pricing-table.php:493
+msgid "Header"
+msgstr ""
+
+#: includes/header-footer/class-documents.php:66
+msgid "Headers"
+msgstr ""
+
+#: includes/header-footer/class-documents.php:98
+#: includes/header-footer/class-header-footer.php:348
+#: includes/header-footer/class-header-footer.php:803
+#: includes/widgets/pricing-table/pricing-table.php:355
+#: includes/widgets/pricing-table/pricing-table.php:823
+msgid "Footer"
+msgstr ""
+
+#: includes/header-footer/class-documents.php:107
+msgid "Footers"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:133
+#: includes/header-footer/class-header-footer.php:141
+#: includes/header-footer/class-header-footer.php:221
+msgid "Headers & Footers"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:134
+msgid "Header or Footer"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:135
+#: includes/header-footer/class-header-footer.php:222
+#: includes/header-footer/class-header-footer.php:261
+msgid "Header & Footer"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:136
+#: includes/header-footer/class-header-footer.php:137
+msgid "Add New Header"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:138
+msgid "Edit Header or Footer"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:139
+msgid "New Header or Footer"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:140
+msgid "View"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:142
+msgid "Search Headers & Footers"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:143
+msgid "No headers or footers yet."
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:144
+msgid "No headers or footers in the Trash."
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:273
+msgid "Entire site"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:274
+msgid "Front page only"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:275
+msgid "All pages"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:276
+msgid "All posts"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:277
+msgid "Blog, archives and search"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:278
+msgid "Selected pages and posts"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:292
+#: includes/header-footer/class-header-footer.php:771
+msgid "Add New Footer"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:308
+msgid "Header & Footer Settings"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:336
+msgid "Pick Header or Footer and where it is shown."
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:337
+msgid "Click Edit with Elementor. The WPZOOM Library opens with ready-made headers or footers: pick one, or close it and build your own."
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:338
+msgid "Edit the logo, menu and colors, then click Publish in Elementor. It replaces the theme's header or footer right away."
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:342
+#: includes/header-footer/class-header-footer.php:345
+#: includes/header-footer/class-header-footer.php:786
+msgid "Type"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:353
+#: includes/header-footer/class-header-footer.php:787
+msgid "Display on"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:363
+msgid "Pages and posts"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:369
+msgid "Hide on"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:372
+msgid "Pages and posts where this one is not shown."
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:377
+msgid "When more than one applies to a page, the most specific one is shown: selected pages first, then the front page, then pages, posts or archives, then the entire site."
+msgstr ""
+
+#. translators: %d: post ID.
+#: includes/header-footer/class-header-footer.php:410
+#, php-format
+msgid "Deleted (#%d)"
+msgstr ""
+
+#. translators: %d: post ID.
+#: includes/header-footer/class-header-footer.php:416
+#, php-format
+msgid "(no title) #%d"
+msgstr ""
+
+#. translators: 1: title of the footer shown there now. 2: where, e.g. "Entire site".
+#: includes/header-footer/class-header-footer.php:600
+#: includes/header-footer/class-header-footer.php:755
+#, php-format
+msgid "“%1$s” is the footer on %2$s now. Publishing this one replaces it, and “%1$s” is moved to drafts."
+msgstr ""
+
+#. translators: 1: title of the header shown there now. 2: where, e.g. "Entire site".
+#: includes/header-footer/class-header-footer.php:602
+#: includes/header-footer/class-header-footer.php:753
+#, php-format
+msgid "“%1$s” is the header on %2$s now. Publishing this one replaces it, and “%1$s” is moved to drafts."
+msgstr ""
+
+#. translators: 1: titles of the replaced headers or footers. 2: title of the new one. 3: where it is shown, e.g. "Entire site".
+#: includes/header-footer/class-header-footer.php:714
+#, php-format
+msgid "%1$s moved to drafts: “%2$s” is now the footer on %3$s."
+msgstr ""
+
+#. translators: 1: titles of the replaced headers or footers. 2: title of the new one. 3: where it is shown, e.g. "Entire site".
+#: includes/header-footer/class-header-footer.php:714
+#, php-format
+msgid "%1$s moved to drafts: “%2$s” is now the header on %3$s."
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:745
+msgid "Search pages and posts"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:756
+#: includes/header-footer/class-header-footer.php:1696
+msgid "Continue?"
+msgstr ""
+
+#. translators: %s: title of the header or footer shown instead.
+#: includes/header-footer/class-header-footer.php:822
+#, php-format
+msgid "Not shown: “%s” takes its place."
+msgstr ""
+
+#. translators: %d: number of pages and posts.
+#: includes/header-footer/class-header-footer.php:1540
+#, php-format
+msgid "%d selected page or post"
+msgid_plural "%d selected pages and posts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/header-footer/class-header-footer.php:1546
+msgid "Where It Is Shown"
+msgstr ""
+
+#. translators: 1: where it is shown, e.g. "Entire site". 2: link to the edit screen.
+#: includes/header-footer/class-header-footer.php:1557
+#, php-format
+msgid "Shown on: %1$s. Change it, or pick pages to hide it on, in %2$s."
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1559
+msgid "its settings"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1586
+msgid "Header Behavior"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1594
+msgid "Transparent Header"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1598
+msgid "Off"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1599
+msgid "Over a cover image"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1600
+msgid "On the front page"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1601
+msgid "On every page"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1603
+msgid "A transparent header sits over the top of the page. \"Over a cover image\" follows the theme: in Inspiro, pages with a cover image or the homepage slideshow."
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1610
+msgid "Text Color When Transparent"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1619
+msgid "Sticky Header"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1628
+msgid "Not Sticky on Phones"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1637
+msgid "Background When Scrolled"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1646
+msgid "Text Color When Scrolled"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1655
+msgid "Shadow When Scrolled"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1665
+msgid "Save, then view the site to see these options at work. The editor shows the header as it looks at the top of the page."
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1697
+msgid "Pick a header to start from: the logo, menu and colors can all be changed after you insert it. To build your own instead, close this window. The W button in the editor opens the library again."
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1698
+msgid "Pick a footer to start from: the text, menus and colors can all be changed after you insert it. To build your own instead, close this window. The W button in the editor opens the library again."
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1699
+msgid "Header added. Click any part of it to edit it. Sticky and transparent options are in Settings, under Header Behavior. Publish puts it on your site."
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1700
+msgid "Footer added. Click any part of it to edit it. Publish puts it on your site."
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1701
+msgid "Header options"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1702
+msgid "Got it"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1759
+msgid "Header & Footer builder"
+msgstr ""
+
+#. translators: %s: theme name.
+#: includes/header-footer/class-header-footer.php:1761
+#, php-format
+msgid "With %s you can build your header and footer in Elementor without Pro: WPZOOM Elementor Addons has a free Header & Footer builder with ready-made templates."
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1762
+msgid "Create a header"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1763
+msgid "Create a footer"
+msgstr ""
+
+#: includes/header-footer/class-header-footer.php:1764
+msgid "View all"
 msgstr ""
 
 #: includes/portfolio-widget-aliases.php:69
@@ -267,6 +586,8 @@ msgstr ""
 
 #: includes/widgets/academica-documents/academica-documents.php:44
 #: includes/widgets/academica-events/academica-events.php:56
+#: includes/widgets/header-search/header-search.php:100
+#: includes/widgets/nav-menu/nav-menu.php:174
 #: includes/widgets/portfolio-index/portfolio-index.php:336
 #: includes/widgets/portfolio-showcase/portfolio-showcase.php:477
 #: includes/widgets/posts-grid/posts-grid.php:207
@@ -308,7 +629,7 @@ msgstr ""
 #: includes/widgets/portfolio-index/portfolio-index.php:179
 #: includes/widgets/portfolio-panes/portfolio-panes.php:182
 #: includes/widgets/portfolio-panes/portfolio-panes.php:381
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1706
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1737
 #: includes/widgets/posts-grid/posts-grid.php:292
 #: includes/widgets/posts-grid/posts-grid.php:624
 #: includes/widgets/posts-grid/posts-grid.php:973
@@ -463,7 +784,7 @@ msgstr ""
 #: includes/widgets/portfolio-panes/portfolio-panes.php:499
 #: includes/widgets/portfolio-reel/filter.php:12
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1442
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2564
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2595
 #: includes/widgets/portfolio-showcase/view/filter.php:12
 #: includes/widgets/slider-pro/slider-pro.php:922
 msgid "All"
@@ -511,6 +832,7 @@ msgstr ""
 #: includes/widgets/image-box/image-box.php:548
 #: includes/widgets/posts-grid/posts-grid.php:267
 #: includes/widgets/posts-grid/posts-grid.php:897
+#: includes/widgets/site-logo/site-logo.php:119
 #: includes/widgets/slider/slider.php:386
 #: includes/widgets/video-slider/video-slider.php:409
 #: includes/widgets/video-slider/video-slider.php:428
@@ -544,6 +866,7 @@ msgstr ""
 #: includes/widgets/image-box/image-box.php:222
 #: includes/widgets/marquee/marquee.php:132
 #: includes/widgets/pricing-table/pricing-table.php:377
+#: includes/widgets/site-logo/site-logo.php:139
 #: includes/widgets/slider/slider.php:589
 #: includes/widgets/team-members/team-members.php:596
 #: includes/widgets/video-text/video-text.php:159
@@ -605,27 +928,27 @@ msgstr ""
 #: includes/widgets/portfolio-showcase/portfolio-showcase.php:414
 #: includes/widgets/portfolio-showcase/portfolio-showcase.php:446
 #: includes/widgets/portfolio-showcase/portfolio-showcase.php:460
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:546
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:557
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:586
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:620
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:648
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:661
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:674
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:687
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:700
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:715
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:728
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:741
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:771
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:804
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:818
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:849
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:862
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:891
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:921
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:962
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:975
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:568
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:579
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:608
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:642
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:670
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:683
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:696
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:709
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:722
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:737
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:750
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:763
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:793
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:826
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:840
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:871
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:884
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:913
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:943
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:984
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:997
 #: includes/widgets/slider-pro/slider-pro.php:359
 #: includes/widgets/slider/slider.php:864
 #: includes/widgets/slider/slider.php:879
@@ -673,27 +996,27 @@ msgstr ""
 #: includes/widgets/portfolio-showcase/portfolio-showcase.php:415
 #: includes/widgets/portfolio-showcase/portfolio-showcase.php:447
 #: includes/widgets/portfolio-showcase/portfolio-showcase.php:461
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:547
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:558
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:587
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:621
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:649
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:662
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:675
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:688
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:701
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:716
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:729
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:742
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:772
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:805
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:819
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:850
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:863
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:892
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:922
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:963
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:976
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:569
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:580
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:609
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:643
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:671
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:684
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:697
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:710
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:723
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:738
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:751
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:764
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:794
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:827
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:841
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:872
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:885
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:914
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:944
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:985
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:998
 #: includes/widgets/slider-pro/slider-pro.php:360
 #: includes/widgets/slider/slider.php:865
 #: includes/widgets/slider/slider.php:880
@@ -765,6 +1088,7 @@ msgstr ""
 #: includes/widgets/featured-category/category-image.php:303
 #: includes/widgets/posts-grid/posts-grid.php:474
 #: includes/widgets/pricing-table/pricing-table.php:167
+#: includes/widgets/site-logo/site-logo.php:146
 #: includes/widgets/slider/slider.php:1245
 #: includes/widgets/slider/slider.php:1860
 #: includes/widgets/video-slider/video-slider.php:1121
@@ -855,14 +1179,16 @@ msgstr ""
 #: includes/widgets/carousel/carousel.php:691
 #: includes/widgets/featured-category/featured-category.php:1044
 #: includes/widgets/featured-category/featured-category.php:1167
+#: includes/widgets/header-search/header-search.php:383
 #: includes/widgets/image-box/image-box.php:976
 #: includes/widgets/image-box/image-box.php:1099
+#: includes/widgets/nav-menu/nav-menu.php:573
 #: includes/widgets/portfolio-reel/portfolio-reel.php:673
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1252
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1092
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1567
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2180
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2336
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1114
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1598
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2211
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2367
 #: includes/widgets/posts-grid/posts-grid.php:753
 #: includes/widgets/posts-grid/posts-grid.php:906
 #: includes/widgets/posts-grid/posts-grid.php:1326
@@ -929,6 +1255,7 @@ msgstr ""
 
 #: includes/widgets/carousel/carousel.php:528
 #: includes/widgets/carousel/carousel.php:572
+#: includes/widgets/nav-menu/nav-menu.php:522
 #: includes/widgets/portfolio-index/portfolio-index.php:508
 #: includes/widgets/posts-grid/posts-grid.php:1228
 #: includes/widgets/posts-grid/posts-grid.php:1426
@@ -1027,11 +1354,13 @@ msgid "Custom"
 msgstr ""
 
 #: includes/widgets/carousel/carousel.php:618
+#: includes/widgets/nav-menu/nav-menu.php:180
 #: includes/widgets/slider/slider.php:1871
 msgid "Vertical"
 msgstr ""
 
 #: includes/widgets/carousel/carousel.php:643
+#: includes/widgets/nav-menu/nav-menu.php:179
 #: includes/widgets/slider/slider.php:1896
 msgid "Horizontal"
 msgstr ""
@@ -1041,6 +1370,7 @@ msgstr ""
 #: includes/widgets/carousel/carousel.php:910
 #: includes/widgets/featured-category/featured-category.php:651
 #: includes/widgets/featured-category/featured-category.php:748
+#: includes/widgets/header-search/header-search.php:189
 #: includes/widgets/image-box/image-box.php:634
 #: includes/widgets/image-box/image-box.php:729
 #: includes/widgets/slider/slider.php:1928
@@ -1072,21 +1402,22 @@ msgstr ""
 #: includes/widgets/image-box/image-box.php:940
 #: includes/widgets/image-box/image-box.php:1017
 #: includes/widgets/image-box/image-box.php:1140
+#: includes/widgets/nav-menu/nav-menu.php:413
 #: includes/widgets/portfolio-reel/portfolio-reel.php:696
 #: includes/widgets/portfolio-reel/portfolio-reel.php:857
 #: includes/widgets/portfolio-reel/portfolio-reel.php:966
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1079
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1193
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1275
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1141
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1405
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1729
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1845
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2004
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2121
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2203
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2277
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2359
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1163
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1436
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1760
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1876
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2035
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2152
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2234
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2308
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2390
 #: includes/widgets/posts-grid/posts-grid.php:789
 #: includes/widgets/posts-grid/posts-grid.php:996
 #: includes/widgets/posts-grid/posts-grid.php:1219
@@ -1120,6 +1451,7 @@ msgstr ""
 #: includes/widgets/carousel/carousel.php:870
 #: includes/widgets/carousel/carousel.php:890
 #: includes/widgets/carousel/carousel.php:922
+#: includes/widgets/copyright/copyright.php:146
 #: includes/widgets/directors/directors.php:368
 #: includes/widgets/directors/directors.php:388
 #: includes/widgets/featured-category/featured-category.php:318
@@ -1128,12 +1460,17 @@ msgstr ""
 #: includes/widgets/featured-category/featured-category.php:928
 #: includes/widgets/featured-category/featured-category.php:1093
 #: includes/widgets/featured-category/featured-category.php:1216
+#: includes/widgets/header-cart/header-cart.php:187
+#: includes/widgets/header-search/header-search.php:167
 #: includes/widgets/image-box/image-box.php:307
 #: includes/widgets/image-box/image-box.php:450
 #: includes/widgets/image-box/image-box.php:827
 #: includes/widgets/image-box/image-box.php:909
 #: includes/widgets/image-box/image-box.php:1025
 #: includes/widgets/image-box/image-box.php:1148
+#: includes/widgets/nav-menu/nav-menu.php:419
+#: includes/widgets/nav-menu/nav-menu.php:437
+#: includes/widgets/nav-menu/nav-menu.php:455
 #: includes/widgets/portfolio-panes/portfolio-panes.php:388
 #: includes/widgets/portfolio-reel/portfolio-reel.php:808
 #: includes/widgets/portfolio-reel/portfolio-reel.php:866
@@ -1144,21 +1481,21 @@ msgstr ""
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1110
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1202
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1224
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1353
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1414
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1463
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1512
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1738
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1760
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1854
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1876
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1944
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2013
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2035
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2130
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2152
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2286
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2308
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1384
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1445
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1494
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1543
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1769
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1791
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1885
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1907
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1975
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2044
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2066
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2161
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2183
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2317
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2339
 #: includes/widgets/posts-grid/posts-grid.php:1005
 #: includes/widgets/posts-grid/posts-grid.php:1028
 #: includes/widgets/posts-grid/posts-grid.php:1091
@@ -1190,10 +1527,10 @@ msgstr ""
 #: includes/widgets/featured-category/featured-category.php:678
 #: includes/widgets/image-box/image-box.php:566
 #: includes/widgets/image-box/image-box.php:661
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1427
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1476
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1525
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2489
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1458
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1507
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1556
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2520
 #: includes/widgets/posts-grid/posts-grid.php:798
 #: includes/widgets/posts-grid/posts-grid.php:845
 #: includes/widgets/pricing-table/pricing-table.php:918
@@ -1233,21 +1570,22 @@ msgstr ""
 #: includes/widgets/image-box/image-box.php:653
 #: includes/widgets/image-box/image-box.php:844
 #: includes/widgets/image-box/image-box.php:1063
+#: includes/widgets/nav-menu/nav-menu.php:431
 #: includes/widgets/portfolio-reel/portfolio-reel.php:729
 #: includes/widgets/portfolio-reel/portfolio-reel.php:879
 #: includes/widgets/portfolio-reel/portfolio-reel.php:988
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1101
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1215
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1317
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1213
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1454
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1751
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1867
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2026
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2143
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2225
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2299
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2401
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1235
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1485
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1782
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1898
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2057
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2174
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2256
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2330
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2432
 #: includes/widgets/posts-grid/posts-grid.php:836
 #: includes/widgets/posts-grid/posts-grid.php:1019
 #: includes/widgets/posts-grid/posts-grid.php:1263
@@ -1276,19 +1614,20 @@ msgid "Hover"
 msgstr ""
 
 #: includes/widgets/carousel/carousel.php:766
+#: includes/widgets/header-search/header-search.php:350
 #: includes/widgets/portfolio-reel/portfolio-reel.php:705
 #: includes/widgets/portfolio-reel/portfolio-reel.php:738
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1304
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1345
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1150
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1222
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1440
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1489
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1538
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2212
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2233
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2388
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2429
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1172
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1244
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1471
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1520
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1569
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2243
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2264
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2419
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2460
 #: includes/widgets/posts-grid/posts-grid.php:812
 #: includes/widgets/posts-grid/posts-grid.php:859
 #: includes/widgets/posts-grid/posts-grid.php:1299
@@ -1326,24 +1665,29 @@ msgid "Spacing"
 msgstr ""
 
 #: includes/widgets/carousel/carousel.php:823
+#: includes/widgets/copyright/copyright.php:103
 #: includes/widgets/directors/directors.php:402
 #: includes/widgets/featured-category/featured-category.php:348
 #: includes/widgets/featured-category/featured-category.php:493
+#: includes/widgets/header-cart/header-cart.php:152
+#: includes/widgets/header-search/header-search.php:131
 #: includes/widgets/image-box/image-box.php:336
 #: includes/widgets/image-box/image-box.php:479
+#: includes/widgets/nav-menu/nav-menu.php:188
 #: includes/widgets/portfolio-reel/portfolio-reel.php:253
 #: includes/widgets/portfolio-reel/portfolio-reel.php:602
 #: includes/widgets/portfolio-reel/portfolio-reel.php:902
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1011
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1124
 #: includes/widgets/portfolio-showcase/portfolio-showcase.php:322
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1016
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1615
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1774
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1890
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2049
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1038
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1646
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1805
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1921
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2080
 #: includes/widgets/posts-grid/posts-grid.php:410
 #: includes/widgets/posts-grid/posts-grid.php:441
+#: includes/widgets/site-logo/site-logo.php:164
 #: includes/widgets/slider/slider.php:2089
 #: includes/widgets/team-members/team-members.php:312
 #: includes/widgets/video-lightbox-button/video-lightbox-button.php:190
@@ -1356,22 +1700,29 @@ msgid "Alignment"
 msgstr ""
 
 #: includes/widgets/carousel/carousel.php:828
+#: includes/widgets/copyright/copyright.php:107
 #: includes/widgets/directors/directors.php:407
+#: includes/widgets/header-cart/header-cart.php:156
+#: includes/widgets/header-search/header-search.php:135
+#: includes/widgets/nav-menu/nav-menu.php:192
+#: includes/widgets/nav-menu/nav-menu.php:298
+#: includes/widgets/nav-menu/nav-menu.php:315
 #: includes/widgets/portfolio-reel/portfolio-reel.php:257
 #: includes/widgets/portfolio-reel/portfolio-reel.php:606
 #: includes/widgets/portfolio-reel/portfolio-reel.php:906
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1015
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1128
 #: includes/widgets/portfolio-showcase/portfolio-showcase.php:326
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1020
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1619
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1778
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1894
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2053
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1042
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1650
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1809
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1925
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2084
 #: includes/widgets/posts-grid/posts-grid.php:414
 #: includes/widgets/posts-grid/posts-grid.php:445
 #: includes/widgets/posts-grid/posts-grid.php:503
 #: includes/widgets/pricing-table/pricing-table.php:420
+#: includes/widgets/site-logo/site-logo.php:168
 #: includes/widgets/slider-pro/slider-pro.php:431
 #: includes/widgets/slider-pro/slider-pro.php:488
 #: includes/widgets/slider/slider.php:2094
@@ -1391,21 +1742,27 @@ msgid "Left"
 msgstr ""
 
 #: includes/widgets/carousel/carousel.php:832
+#: includes/widgets/copyright/copyright.php:111
 #: includes/widgets/directors/directors.php:411
+#: includes/widgets/header-cart/header-cart.php:160
+#: includes/widgets/header-search/header-search.php:139
+#: includes/widgets/nav-menu/nav-menu.php:196
+#: includes/widgets/nav-menu/nav-menu.php:319
 #: includes/widgets/portfolio-reel/portfolio-reel.php:261
 #: includes/widgets/portfolio-reel/portfolio-reel.php:610
 #: includes/widgets/portfolio-reel/portfolio-reel.php:910
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1019
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1132
 #: includes/widgets/portfolio-showcase/portfolio-showcase.php:330
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1024
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1623
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1782
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1898
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2057
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1046
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1654
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1813
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1929
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2088
 #: includes/widgets/posts-grid/posts-grid.php:418
 #: includes/widgets/posts-grid/posts-grid.php:449
 #: includes/widgets/posts-grid/posts-grid.php:507
+#: includes/widgets/site-logo/site-logo.php:172
 #: includes/widgets/slider-pro/slider-pro.php:435
 #: includes/widgets/slider-pro/slider-pro.php:492
 #: includes/widgets/slider/slider.php:2098
@@ -1425,22 +1782,29 @@ msgid "Center"
 msgstr ""
 
 #: includes/widgets/carousel/carousel.php:836
+#: includes/widgets/copyright/copyright.php:115
 #: includes/widgets/directors/directors.php:415
+#: includes/widgets/header-cart/header-cart.php:164
+#: includes/widgets/header-search/header-search.php:143
+#: includes/widgets/nav-menu/nav-menu.php:200
+#: includes/widgets/nav-menu/nav-menu.php:297
+#: includes/widgets/nav-menu/nav-menu.php:323
 #: includes/widgets/portfolio-reel/portfolio-reel.php:265
 #: includes/widgets/portfolio-reel/portfolio-reel.php:614
 #: includes/widgets/portfolio-reel/portfolio-reel.php:914
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1023
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1136
 #: includes/widgets/portfolio-showcase/portfolio-showcase.php:334
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1028
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1627
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1786
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1902
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2061
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1050
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1658
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1817
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1933
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2092
 #: includes/widgets/posts-grid/posts-grid.php:422
 #: includes/widgets/posts-grid/posts-grid.php:453
 #: includes/widgets/posts-grid/posts-grid.php:511
 #: includes/widgets/pricing-table/pricing-table.php:424
+#: includes/widgets/site-logo/site-logo.php:176
 #: includes/widgets/slider-pro/slider-pro.php:439
 #: includes/widgets/slider-pro/slider-pro.php:496
 #: includes/widgets/slider/slider.php:2102
@@ -1460,12 +1824,44 @@ msgid "Right"
 msgstr ""
 
 #: includes/widgets/carousel/carousel.php:903
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1503
+#: includes/widgets/nav-menu/nav-menu.php:449
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1534
 #: includes/widgets/slider/slider.php:2169
 #: includes/widgets/video-slider/video-slider.php:2267
-#: includes/wpzoom-elementor-widgets.php:146
-#: includes/wpzoom-elementor-widgets.php:149
+#: includes/wpzoom-elementor-widgets.php:154
+#: includes/wpzoom-elementor-widgets.php:157
 msgid "Active"
+msgstr ""
+
+#: includes/widgets/copyright/copyright.php:36
+#: includes/widgets/copyright/copyright.php:84
+#: includes/widgets/copyright/copyright.php:130
+msgid "Copyright"
+msgstr ""
+
+#: includes/widgets/copyright/copyright.php:91
+#: includes/widgets/marquee/marquee.php:111
+#: includes/widgets/pricing-table/pricing-table.php:270
+#: includes/widgets/team-members/team-members.php:579
+#: includes/widgets/video-text/video-text.php:111
+#: includes/widgets/video-text/video-text.php:116
+#: includes/widgets/video-text/video-text.php:249
+#: includes/widgets/world-map/world-map.php:609
+#: includes/widgets/world-map/world-map.php:718
+msgid "Text"
+msgstr ""
+
+#: includes/widgets/copyright/copyright.php:94
+msgid "© [year] [site_title]. All rights reserved."
+msgstr ""
+
+#: includes/widgets/copyright/copyright.php:95
+msgid "[year] is replaced with the current year and [site_title] with the site title. Links are allowed."
+msgstr ""
+
+#: includes/widgets/copyright/copyright.php:157
+#: includes/widgets/portfolio-index/portfolio-index.php:526
+msgid "Link Color"
 msgstr ""
 
 #: includes/widgets/directors/directors.php:70
@@ -1480,6 +1876,7 @@ msgstr ""
 
 #: includes/widgets/directors/directors.php:166
 #: includes/widgets/portfolio-showcase/portfolio-showcase.php:261
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:548
 #: includes/widgets/testimonial/testimonial.php:291
 #: includes/widgets/testimonial/testimonial.php:349
 msgid "Default"
@@ -1506,6 +1903,7 @@ msgid "Choose File"
 msgstr ""
 
 #: includes/widgets/directors/directors.php:234
+#: includes/widgets/site-logo/site-logo.php:154
 msgid "URL"
 msgstr ""
 
@@ -1535,11 +1933,11 @@ msgstr ""
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1041
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1154
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1381
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1364
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1804
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1920
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2079
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2465
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1395
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1835
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1951
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2110
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2496
 #: includes/widgets/posts-grid/posts-grid.php:918
 #: includes/widgets/posts-grid/posts-grid.php:1044
 #: includes/widgets/posts-grid/posts-grid.php:1104
@@ -1574,10 +1972,10 @@ msgstr ""
 #: includes/widgets/portfolio-reel/portfolio-reel.php:774
 #: includes/widgets/portfolio-reel/portfolio-reel.php:930
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1367
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1316
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1691
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2451
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2501
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1347
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1722
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2482
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2532
 #: includes/widgets/posts-grid/posts-grid.php:774
 #: includes/widgets/posts-grid/posts-grid.php:1346
 #: includes/widgets/posts-grid/posts-grid.php:1544
@@ -1873,7 +2271,7 @@ msgstr ""
 #: includes/widgets/image-box/image-box.php:483
 #: includes/widgets/image-box/image-box.php:581
 #: includes/widgets/image-box/image-box.php:676
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:527
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:549
 msgid "Top Left"
 msgstr ""
 
@@ -1885,7 +2283,7 @@ msgstr ""
 #: includes/widgets/image-box/image-box.php:487
 #: includes/widgets/image-box/image-box.php:582
 #: includes/widgets/image-box/image-box.php:677
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:528
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:550
 msgid "Top Center"
 msgstr ""
 
@@ -1897,7 +2295,7 @@ msgstr ""
 #: includes/widgets/image-box/image-box.php:491
 #: includes/widgets/image-box/image-box.php:583
 #: includes/widgets/image-box/image-box.php:678
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:529
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:551
 msgid "Top Right"
 msgstr ""
 
@@ -1909,7 +2307,7 @@ msgstr ""
 #: includes/widgets/image-box/image-box.php:495
 #: includes/widgets/image-box/image-box.php:584
 #: includes/widgets/image-box/image-box.php:679
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:530
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:552
 msgid "Center Left"
 msgstr ""
 
@@ -1932,7 +2330,7 @@ msgstr ""
 #: includes/widgets/image-box/image-box.php:503
 #: includes/widgets/image-box/image-box.php:586
 #: includes/widgets/image-box/image-box.php:681
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:531
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:553
 msgid "Center Right"
 msgstr ""
 
@@ -1944,7 +2342,7 @@ msgstr ""
 #: includes/widgets/image-box/image-box.php:507
 #: includes/widgets/image-box/image-box.php:587
 #: includes/widgets/image-box/image-box.php:682
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:532
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:554
 msgid "Bottom Left"
 msgstr ""
 
@@ -1956,7 +2354,7 @@ msgstr ""
 #: includes/widgets/image-box/image-box.php:511
 #: includes/widgets/image-box/image-box.php:588
 #: includes/widgets/image-box/image-box.php:683
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:533
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:555
 msgid "Bottom Center"
 msgstr ""
 
@@ -1968,7 +2366,7 @@ msgstr ""
 #: includes/widgets/image-box/image-box.php:515
 #: includes/widgets/image-box/image-box.php:589
 #: includes/widgets/image-box/image-box.php:684
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:534
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:556
 msgid "Bottom Right"
 msgstr ""
 
@@ -2076,12 +2474,14 @@ msgstr ""
 
 #: includes/widgets/featured-category/featured-category.php:789
 #: includes/widgets/featured-category/featured-category.php:871
+#: includes/widgets/header-search/header-search.php:207
 #: includes/widgets/image-box/image-box.php:770
 #: includes/widgets/image-box/image-box.php:852
+#: includes/widgets/nav-menu/nav-menu.php:511
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1282
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1324
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2366
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2408
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2397
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2439
 #: includes/widgets/posts-grid/posts-grid.php:1240
 #: includes/widgets/posts-grid/posts-grid.php:1284
 #: includes/widgets/posts-grid/posts-grid.php:1438
@@ -2103,7 +2503,7 @@ msgstr ""
 #: includes/widgets/image-box/image-box.php:868
 #: includes/widgets/image-box/image-box.php:1040
 #: includes/widgets/image-box/image-box.php:1163
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1956
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1987
 msgid "Opacity"
 msgstr ""
 
@@ -2270,7 +2670,7 @@ msgstr ""
 #: includes/widgets/featured-category/featured-category.php:957
 #: includes/widgets/image-box/image-box.php:180
 #: includes/widgets/portfolio-reel/portfolio-reel.php:384
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:599
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:621
 msgid "Aspect Ratio"
 msgstr ""
 
@@ -2308,9 +2708,9 @@ msgstr ""
 #: includes/widgets/image-box/image-box.php:1091
 #: includes/widgets/portfolio-reel/portfolio-reel.php:660
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1239
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1079
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2167
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2323
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1101
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2198
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2354
 #: includes/widgets/testimonial/testimonial.php:472
 msgid "Border"
 msgstr ""
@@ -2323,6 +2723,175 @@ msgstr ""
 #: includes/widgets/featured-category/featured-category.php:1266
 #: includes/widgets/image-box/image-box.php:1198
 msgid "Transition Duration"
+msgstr ""
+
+#: includes/widgets/header-cart/header-cart.php:37
+#: includes/widgets/header-cart/header-cart.php:94
+#: includes/widgets/header-cart/header-cart.php:117
+#: includes/widgets/header-cart/header-cart.php:179
+msgid "Cart"
+msgstr ""
+
+#: includes/widgets/header-cart/header-cart.php:103
+msgid "The Cart shows when WooCommerce is active."
+msgstr ""
+
+#: includes/widgets/header-cart/header-cart.php:112
+#: includes/widgets/header-search/header-search.php:158
+#: includes/widgets/pricing-table/pricing-table.php:279
+#: includes/widgets/video-lightbox-button/video-lightbox-button.php:173
+msgid "Icon"
+msgstr ""
+
+#: includes/widgets/header-cart/header-cart.php:116
+msgid "Bag"
+msgstr ""
+
+#: includes/widgets/header-cart/header-cart.php:118
+msgid "Basket"
+msgstr ""
+
+#: includes/widgets/header-cart/header-cart.php:126
+msgid "Number of Items"
+msgstr ""
+
+#: includes/widgets/header-cart/header-cart.php:135
+msgid "Hide the Number When Empty"
+msgstr ""
+
+#: includes/widgets/header-cart/header-cart.php:144
+#: includes/widgets/header-cart/header-cart.php:253
+msgid "Subtotal"
+msgstr ""
+
+#: includes/widgets/header-cart/header-cart.php:198
+#: includes/widgets/header-search/header-search.php:178
+#: includes/widgets/woo-products/woo-products.php:637
+#: includes/widgets/woo-products/woo-products.php:691
+msgid "Hover Color"
+msgstr ""
+
+#: includes/widgets/header-cart/header-cart.php:209
+#: includes/widgets/team-members/team-members.php:1006
+#: includes/widgets/video-lightbox-button/video-lightbox-button.php:376
+#: includes/widgets/video-slider/video-slider.php:1789
+msgid "Icon Size"
+msgstr ""
+
+#: includes/widgets/header-cart/header-cart.php:227
+msgid "Number Background"
+msgstr ""
+
+#: includes/widgets/header-cart/header-cart.php:240
+msgid "Number Color"
+msgstr ""
+
+#: includes/widgets/header-cart/header-cart.php:286
+msgid "Cart: WooCommerce is not active."
+msgstr ""
+
+#. translators: %s: number of items in the cart.
+#: includes/widgets/header-cart/header-cart.php:311
+#, php-format
+msgid "Cart, %s item"
+msgid_plural "Cart, %s items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/widgets/header-search/header-search.php:36
+#: includes/widgets/header-search/header-search.php:93
+#: includes/widgets/header-search/header-search.php:435
+#: includes/widgets/header-search/header-search.php:461
+msgid "Search"
+msgstr ""
+
+#: includes/widgets/header-search/header-search.php:104
+msgid "Icon, opens a full-screen search"
+msgstr ""
+
+#: includes/widgets/header-search/header-search.php:105
+msgid "Search field"
+msgstr ""
+
+#: includes/widgets/header-search/header-search.php:113
+msgid "Placeholder"
+msgstr ""
+
+#: includes/widgets/header-search/header-search.php:115
+msgid "Search…"
+msgstr ""
+
+#: includes/widgets/header-search/header-search.php:122
+msgid "Search Products Only"
+msgstr ""
+
+#: includes/widgets/header-search/header-search.php:124
+msgid "Needs WooCommerce."
+msgstr ""
+
+#: includes/widgets/header-search/header-search.php:218
+#: includes/widgets/nav-menu/nav-menu.php:544
+msgid "Hover Background"
+msgstr ""
+
+#: includes/widgets/header-search/header-search.php:230
+msgid "Background Size"
+msgstr ""
+
+#: includes/widgets/header-search/header-search.php:249
+msgid "Full-Screen Background"
+msgstr ""
+
+#: includes/widgets/header-search/header-search.php:261
+msgid "Full-Screen Text Color"
+msgstr ""
+
+#: includes/widgets/header-search/header-search.php:274
+msgid "Search Field"
+msgstr ""
+
+#: includes/widgets/header-search/header-search.php:283
+#: includes/widgets/nav-menu/nav-menu.php:555
+#: includes/widgets/portfolio-reel/portfolio-reel.php:629
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1067
+#: includes/widgets/posts-grid/posts-grid.php:527
+#: includes/widgets/site-logo/site-logo.php:199
+#: includes/widgets/team-members/team-members.php:691
+msgid "Width"
+msgstr ""
+
+#: includes/widgets/header-search/header-search.php:301
+#: includes/widgets/slider/slider.php:1312
+#: includes/widgets/team-members/team-members.php:713
+msgid "Height"
+msgstr ""
+
+#: includes/widgets/header-search/header-search.php:328
+msgid "Field Background"
+msgstr ""
+
+#: includes/widgets/header-search/header-search.php:339
+msgid "Field Text Color"
+msgstr ""
+
+#: includes/widgets/header-search/header-search.php:361
+msgid "Button Background"
+msgstr ""
+
+#: includes/widgets/header-search/header-search.php:372
+msgid "Button Icon Color"
+msgstr ""
+
+#: includes/widgets/header-search/header-search.php:430
+msgid "Search for:"
+msgstr ""
+
+#: includes/widgets/header-search/header-search.php:459
+msgid "Open search"
+msgstr ""
+
+#: includes/widgets/header-search/header-search.php:464
+msgid "Close search"
 msgstr ""
 
 #: includes/widgets/image-box/image-box.php:80
@@ -2359,7 +2928,7 @@ msgstr ""
 
 #: includes/widgets/image-box/image-box.php:227
 #: includes/widgets/portfolio-reel/portfolio-reel.php:592
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1004
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1026
 msgid "https://your-link.com"
 msgstr ""
 
@@ -2370,17 +2939,6 @@ msgstr ""
 
 #: includes/widgets/marquee/marquee.php:102
 msgid "Items"
-msgstr ""
-
-#: includes/widgets/marquee/marquee.php:111
-#: includes/widgets/pricing-table/pricing-table.php:270
-#: includes/widgets/team-members/team-members.php:579
-#: includes/widgets/video-text/video-text.php:111
-#: includes/widgets/video-text/video-text.php:116
-#: includes/widgets/video-text/video-text.php:249
-#: includes/widgets/world-map/world-map.php:609
-#: includes/widgets/world-map/world-map.php:718
-msgid "Text"
 msgstr ""
 
 #: includes/widgets/marquee/marquee.php:122
@@ -2408,7 +2966,7 @@ msgid "Campaigns"
 msgstr ""
 
 #: includes/widgets/marquee/marquee.php:157
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1933
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1964
 msgid "Separator"
 msgstr ""
 
@@ -2472,6 +3030,191 @@ msgstr ""
 msgid "Small for logos, large (for example 60vh) for a strip of photos."
 msgstr ""
 
+#: includes/widgets/nav-menu/nav-menu.php:38
+msgid "Nav Menu"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:121
+#: includes/widgets/nav-menu/nav-menu.php:132
+#: includes/widgets/nav-menu/nav-menu.php:337
+#: includes/widgets/nav-menu/nav-menu.php:860
+#: includes/widgets/nav-menu/nav-menu.php:867
+msgid "Menu"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:134
+msgid "The menu in a theme location"
+msgstr ""
+
+#. translators: %s: link to Appearance > Menus.
+#: includes/widgets/nav-menu/nav-menu.php:138
+#, php-format
+msgid "Edit your menus in %s."
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:139
+#: includes/widgets/nav-menu/nav-menu.php:164
+msgid "Appearance > Menus"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:148
+msgid "Theme Location"
+msgstr ""
+
+#. translators: %s: link to Appearance > Menus.
+#: includes/widgets/nav-menu/nav-menu.php:163
+#, php-format
+msgid "There are no menus yet. Create one in %s."
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:204
+msgid "Spread"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:223
+msgid "Hover Effect"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:227
+msgid "Underline"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:228
+msgid "Color only"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:236
+msgid "Submenu Arrow"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:239
+msgid "The arrow next to items with a submenu. The mobile menu always shows it."
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:256
+#: includes/widgets/nav-menu/nav-menu.php:608
+msgid "Mobile Menu"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:264
+msgid "Show the Menu Button On"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:268
+msgid "Tablets and phones"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:269
+msgid "Phones"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:270
+msgid "All screens"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:271
+msgid "Never"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:279
+msgid "Menu Opens As"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:283
+msgid "Side panel"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:284
+msgid "Dropdown"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:293
+msgid "Panel Side"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:310
+msgid "Button Alignment"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:334
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:954
+#: includes/widgets/pricing-table/pricing-table.php:363
+#: includes/widgets/slider/slider.php:907
+#: includes/widgets/video-lightbox-button/video-lightbox-button.php:148
+#: includes/widgets/video-slider/video-slider.php:649
+msgid "Button Text"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:338
+msgid "Optional text next to the menu icon."
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:355
+msgid "Menu Items"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:375
+msgid "Space Between"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:393
+msgid "Item Height (Padding)"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:470
+msgid "Underline Color"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:492
+msgid "Dropdowns"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:533
+msgid "Hover Text Color"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:620
+msgid "Menu Button Color"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:631
+msgid "Menu Button Size"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:649
+msgid "Menu Background"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:661
+msgid "Menu Text Color"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:673
+msgid "Divider Color"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:692
+msgid "Menu Width"
+msgstr ""
+
+#. translators: %s: menu item title.
+#: includes/widgets/nav-menu/nav-menu.php:743
+#, php-format
+msgid "Show submenu for %s"
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:792
+msgid "Create a menu in Appearance > Menus, then pick it here."
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:821
+msgid "This menu has no items yet."
+msgstr ""
+
+#: includes/widgets/nav-menu/nav-menu.php:875
+msgid "Close menu"
+msgstr ""
+
 #: includes/widgets/portfolio-index/portfolio-index.php:64
 msgid "Portfolio Index"
 msgstr ""
@@ -2481,7 +3224,7 @@ msgstr ""
 #: includes/widgets/portfolio-reel/portfolio-reel.php:183
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1478
 #: includes/widgets/portfolio-showcase/portfolio-showcase.php:213
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2637
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2668
 #: includes/widgets/slider-cookbook/slider-cookbook.php:200
 #: includes/widgets/slider-cookbook/slider-cookbook.php:881
 #: includes/widgets/slider-foodica/slider-foodica.php:160
@@ -2494,7 +3237,7 @@ msgstr ""
 #: includes/widgets/portfolio-index/portfolio-index.php:123
 #: includes/widgets/portfolio-panes/portfolio-panes.php:129
 #: includes/widgets/portfolio-showcase/portfolio-showcase.php:219
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2638
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2669
 #: includes/widgets/slider-pro/slider-pro.php:182
 #: includes/widgets/slider-pro/slider-pro.php:959
 msgid "This widget is supported only by the <a href=\"https://www.wpzoom.com/themes/inspiro/?utm_source=wpadmin&utm_medium=wpzoom-elementor-addons&utm_campaign=theme-required\">\"Inspiro Premium\"</a> and <a href=\"https://www.wpzoom.com/themes/inspiro-pro/?utm_source=wpadmin&utm_medium=wpzoom-elementor-addons&utm_campaign=theme-required\">\"Inspiro PRO\"</a> themes"
@@ -2589,7 +3332,7 @@ msgstr ""
 
 #: includes/widgets/portfolio-index/portfolio-index.php:269
 #: includes/widgets/portfolio-reel/portfolio-reel.php:389
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:604
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:626
 msgid "Square"
 msgstr ""
 
@@ -2678,10 +3421,6 @@ msgstr ""
 
 #: includes/widgets/portfolio-index/portfolio-index.php:518
 msgid "Text Typography"
-msgstr ""
-
-#: includes/widgets/portfolio-index/portfolio-index.php:526
-msgid "Link Color"
 msgstr ""
 
 #: includes/widgets/portfolio-index/portfolio-index.php:643
@@ -2931,7 +3670,7 @@ msgstr ""
 #: includes/widgets/portfolio-reel/portfolio-reel.php:221
 #: includes/widgets/portfolio-reel/portfolio-reel.php:789
 #: includes/widgets/portfolio-showcase/portfolio-showcase.php:290
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1331
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1362
 msgid "Widget Title"
 msgstr ""
 
@@ -2954,9 +3693,9 @@ msgstr ""
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1027
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1140
 #: includes/widgets/portfolio-showcase/portfolio-showcase.php:338
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1790
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1906
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2065
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1821
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1937
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2096
 msgid "Justified"
 msgstr ""
 
@@ -3025,32 +3764,32 @@ msgid "Title in the Corner"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:367
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:566
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:588
 msgid "Number of Columns"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:368
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:567
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:589
 msgid "The number of columns may vary depending on screen size"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:387
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:602
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:624
 msgid "Landscape"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:388
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:603
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:625
 msgid "Cinema"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:390
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:605
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:627
 msgid "Portrait"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:391
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:606
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:628
 msgid "No Cropping"
 msgstr ""
 
@@ -3063,7 +3802,7 @@ msgid "Posts Settings"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:422
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:769
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:791
 msgid "Enable Lightbox"
 msgstr ""
 
@@ -3076,17 +3815,17 @@ msgid "Open Lightbox by Clicking Entire Thumbnail"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:457
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:836
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:858
 msgid "Video Background"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:466
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:847
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:869
 msgid "Enable Background Video on hover"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:477
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:860
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:882
 msgid "Play Always Video Background"
 msgstr ""
 
@@ -3095,85 +3834,78 @@ msgid "Details to Show"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:497
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:646
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:668
 msgid "Display Director Name"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:508
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:659
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:713
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:681
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:735
 msgid "Display Year of Production"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:519
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:685
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:726
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:707
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:748
 msgid "Display Category Name"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:530
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:889
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:911
 msgid "Display Read More button"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:547
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:949
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:971
 msgid "\"Load More\" Button"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:554
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:960
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:982
 msgid "Display Load More button"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:565
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:973
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:995
 msgid "Load new posts dynamically"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:576
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:986
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1008
 msgid "Text for Load More button"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:577
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:987
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1009
 msgid "Change the text to something like \"View All\" if you disabled the option to load new posts dynamically."
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:579
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:989
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1011
 #: includes/widgets/posts-grid/posts-grid.php:489
 msgid "Load More"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:587
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:999
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1021
 msgid "Link for View All button"
 msgstr ""
 
-#: includes/widgets/portfolio-reel/portfolio-reel.php:629
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1045
-#: includes/widgets/posts-grid/posts-grid.php:527
-#: includes/widgets/team-members/team-members.php:691
-msgid "Width"
-msgstr ""
-
 #: includes/widgets/portfolio-reel/portfolio-reel.php:651
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1070
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1092
 msgid "Portfolio Item"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:759
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1178
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1243
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1200
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1265
 #: includes/widgets/slider-pro/slider-pro.php:548
 msgid "Overlay Background"
 msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:834
 #: includes/widgets/portfolio-showcase/portfolio-showcase.php:431
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1379
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1410
 msgid "Filter"
 msgstr ""
 
@@ -3193,7 +3925,7 @@ msgstr ""
 
 #: includes/widgets/portfolio-reel/portfolio-reel.php:1406
 #: includes/widgets/portfolio-showcase/portfolio-showcase.php:376
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2527
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2558
 msgid "Select a Post"
 msgstr ""
 
@@ -3236,118 +3968,130 @@ msgid "Show a Single Portfolio Post"
 msgstr ""
 
 #: includes/widgets/portfolio-showcase/portfolio-showcase.php:508
-msgid "Title Visibility"
+msgid "Hover Style"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:511
-msgid "Show on Hover"
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:515
+msgid "Dark Overlay"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:512
-msgid "Always Visible"
-msgstr ""
-
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:513
-msgid "Always Visible, Hide on Hover"
-msgstr ""
-
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:516
-msgid "\"Hide on Hover\" fades the overlay out to reveal the clean image or the hover video."
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:519
+msgid "Spotlight"
 msgstr ""
 
 #: includes/widgets/portfolio-showcase/portfolio-showcase.php:523
+msgid "Spotlight keeps the item under the mouse bright and dims the others."
+msgstr ""
+
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:530
+msgid "Title Visibility"
+msgstr ""
+
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:533
+msgid "Show on Hover"
+msgstr ""
+
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:534
+msgid "Always Visible"
+msgstr ""
+
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:535
+msgid "Always Visible, Hide on Hover"
+msgstr ""
+
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:538
+msgid "\"Hide on Hover\" fades the overlay out to reveal the clean image or the hover video."
+msgstr ""
+
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:545
 msgid "Title Position"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:526
-msgid "Default (Centered)"
-msgstr ""
-
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:543
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:565
 msgid "Details Above the Title"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:544
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:566
 msgid "Show the director, year and category above the title instead of below it."
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:555
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:577
 msgid "Show Play / Zoom Icon"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:584
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:606
 msgid "Display Posts in Masonry Layout"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:609
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:631
 msgid "You'll need to regenerate the Featured Images if you don't see any change after selecting a different aspect ratio"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:618
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:640
 msgid "Add margins between Posts"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:637
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:659
 msgid "Post Details"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:672
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:694
 msgid "Display Client"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:698
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:739
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:720
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:761
 msgid "Display Excerpts"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:758
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:780
 #: includes/widgets/video-slider/video-slider.php:683
 msgid "Lightbox"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:782
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:804
 msgid "On Item Click"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:787
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:809
 msgid "Theme setting"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:788
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:810
 msgid "Play icon opens the lightbox"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:789
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:811
 msgid "Whole item opens the lightbox"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:790
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:812
 msgid "Whole item opens the post"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:792
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:814
 msgid "Play icon: the play icon opens the lightbox and the rest of the item opens the post. Whole item opens the lightbox: a click anywhere on the item opens the lightbox (items without a lightbox video or image still open the post). Whole item opens the post: the play icon stays as a hint and the whole item opens the post. Theme setting follows Theme Options > Portfolio > Lightbox Options > On Item Click."
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:802
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:824
 msgid "Show Lightbox Title"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:816
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:838
 msgid "Show Lightbox Excerpt"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:880
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2094
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:902
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2125
 #: includes/widgets/slider/slider.php:1705
 msgid "Read More Button"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:904
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:926
 msgid "Text for Read More button"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:906
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:928
 #: includes/widgets/posts-grid/posts-grid.php:386
 #: includes/widgets/posts-grid/posts-grid.php:1188
 #: includes/widgets/slider-foodica/slider-foodica.php:372
@@ -3357,91 +4101,83 @@ msgstr ""
 msgid "Read More"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:919
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:941
 msgid "Display \"Go to project\" Button"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:932
-#: includes/widgets/pricing-table/pricing-table.php:363
-#: includes/widgets/slider/slider.php:907
-#: includes/widgets/video-lightbox-button/video-lightbox-button.php:148
-#: includes/widgets/video-slider/video-slider.php:649
-msgid "Button Text"
-msgstr ""
-
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:934
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:956
 msgid "Go to project"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1113
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1135
 msgid "Thumbnail Border Radius"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1179
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1201
 msgid "Shown while the title is visible. The Hover tab colour applies on hover."
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1190
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1212
 msgid "Overlay Style"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1192
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1214
 msgid "Solid"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1193
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1215
 msgid "Fade up from the bottom"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1254
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1285
 msgid "Image Hover Scale"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1277
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1308
 msgid "Title Padding"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1295
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1326
 msgid "Transition Duration (ms)"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1553
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1584
 msgid "Border Width"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1585
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1616
 msgid "Item Padding"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1598
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1629
 msgid "Item Spacing"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1643
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1674
 msgid "Container Padding"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1656
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1687
 msgid "Container Margin"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1671
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1702
 msgid "Details Box"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1819
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1850
 msgid "Meta Details"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:1977
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2008
 msgid "Excerpts"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2250
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2281
 msgid "View All/Load More Button"
 msgstr ""
 
-#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2478
+#: includes/widgets/portfolio-showcase/portfolio-showcase.php:2509
 msgid "Container"
 msgstr ""
 
@@ -3633,11 +4369,6 @@ msgstr ""
 msgid "Pricing Table"
 msgstr ""
 
-#: includes/widgets/pricing-table/pricing-table.php:132
-#: includes/widgets/pricing-table/pricing-table.php:493
-msgid "Header"
-msgstr ""
-
 #: includes/widgets/pricing-table/pricing-table.php:143
 msgid "Basic"
 msgstr ""
@@ -3778,11 +4509,6 @@ msgstr ""
 msgid "Exciting Feature"
 msgstr ""
 
-#: includes/widgets/pricing-table/pricing-table.php:279
-#: includes/widgets/video-lightbox-button/video-lightbox-button.php:173
-msgid "Icon"
-msgstr ""
-
 #: includes/widgets/pricing-table/pricing-table.php:301
 #: includes/widgets/video-slider/video-slider.php:1881
 #: includes/widgets/video-slider/video-slider.php:1914
@@ -3799,11 +4525,6 @@ msgstr ""
 
 #: includes/widgets/pricing-table/pricing-table.php:331
 msgid "Obsolete Feature"
-msgstr ""
-
-#: includes/widgets/pricing-table/pricing-table.php:355
-#: includes/widgets/pricing-table/pricing-table.php:823
-msgid "Footer"
 msgstr ""
 
 #: includes/widgets/pricing-table/pricing-table.php:365
@@ -3851,6 +4572,66 @@ msgstr ""
 #: includes/widgets/video-slider/video-slider.php:1587
 #: includes/widgets/woo-products/woo-products.php:880
 msgid "Button"
+msgstr ""
+
+#: includes/widgets/site-logo/site-logo.php:36
+msgid "Site Logo"
+msgstr ""
+
+#: includes/widgets/site-logo/site-logo.php:84
+#: includes/widgets/site-logo/site-logo.php:91
+#: includes/widgets/site-logo/site-logo.php:191
+msgid "Logo"
+msgstr ""
+
+#: includes/widgets/site-logo/site-logo.php:95
+msgid "Site logo (Customizer)"
+msgstr ""
+
+#: includes/widgets/site-logo/site-logo.php:96
+msgid "Choose an image"
+msgstr ""
+
+#: includes/widgets/site-logo/site-logo.php:97
+msgid "Site title as text"
+msgstr ""
+
+#. translators: %s: link to the Site Identity section of the Customizer.
+#: includes/widgets/site-logo/site-logo.php:108
+#, php-format
+msgid "Set the site logo in %s. Without one, the site title is shown."
+msgstr ""
+
+#: includes/widgets/site-logo/site-logo.php:109
+msgid "Customizer > Site Identity"
+msgstr ""
+
+#: includes/widgets/site-logo/site-logo.php:128
+msgid "Logo Over a Cover Image"
+msgstr ""
+
+#: includes/widgets/site-logo/site-logo.php:129
+msgid "Optional. Shown instead while a transparent header sits over a cover image, for example a white version of the logo."
+msgstr ""
+
+#: includes/widgets/site-logo/site-logo.php:144
+msgid "Homepage"
+msgstr ""
+
+#: includes/widgets/site-logo/site-logo.php:145
+msgid "Custom URL"
+msgstr ""
+
+#: includes/widgets/site-logo/site-logo.php:222
+msgid "Max Height"
+msgstr ""
+
+#: includes/widgets/site-logo/site-logo.php:242
+msgid "Site Title"
+msgstr ""
+
+#: includes/widgets/site-logo/site-logo.php:250
+msgid "Site Title Color"
 msgstr ""
 
 #: includes/widgets/slider-cookbook/slider-cookbook.php:86
@@ -4191,40 +4972,40 @@ msgstr ""
 msgid "Slider Button"
 msgstr ""
 
-#: includes/widgets/slider-pro/slider-pro.php:1221
+#: includes/widgets/slider-pro/slider-pro.php:1223
 #: includes/widgets/video-slider/video-slider.php:2708
 #: includes/widgets/video-slider/video-slider.php:2710
 msgid "Play"
 msgstr ""
 
-#: includes/widgets/slider-pro/slider-pro.php:1222
+#: includes/widgets/slider-pro/slider-pro.php:1224
 #: includes/widgets/video-slider/video-slider.php:2712
 #: includes/widgets/video-slider/video-slider.php:2716
 msgid "Pause"
 msgstr ""
 
-#: includes/widgets/slider-pro/slider-pro.php:1227
+#: includes/widgets/slider-pro/slider-pro.php:1229
 #: includes/widgets/video-slider/video-slider.php:2718
 #: includes/widgets/video-slider/video-slider.php:2720
 msgid "Unmute"
 msgstr ""
 
-#: includes/widgets/slider-pro/slider-pro.php:1228
+#: includes/widgets/slider-pro/slider-pro.php:1230
 #: includes/widgets/video-slider/video-slider.php:2722
 #: includes/widgets/video-slider/video-slider.php:2724
 msgid "Mute"
 msgstr ""
 
-#: includes/widgets/slider-pro/slider-pro.php:1239
-#: includes/widgets/slider-pro/slider-pro.php:1240
+#: includes/widgets/slider-pro/slider-pro.php:1241
+#: includes/widgets/slider-pro/slider-pro.php:1242
 msgid "Scroll to Content"
 msgstr ""
 
-#: includes/widgets/slider-pro/slider-pro.php:1249
+#: includes/widgets/slider-pro/slider-pro.php:1251
 msgid "You are now ready to set-up your Slideshow content."
 msgstr ""
 
-#: includes/widgets/slider-pro/slider-pro.php:1253
+#: includes/widgets/slider-pro/slider-pro.php:1255
 #, php-format
 msgid "For more information about adding posts to the slider, please <strong><a href=\"%1$s\">read the documentation</a></strong> or <a href=\"%2$s\">add a new post</a>."
 msgstr ""
@@ -4334,11 +5115,6 @@ msgstr ""
 
 #: includes/widgets/slider/slider.php:892
 msgid "Show Read More Button"
-msgstr ""
-
-#: includes/widgets/slider/slider.php:1312
-#: includes/widgets/team-members/team-members.php:713
-msgid "Height"
 msgstr ""
 
 #: includes/widgets/slider/slider.php:1314
@@ -4682,12 +5458,6 @@ msgstr ""
 msgid "Right Spacing"
 msgstr ""
 
-#: includes/widgets/team-members/team-members.php:1006
-#: includes/widgets/video-lightbox-button/video-lightbox-button.php:376
-#: includes/widgets/video-slider/video-slider.php:1789
-msgid "Icon Size"
-msgstr ""
-
 #: includes/widgets/testimonial/testimonial.php:66
 msgid "Testimonial"
 msgstr ""
@@ -4909,7 +5679,7 @@ msgstr ""
 #: includes/widgets/video-slider/video-slider.php:310
 #: includes/widgets/video-slider/video-slider.php:342
 #: includes/widgets/video-slider/video-slider.php:3014
-#: wpzoom-elementor-addons.php:507
+#: wpzoom-elementor-addons.php:514
 msgid "Video Slideshow Widget"
 msgstr ""
 
@@ -4923,13 +5693,13 @@ msgstr ""
 
 #: includes/widgets/video-slider/video-slider.php:347
 #: includes/widgets/video-slider/video-slider.php:3019
-#: includes/wpzoom-elementor-widgets.php:153
+#: includes/wpzoom-elementor-widgets.php:161
 #: includes/wpzoom-template-manager.php:160
-#: includes/wpzoom-template-manager.php:497
 #: includes/wpzoom-template-manager.php:498
-#: includes/wpzoom-template-manager.php:627
-#: includes/wpzoom-template-manager.php:628
-#: includes/wpzoom-template-manager.php:723
+#: includes/wpzoom-template-manager.php:499
+#: includes/wpzoom-template-manager.php:651
+#: includes/wpzoom-template-manager.php:652
+#: includes/wpzoom-template-manager.php:747
 msgid "Get Pro Plugin"
 msgstr ""
 
@@ -5384,11 +6154,6 @@ msgstr ""
 msgid "Item"
 msgstr ""
 
-#: includes/widgets/woo-products/woo-products.php:637
-#: includes/widgets/woo-products/woo-products.php:691
-msgid "Hover Color"
-msgstr ""
-
 #: includes/widgets/woo-products/woo-products.php:756
 msgid "Price Color"
 msgstr ""
@@ -5646,9 +6411,9 @@ msgid "Leave out items that are locked on this site."
 msgstr ""
 
 #: includes/wpzoom-elementor-abilities.php:332
-#: includes/wpzoom-elementor-widgets.php:146
-#: includes/wpzoom-elementor-widgets.php:149
-#: includes/wpzoom-elementor-widgets.php:153
+#: includes/wpzoom-elementor-widgets.php:154
+#: includes/wpzoom-elementor-widgets.php:157
+#: includes/wpzoom-elementor-widgets.php:161
 msgid "WPZOOM PRO"
 msgstr ""
 
@@ -5657,7 +6422,7 @@ msgid "WPZOOM Addons for Elementor PRO or a premium WPZOOM theme"
 msgstr ""
 
 #: includes/wpzoom-elementor-abilities.php:336
-#: includes/wpzoom-elementor-widgets.php:167
+#: includes/wpzoom-elementor-widgets.php:175
 msgid "Inspiro Widgets"
 msgstr ""
 
@@ -5666,7 +6431,7 @@ msgid "the Inspiro Premium or Inspiro PRO theme"
 msgstr ""
 
 #: includes/wpzoom-elementor-abilities.php:340
-#: includes/wpzoom-elementor-widgets.php:176
+#: includes/wpzoom-elementor-widgets.php:184
 msgid "WPZOOM Foodica"
 msgstr ""
 
@@ -5675,7 +6440,7 @@ msgid "the Foodica PRO theme"
 msgstr ""
 
 #: includes/wpzoom-elementor-abilities.php:344
-#: includes/wpzoom-elementor-widgets.php:185
+#: includes/wpzoom-elementor-widgets.php:193
 msgid "WPZOOM CookBook"
 msgstr ""
 
@@ -5684,7 +6449,7 @@ msgid "the CookBook theme"
 msgstr ""
 
 #: includes/wpzoom-elementor-abilities.php:348
-#: includes/wpzoom-elementor-widgets.php:193
+#: includes/wpzoom-elementor-widgets.php:201
 msgid "Academica"
 msgstr ""
 
@@ -5693,7 +6458,7 @@ msgid "the Academica theme"
 msgstr ""
 
 #: includes/wpzoom-elementor-abilities.php:352
-#: includes/wpzoom-elementor-widgets.php:209
+#: includes/wpzoom-elementor-widgets.php:217
 msgid "WPZOOM Reel"
 msgstr ""
 
@@ -5839,23 +6604,27 @@ msgstr ""
 msgid "For buttons and linked headings: the label rolls up and a copy rolls in."
 msgstr ""
 
-#: includes/wpzoom-elementor-widgets.php:146
+#: includes/wpzoom-elementor-widgets.php:143
+msgid "WPZOOM Header & Footer"
+msgstr ""
+
+#: includes/wpzoom-elementor-widgets.php:154
 msgid "Manage License"
 msgstr ""
 
-#: includes/wpzoom-elementor-widgets.php:146
+#: includes/wpzoom-elementor-widgets.php:154
 msgid "License"
 msgstr ""
 
-#: includes/wpzoom-elementor-widgets.php:153
+#: includes/wpzoom-elementor-widgets.php:161
 msgid "Upgrade"
 msgstr ""
 
-#: includes/wpzoom-elementor-widgets.php:195
+#: includes/wpzoom-elementor-widgets.php:203
 msgid "Get Academica PRO"
 msgstr ""
 
-#: includes/wpzoom-elementor-widgets.php:195
+#: includes/wpzoom-elementor-widgets.php:203
 msgid "Get PRO"
 msgstr ""
 
@@ -5893,21 +6662,21 @@ msgid "Cheatin&#8217; huh?"
 msgstr ""
 
 #: includes/wpzoom-template-manager.php:187
-#: includes/wpzoom-template-manager.php:479
-#: includes/wpzoom-template-manager.php:609
+#: includes/wpzoom-template-manager.php:480
+#: includes/wpzoom-template-manager.php:633
 msgid "PRO Only"
 msgstr ""
 
 #: includes/wpzoom-template-manager.php:192
-#: includes/wpzoom-template-manager.php:484
-#: includes/wpzoom-template-manager.php:614
-#: wpzoom-elementor-addons.php:489
+#: includes/wpzoom-template-manager.php:485
+#: includes/wpzoom-template-manager.php:638
+#: wpzoom-elementor-addons.php:496
 msgid "PRO"
 msgstr ""
 
 #: includes/wpzoom-template-manager.php:193
-#: includes/wpzoom-template-manager.php:485
-#: includes/wpzoom-template-manager.php:615
+#: includes/wpzoom-template-manager.php:486
+#: includes/wpzoom-template-manager.php:639
 msgid "NEW"
 msgstr ""
 
@@ -5919,151 +6688,151 @@ msgstr ""
 msgid "Premium Template Preview"
 msgstr ""
 
-#: includes/wpzoom-template-manager.php:504
-#: wpzoom-elementor-addons.php:230
+#: includes/wpzoom-template-manager.php:505
+#: wpzoom-elementor-addons.php:237
 msgid "Insert Section"
 msgstr ""
 
-#: includes/wpzoom-template-manager.php:514
+#: includes/wpzoom-template-manager.php:515
 msgid "No Sections Found!"
 msgstr ""
 
-#: includes/wpzoom-template-manager.php:635
+#: includes/wpzoom-template-manager.php:659
 msgid "Insert"
 msgstr ""
 
-#: includes/wpzoom-template-manager.php:645
+#: includes/wpzoom-template-manager.php:669
 msgid "No Wireframes Found!"
 msgstr ""
 
-#: includes/wpzoom-template-manager.php:734
+#: includes/wpzoom-template-manager.php:758
 msgid "This template requires WPZOOM Elementor Addons Pro plugin. Get the Pro plugin to unlock this and all premium templates."
 msgstr ""
 
-#: wpzoom-elementor-addons.php:231
+#: wpzoom-elementor-addons.php:238
 msgid "Insert Wireframe"
 msgstr ""
 
-#: wpzoom-elementor-addons.php:232
+#: wpzoom-elementor-addons.php:239
 msgid "Unlock with Pro"
 msgstr ""
 
-#: wpzoom-elementor-addons.php:235
+#: wpzoom-elementor-addons.php:242
 msgid "This template is only available with WPZOOM Elementor Addons Pro license. Please visit wpzoom.com to get your license key."
 msgstr ""
 
-#: wpzoom-elementor-addons.php:236
+#: wpzoom-elementor-addons.php:243
 msgid "This template requires WPZOOM Elementor Addons Pro license."
 msgstr ""
 
-#: wpzoom-elementor-addons.php:237
+#: wpzoom-elementor-addons.php:244
 msgid "Enter License Key"
 msgstr ""
 
-#: wpzoom-elementor-addons.php:238
+#: wpzoom-elementor-addons.php:245
 msgid "Get License Key"
 msgstr ""
 
-#: wpzoom-elementor-addons.php:239
+#: wpzoom-elementor-addons.php:246
 msgid "The template could not be imported. Please try again."
 msgstr ""
 
-#: wpzoom-elementor-addons.php:240
+#: wpzoom-elementor-addons.php:247
 msgid "The template could not be imported. Invalid template data."
 msgstr ""
 
-#: wpzoom-elementor-addons.php:241
+#: wpzoom-elementor-addons.php:248
 msgid "The template could not be imported. Please try again or get in touch with the WPZOOM team."
 msgstr ""
 
 #. translators: 1: Plugin name 2: Elementor
-#: wpzoom-elementor-addons.php:343
+#: wpzoom-elementor-addons.php:350
 #, php-format
 msgid "\"%1$s\" requires \"%2$s\" to be activated."
 msgstr ""
 
-#: wpzoom-elementor-addons.php:344
-#: wpzoom-elementor-addons.php:356
+#: wpzoom-elementor-addons.php:351
+#: wpzoom-elementor-addons.php:363
 msgid "WPZOOM Elementor Addons"
 msgstr ""
 
-#: wpzoom-elementor-addons.php:345
-#: wpzoom-elementor-addons.php:357
-#: wpzoom-elementor-addons.php:391
+#: wpzoom-elementor-addons.php:352
+#: wpzoom-elementor-addons.php:364
+#: wpzoom-elementor-addons.php:398
 msgid "Elementor"
 msgstr ""
 
-#: wpzoom-elementor-addons.php:348
+#: wpzoom-elementor-addons.php:355
 msgid "Activate Elementor"
 msgstr ""
 
 #. translators: 1: Plugin name 2: Elementor
-#: wpzoom-elementor-addons.php:355
+#: wpzoom-elementor-addons.php:362
 #, php-format
 msgid "\"%1$s\" requires \"%2$s\" to be installed."
 msgstr ""
 
-#: wpzoom-elementor-addons.php:360
+#: wpzoom-elementor-addons.php:367
 msgid "Install Elementor"
 msgstr ""
 
 #. translators: 1: Plugin name 2: Elementor 3: Required Elementor version
 #. translators: 1: Plugin name 2: PHP 3: Required PHP version
-#: wpzoom-elementor-addons.php:389
-#: wpzoom-elementor-addons.php:411
+#: wpzoom-elementor-addons.php:396
+#: wpzoom-elementor-addons.php:418
 #, php-format
 msgid "\"%1$s\" requires \"%2$s\" version %3$s or greater."
 msgstr ""
 
-#: wpzoom-elementor-addons.php:390
-#: wpzoom-elementor-addons.php:412
+#: wpzoom-elementor-addons.php:397
+#: wpzoom-elementor-addons.php:419
 msgid "Elementor Test Extension"
 msgstr ""
 
-#: wpzoom-elementor-addons.php:413
+#: wpzoom-elementor-addons.php:420
 msgid "PHP"
 msgstr ""
 
-#: wpzoom-elementor-addons.php:488
+#: wpzoom-elementor-addons.php:495
 msgid "Slideshow with Video Backgrounds for Elementor now Available!"
 msgstr ""
 
-#: wpzoom-elementor-addons.php:492
+#: wpzoom-elementor-addons.php:499
 msgid "Unlock the new Video Slideshow widget and get access to all premium Elementor templates."
 msgstr ""
 
-#: wpzoom-elementor-addons.php:495
+#: wpzoom-elementor-addons.php:502
 msgid "Dismiss notice"
 msgstr ""
 
-#: wpzoom-elementor-addons.php:500
+#: wpzoom-elementor-addons.php:507
 msgid "Upgrade today to unlock the new Video Slideshow widget and access all premium Elementor templates with advanced features and priority support."
 msgstr ""
 
-#: wpzoom-elementor-addons.php:508
+#: wpzoom-elementor-addons.php:515
 msgid "Create stunning video slideshows with multiple sources and advanced controls."
 msgstr ""
 
-#: wpzoom-elementor-addons.php:514
+#: wpzoom-elementor-addons.php:521
 msgid "130+ Elementor Templates"
 msgstr ""
 
-#: wpzoom-elementor-addons.php:515
+#: wpzoom-elementor-addons.php:522
 msgid "Access to exclusive Elementor templates and professional designs."
 msgstr ""
 
-#: wpzoom-elementor-addons.php:521
+#: wpzoom-elementor-addons.php:528
 msgid "Priority Support"
 msgstr ""
 
-#: wpzoom-elementor-addons.php:522
+#: wpzoom-elementor-addons.php:529
 msgid "Get priority support and regular updates for your Pro license."
 msgstr ""
 
-#: wpzoom-elementor-addons.php:529
+#: wpzoom-elementor-addons.php:536
 msgid "Get the Pro Version"
 msgstr ""
 
-#: wpzoom-elementor-addons.php:532
+#: wpzoom-elementor-addons.php:539
 msgid "View Demo"
 msgstr ""
