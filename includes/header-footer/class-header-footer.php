@@ -33,6 +33,13 @@ final class Header_Footer {
 	const NONCE         = 'wpzoom_hf_settings';
 
 	/**
+	 * The admin menu the Header & Footer item is under.
+	 *
+	 * @var string
+	 */
+	private $menu_parent = '';
+
+	/**
 	 * The single instance.
 	 *
 	 * @var Header_Footer|null
@@ -72,6 +79,8 @@ final class Header_Footer {
 		add_action( 'init', array( $this, 'register_post_type' ) );
 		add_action( 'init', array( $this, 'register_assets' ) );
 		add_action( 'admin_menu', array( $this, 'admin_menu' ), 100 );
+		add_filter( 'parent_file', array( $this, 'menu_parent_file' ) );
+		add_filter( 'plugin_action_links_' . WPZOOM_EL_ADDONS_PLUGIN_BASE, array( $this, 'plugin_action_links' ), 5 );
 		add_action( 'add_meta_boxes_' . self::POST_TYPE, array( $this, 'add_meta_box' ) );
 		add_action( 'load-post-new.php', array( $this, 'new_footer_title' ) );
 		add_action( 'save_post_' . self::POST_TYPE, array( $this, 'save_meta' ), 10, 2 );
@@ -186,12 +195,65 @@ final class Header_Footer {
 	 * @return void
 	 */
 	public function admin_menu() {
-		add_theme_page(
+		global $admin_page_hooks;
+
+		// Next to the theme's own settings: the WPZOOM menu of premium themes, the Inspiro
+		// menu of free Inspiro, or Appearance for any other theme.
+		$position = null;
+		if ( isset( $admin_page_hooks['wpzoom_options'] ) ) {
+			$this->menu_parent = 'wpzoom_options';
+			$position          = 5;
+		} elseif ( isset( $admin_page_hooks['inspiro'] ) ) {
+			$this->menu_parent = 'inspiro';
+		} else {
+			$this->menu_parent = 'themes.php';
+		}
+
+		add_submenu_page(
+			$this->menu_parent,
 			esc_html__( 'Headers & Footers', 'wpzoom-elementor-addons' ),
 			esc_html__( 'Header & Footer', 'wpzoom-elementor-addons' ),
 			'edit_theme_options',
-			'edit.php?post_type=' . self::POST_TYPE
+			'edit.php?post_type=' . self::POST_TYPE,
+			'',
+			$position
 		);
+	}
+
+	/**
+	 * Keeps that menu item open while a header or footer is listed or edited.
+	 *
+	 * @param string $parent_file Parent menu file.
+	 * @return string
+	 */
+	public function menu_parent_file( $parent_file ) {
+		global $submenu_file;
+
+		$screen = get_current_screen();
+		if ( $screen && self::POST_TYPE === $screen->post_type && $this->menu_parent ) {
+			$submenu_file = 'edit.php?post_type=' . self::POST_TYPE; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+			return $this->menu_parent;
+		}
+		return $parent_file;
+	}
+
+	/**
+	 * A "Header & Footer" link in the plugin's row on the Plugins screen.
+	 *
+	 * @param array $links Action links.
+	 * @return array
+	 */
+	public function plugin_action_links( $links ) {
+		if ( ! current_user_can( 'edit_theme_options' ) ) {
+			return $links;
+		}
+		// First (before Deactivate); "Manage with AI" goes in front of it later.
+		$link = sprintf(
+			'<a href="%1$s">%2$s</a>',
+			esc_url( admin_url( 'edit.php?post_type=' . self::POST_TYPE ) ),
+			esc_html__( 'Header & Footer', 'wpzoom-elementor-addons' )
+		);
+		return array_merge( array( 'wpzoom-hf' => $link ), (array) $links );
 	}
 
 	/**
