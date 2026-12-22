@@ -32,6 +32,16 @@
 		note.setAttribute('role', 'region');
 		note.setAttribute('aria-label', data.label || '');
 
+		if (data.logoUrl) {
+			var logo = document.createElement('img');
+			logo.className = 'wpzoom-hf-note__logo';
+			logo.src = data.logoUrl;
+			logo.alt = 'WPZOOM';
+			logo.width = 36;
+			logo.height = 36;
+			note.appendChild(logo);
+		}
+
 		var text = document.createElement('p');
 		text.className = 'wpzoom-hf-note__text';
 		text.textContent = data.text || '';

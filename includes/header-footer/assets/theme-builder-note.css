@@ -24,6 +24,13 @@
 	display: none;
 }
 
+.wpzoom-hf-note__logo {
+	display: block;
+	flex-shrink: 0;
+	width: 36px;
+	height: 36px;
+}
+
 .wpzoom-hf-note__text {
 	flex: 1;
 	margin: 0;

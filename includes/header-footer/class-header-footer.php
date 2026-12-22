@@ -1535,6 +1535,7 @@ final class Header_Footer {
 				'createHeaderUrl' => admin_url( 'post-new.php?post_type=' . self::POST_TYPE ),
 				'createFooterUrl' => admin_url( 'post-new.php?post_type=' . self::POST_TYPE . '&wpzoom_hf_type=footer' ),
 				'listUrl'         => admin_url( 'edit.php?post_type=' . self::POST_TYPE ),
+				'logoUrl'         => WPZOOM_EL_ADDONS_URL . 'assets/images/logo.svg',
 			)
 		);
 	}
