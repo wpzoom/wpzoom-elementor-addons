@@ -1,0 +1,44 @@
+name: Update readme and assets on WordPress.org
+# Updates the readme.txt (description, FAQ, changelog) and the .wordpress-org
+# banners, icons and screenshots without a new release. Code still ships only
+# with a GitHub release (deploy.yml).
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'readme.txt'
+      - '.wordpress-org/**'
+  workflow_dispatch:
+jobs:
+  readme-assets:
+    name: Push readme and assets to WordPress.org
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    # Skip when the readme's Stable tag is a version that has no release yet
+    # (a readme prepared for the next version): WordPress.org would then
+    # serve trunk as the stable version.
+    - name: Check the Stable tag is released
+      id: stable
+      run: |
+        STABLE=$(grep -m 1 -E '^Stable tag:' readme.txt | tr -d '\r' | awk '{print $NF}')
+        echo "Stable tag: $STABLE"
+        if git rev-parse -q --verify "refs/tags/v$STABLE" >/dev/null || git rev-parse -q --verify "refs/tags/$STABLE" >/dev/null; then
+          echo "released=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "::warning::Stable tag $STABLE has no release yet; the readme is not pushed. It goes out with the release."
+          echo "released=false" >> "$GITHUB_OUTPUT"
+        fi
+    - name: WordPress.org readme and assets update
+      if: steps.stable.outputs.released == 'true'
+      uses: 10up/action-wordpress-plugin-asset-update@stable
+      env:
+        SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+        SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        SLUG: wpzoom-elementor-addons
+        # Only the readme and the assets: unreleased code on main stays off WordPress.org.
+        IGNORE_OTHER_FILES: true
