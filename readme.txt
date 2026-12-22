@@ -9,16 +9,17 @@ License:           GNU General Public License v2
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html
 Tags:              elementor, elementor templates, starter templates, elementor widgets, elementor addons
 
-Elementor templates and widgets - Import professionally designed page templates, sections, and widgets. Build stunning pages in minutes.
+Elementor templates, widgets and a free header & footer builder. Import page templates and sections, and build your site in minutes.
 
 == Description ==
 
 = Elementor Templates & Widgets - Build Pages Faster =
 
-**The best starter templates plugin for Elementor.** Import professionally designed page templates, sections, wireframes, and widgets with one click. Build beautiful, responsive pages in minutes - no coding required.
+**The best starter templates plugin for Elementor.** Import professionally designed page templates, sections, wireframes, and widgets with one click, and design your site's header and footer in Elementor without Elementor Pro. Build beautiful, responsive pages in minutes - no coding required.
 
 = Features =
 
+* **Header & Footer Builder** - Design your site header and footer in Elementor, no Elementor Pro needed - *NEW in 1.5.0*
 * **Page Templates** - Import full page layouts with one click
 * **Section Templates** - Insert individual sections (hero, features, contact, pricing, etc.)
 * **Wireframes Library** - Start faster with flexible wireframe blocks and layouts - *NEW in 1.4.0*
@@ -27,6 +28,18 @@ Elementor templates and widgets - Import professionally designed page templates,
 * Advanced Elementor widgets with multiple options and settings
 * Beautiful pre-designed templates for professionals
 * Unique layouts for **video & photo professionals**
+
+= Header & Footer Builder =
+
+Build the header and footer of your site in Elementor, with the free version of Elementor. Start from a ready-made header or footer template, or from a blank one, and choose where it shows: the entire site, the front page, pages, posts, archives or selected pages.
+
+* Ready-made header and footer templates, with a matching pair for each WPZOOM theme
+* Sticky header, with its own background and text colors once the page scrolls
+* Transparent header over the cover image or the slideshow of the page
+* Mobile menu, search, cart and social icons
+* Works with WPZOOM themes and with other themes, including block themes
+
+Find it in **WPZOOM > Header & Footer** with a WPZOOM theme, or in **Appearance > Header & Footer** with other themes.
 
 = Works with AI =
 
@@ -59,6 +72,11 @@ Connect Claude, ChatGPT or another AI assistant to your site with the free [WPZO
 * **Video Lightbox Button** - Button that opens a video (YouTube, Vimeo, or MP4) in a modal lightbox
 * **World Map** - Clickable vector map of the world: countries and continents linked to pages or categories, tooltips, pins - *NEW in 1.4.20*
 * **Marquee** - Looping row of text or logos (clients, press, services) that scrolls on its own, with pause on hover - *NEW in 1.4.22*
+* **Site Logo** - The site logo or title, for headers and footers - *NEW in 1.5.0*
+* **Nav Menu** - A menu with dropdowns and a mobile menu, for headers and footers - *NEW in 1.5.0*
+* **Search** - A search icon that opens a search form - *NEW in 1.5.0*
+* **Cart** - A WooCommerce cart icon with the item count - *NEW in 1.5.0*
+* **Copyright** - The copyright line with the year and the site name - *NEW in 1.5.0*
 
 == Recommended Themes & DEMO ==
 
@@ -99,6 +117,8 @@ To contribute to this plugin, please visit the [GitHub repository](https://githu
 
 Once activated, edit any page with Elementor and click the **WPZOOM Library** button to browse and import pages, sections, or wireframes. Use the search, filters, and the **No Media** toggle to speed up imports.
 
+To build a header or footer, go to **WPZOOM > Header & Footer** (or **Appearance > Header & Footer**), add a new header or footer and click **Edit with Elementor**. The library opens with the header and footer templates.
+
 
 == Frequently Asked Questions ==
 
@@ -118,6 +138,10 @@ You only need the **Elementor** plugin installed and activated.
 = What themes does it work with? =
 
 The plugin works with any WordPress theme. Templates are optimized for WPZOOM themes but can be customized for any theme.
+
+= Do I need Elementor Pro for the header and footer? =
+
+No. The Header & Footer builder works with the free version of Elementor. If you use Elementor Pro's Theme Builder for a header or footer, that one is shown instead.
 
 = Will it slow down my website? =
 
